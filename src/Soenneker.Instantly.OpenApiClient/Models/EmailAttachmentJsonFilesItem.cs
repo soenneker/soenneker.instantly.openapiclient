@@ -62,7 +62,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         public string Type { get => _explicitNullValueType; set { _explicitNullValueType = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("type"); else _explicitNullProperties?.Remove("type"); } }
         private string _explicitNullValueType = default!;
 #endif
-        /// <summary>Download URL when available</summary>
+        /// <summary>Download URL when available. A file an AI Reply Agent sent can link to `GET /api/v2/emails/{id}/attachments/{file_id}`, which needs the same authentication as this endpoint and the `emails:read` scope.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Url { get => _explicitNullValueUrl; set { _explicitNullValueUrl = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("url"); else _explicitNullProperties?.Remove("url"); } }

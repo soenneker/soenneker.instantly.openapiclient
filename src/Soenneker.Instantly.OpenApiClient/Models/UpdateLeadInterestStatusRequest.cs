@@ -36,7 +36,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <summary>The AI interest value to set for the lead.</summary>
         public double? AiInterestValue { get => _explicitNullValueAiInterestValue; set { _explicitNullValueAiInterestValue = value; AdditionalData?.Remove("ai_interest_value"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("ai_interest_value"); else _explicitNullProperties?.Remove("ai_interest_value"); } }
         private double? _explicitNullValueAiInterestValue = default!;
-        /// <summary>The ID of the campaign to update the interest status of.</summary>
+        /// <summary>Limits the update to matching lead records in this campaign only when global lead status sync is disabled. When global sync is enabled, this filter does not limit the update.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? CampaignId { get => _explicitNullValueCampaignId; set { _explicitNullValueCampaignId = value; AdditionalData?.Remove("campaign_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("campaign_id"); else _explicitNullProperties?.Remove("campaign_id"); } }
@@ -52,7 +52,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <summary>Set this field to &quot;null&quot; to reset the lead value to &quot;Lead&quot;. This is the same as moving the lead to the &quot;Lead&quot; status in the web app. Please check the `lt_interest_status` field for the list of possible values.</summary>
         public double? InterestValue { get => _explicitNullValueInterestValue; set { _explicitNullValueInterestValue = value; AdditionalData?.Remove("interest_value"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("interest_value"); else _explicitNullProperties?.Remove("interest_value"); } }
         private double? _explicitNullValueInterestValue = default!;
-        /// <summary>The email of the lead to update the interest status of.</summary>
+        /// <summary>The email to match. Without `campaign_id` or `list_id`, all matching lead records in the workspace are updated, even when global lead status sync is disabled.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? LeadEmail { get => _explicitNullValueLeadEmail; set { _explicitNullValueLeadEmail = value; AdditionalData?.Remove("lead_email"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lead_email"); else _explicitNullProperties?.Remove("lead_email"); } }
@@ -62,7 +62,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         public string LeadEmail { get => _explicitNullValueLeadEmail; set { _explicitNullValueLeadEmail = value; AdditionalData?.Remove("lead_email"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lead_email"); else _explicitNullProperties?.Remove("lead_email"); } }
         private string _explicitNullValueLeadEmail = default!;
 #endif
-        /// <summary>The ID of the list to update the interest status of.</summary>
+        /// <summary>Limits the update to matching lead records in this list only when global lead status sync is disabled. When global sync is enabled, this filter does not limit the update.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? ListId { get => _explicitNullValueListId; set { _explicitNullValueListId = value; AdditionalData?.Remove("list_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("list_id"); else _explicitNullProperties?.Remove("list_id"); } }

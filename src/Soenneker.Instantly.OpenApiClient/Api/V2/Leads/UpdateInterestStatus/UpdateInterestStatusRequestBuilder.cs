@@ -34,7 +34,7 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.Leads.UpdateInterestStatus
         {
         }
         /// <summary>
-        /// Update the interest status of a lead
+        /// Update the interest status of matching lead records by email. **Update scope:** When neither `campaign_id` nor `list_id` is provided, all matching lead records in the workspace are updated, including records in different campaigns, even when global lead status sync is disabled. An email-only request is not limited to a single lead record. To update a lead in one campaign, include `campaign_id` and ensure global lead status sync is disabled. Use `list_id` to target a lead in one list under the same setting. When global lead status sync is enabled, matching records across the workspace are updated regardless of these filters. Updates remain subject to the API key&apos;s access permissions. **Campaign-scoped example (global lead status sync disabled):** ```json{&quot;lead_email&quot;:&quot;test@test.com&quot;,&quot;interest_value&quot;:1,&quot;campaign_id&quot;:&quot;123e4567-e89b-12d3-a456-426614174000&quot;}```
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Instantly.OpenApiClient.Models.UpdateLeadInterestStatus202Response"/></returns>
         /// <param name="body">The request body</param>
@@ -69,7 +69,7 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.Leads.UpdateInterestStatus
             return await RequestAdapter.SendAsync<global::Soenneker.Instantly.OpenApiClient.Models.UpdateLeadInterestStatus202Response>(requestInfo, global::Soenneker.Instantly.OpenApiClient.Models.UpdateLeadInterestStatus202Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Update the interest status of a lead
+        /// Update the interest status of matching lead records by email. **Update scope:** When neither `campaign_id` nor `list_id` is provided, all matching lead records in the workspace are updated, including records in different campaigns, even when global lead status sync is disabled. An email-only request is not limited to a single lead record. To update a lead in one campaign, include `campaign_id` and ensure global lead status sync is disabled. Use `list_id` to target a lead in one list under the same setting. When global lead status sync is enabled, matching records across the workspace are updated regardless of these filters. Updates remain subject to the API key&apos;s access permissions. **Campaign-scoped example (global lead status sync disabled):** ```json{&quot;lead_email&quot;:&quot;test@test.com&quot;,&quot;interest_value&quot;:1,&quot;campaign_id&quot;:&quot;123e4567-e89b-12d3-a456-426614174000&quot;}```
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>
