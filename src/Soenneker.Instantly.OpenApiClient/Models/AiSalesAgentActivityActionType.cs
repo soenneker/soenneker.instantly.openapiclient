@@ -43,6 +43,10 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         #pragma warning disable CS1591
         RecommendLeadQuality,
         #pragma warning restore CS1591
+        [EnumMember(Value = "recommend_kb_update")]
+        #pragma warning disable CS1591
+        RecommendKbUpdate,
+        #pragma warning restore CS1591
         [EnumMember(Value = "warning")]
         #pragma warning disable CS1591
         Warning,

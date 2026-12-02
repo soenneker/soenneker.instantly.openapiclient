@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.Instantly.OpenApiClient.Api.V2.Lifecycle.Domains.Item.RestartVerification;
 using Soenneker.Instantly.OpenApiClient.Models;
 using System.Collections.Generic;
 using System.IO;
@@ -17,6 +18,11 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.Lifecycle.Domains.Item
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class DomainsItemRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The restartVerification property</summary>
+        public global::Soenneker.Instantly.OpenApiClient.Api.V2.Lifecycle.Domains.Item.RestartVerification.RestartVerificationRequestBuilder RestartVerification
+        {
+            get => new global::Soenneker.Instantly.OpenApiClient.Api.V2.Lifecycle.Domains.Item.RestartVerification.RestartVerificationRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Instantly.OpenApiClient.Api.V2.Lifecycle.Domains.Item.DomainsItemRequestBuilder"/> and sets the default values.
         /// </summary>

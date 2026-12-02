@@ -1438,11 +1438,11 @@
                     "url": {
                       "type": "string",
                       "format": "uri",
-                      "description": "Download URL when available",
+                      "description": "Download URL when available. A file an AI Reply Agent sent can link to \u0060GET /api/v2/emails/{id}/attachments/{file_id}\u0060, which needs the same authentication as this endpoint and the \u0060emails:read\u0060 scope.",
                       "examples": [
-                        "https://cdn.instantly.ai/example-attachment/file.pdf"
+                        "https://api.instantly.ai/api/v2/emails/019a8f2e-7c41-7d3e-9b0a-2f4c6e8a1b3d/attachments/019a8f30-1111-7222-8333-444455556666"
                       ],
-                      "example": "https://cdn.instantly.ai/example-attachment/file.pdf"
+                      "example": "https://api.instantly.ai/api/v2/emails/019a8f2e-7c41-7d3e-9b0a-2f4c6e8a1b3d/attachments/019a8f30-1111-7222-8333-444455556666"
                     },
                     "error": {
                       "type": [
@@ -8408,6 +8408,7 @@
               "recommend_lead",
               "recommend_autopilot",
               "recommend_lead_quality",
+              "recommend_kb_update",
               "warning",
               "initial_setup_scrape",
               "initial_setup_campaigns",
@@ -8431,6 +8432,7 @@
               "recommend_lead": "Recommend Lead",
               "recommend_autopilot": "Recommend Autopilot",
               "recommend_lead_quality": "Recommend Prospect Filters",
+              "recommend_kb_update": "Recommend Knowledge Base Update",
               "warning": "Warning",
               "initial_setup_scrape": "Initial Setup Scrape",
               "initial_setup_campaigns": "Initial Setup Campaigns",
@@ -11211,7 +11213,8 @@
                   "highlevel",
                   "leadconnector",
                   "zoho_crm",
-                  "attio"
+                  "attio",
+                  "airtable"
                 ],
                 "description": "Event source: \u0060instantly\u0060, \u0060api\u0060, or a connected integration",
                 "examples": [
@@ -11890,7 +11893,8 @@
                       "highlevel",
                       "leadconnector",
                       "zoho_crm",
-                      "attio"
+                      "attio",
+                      "airtable"
                     ],
                     "description": "Event triggers only. Where the trigger event comes from: \u0060api\u0060 for events you send, \u0060instantly\u0060 for Instantly events, or a connected app.",
                     "example": "instantly"
@@ -12099,7 +12103,8 @@
                       "highlevel",
                       "leadconnector",
                       "zoho_crm",
-                      "attio"
+                      "attio",
+                      "airtable"
                     ],
                     "description": "Where the goal event comes from.",
                     "example": "api"
@@ -12313,7 +12318,8 @@
                         "highlevel",
                         "leadconnector",
                         "zoho_crm",
-                        "attio"
+                        "attio",
+                        "airtable"
                       ],
                       "description": "Where the exit event comes from.",
                       "example": "instantly"
@@ -14120,7 +14126,8 @@
                   "highlevel",
                   "leadconnector",
                   "zoho_crm",
-                  "attio"
+                  "attio",
+                  "airtable"
                 ],
                 "description": "Where the goal event comes from.",
                 "example": "api"
@@ -15628,7 +15635,8 @@
                   "highlevel",
                   "leadconnector",
                   "zoho_crm",
-                  "attio"
+                  "attio",
+                  "airtable"
                 ],
                 "description": "Where the goal event comes from.",
                 "example": "api"
@@ -40286,6 +40294,69 @@
               }
             }
           },
+          "400": {
+            "description": "The request is invalid, or a forwarded attachment cannot be read or is not a file of the forwarded email",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "number",
+                      "enum": [
+                        400
+                      ],
+                      "examples": [
+                        400
+                      ],
+                      "example": 400
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Fastify\u0027s validation code (\u0060FST_ERR_VALIDATION\u0060) or a route-specific error code.",
+                      "examples": [
+                        "FST_ERR_VALIDATION"
+                      ],
+                      "example": "FST_ERR_VALIDATION"
+                    },
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "Bad Request"
+                      ],
+                      "examples": [
+                        "Bad Request"
+                      ],
+                      "example": "Bad Request"
+                    },
+                    "message": {
+                      "type": "string",
+                      "examples": [
+                        "Unable to fetch forwarded attachment: pricing.pdf"
+                      ],
+                      "example": "Unable to fetch forwarded attachment: pricing.pdf"
+                    },
+                    "attachment_ids": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "examples": [
+                          "f9cc070d-8dba-4341-b847-f083c358e460"
+                        ],
+                        "example": "f9cc070d-8dba-4341-b847-f083c358e460"
+                      },
+                      "description": "The ids of the forwarded attachments that were refused"
+                    }
+                  },
+                  "required": [
+                    "statusCode",
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
           "401": {
             "description": "This request is unauthorized (either the Authorization header is missing or invalid, or the API key has been revoked)",
             "content": {
@@ -40363,6 +40434,61 @@
                         "Workspace does not have an active paid plan"
                       ],
                       "example": "Workspace does not have an active paid plan"
+                    }
+                  },
+                  "required": [
+                    "statusCode",
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The caller may not forward these attachments: the key or grant lacks \u0060emails:read\u0060, or the user has no access to the workspace anymore",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "number",
+                      "enum": [
+                        403
+                      ],
+                      "examples": [
+                        403
+                      ],
+                      "example": 403
+                    },
+                    "code": {
+                      "type": "string",
+                      "enum": [
+                        "agent_attachment_scope",
+                        "agent_attachment_access"
+                      ],
+                      "examples": [
+                        "agent_attachment_scope"
+                      ],
+                      "example": "agent_attachment_scope"
+                    },
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "Forbidden"
+                      ],
+                      "examples": [
+                        "Forbidden"
+                      ],
+                      "example": "Forbidden"
+                    },
+                    "message": {
+                      "type": "string",
+                      "examples": [
+                        "Forwarding these attachments needs the emails:read scope."
+                      ],
+                      "example": "Forwarding these attachments needs the emails:read scope."
                     }
                   },
                   "required": [
@@ -42075,6 +42201,284 @@
                         "Rate limit exceeded"
                       ],
                       "example": "Rate limit exceeded"
+                    }
+                  },
+                  "required": [
+                    "statusCode",
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/emails/{id}/attachments/{file_id}": {
+      "get": {
+        "operationId": "downloadEmailAttachment",
+        "summary": "Download an email attachment",
+        "tags": [
+          "Email"
+        ],
+        "description": "Download a file an AI Reply Agent attached to a sent email. When the \u0060url\u0060 of an entry in the email\u0027s \u0060attachment_json.files\u0060 points at this endpoint, call it with the same API key.\n\n\nRequires one of the following scopes: \u0060emails:read\u0060, \u0060emails:all\u0060, \u0060all:read\u0060, \u0060all:all\u0060",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "example": "f9cc070d-8dba-4341-b847-f083c358e460"
+            },
+            "example": "f9cc070d-8dba-4341-b847-f083c358e460",
+            "in": "query",
+            "name": "workspace_id",
+            "required": false,
+            "description": "The workspace, when the link is opened from the Instantly app. Not needed with an API key."
+          },
+          {
+            "schema": {
+              "type": "string",
+              "example": "f9cc070d-8dba-4341-b847-f083c358e460"
+            },
+            "example": "f9cc070d-8dba-4341-b847-f083c358e460",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "description": "The ID of the email"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "example": "f9cc070d-8dba-4341-b847-f083c358e460"
+            },
+            "example": "f9cc070d-8dba-4341-b847-f083c358e460",
+            "in": "path",
+            "name": "file_id",
+            "required": true,
+            "description": "The ID of the file"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The file, as an attachment with its name",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "This request is unauthorized (either the Authorization header is missing or invalid, or the API key has been revoked)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "number",
+                      "enum": [
+                        401
+                      ],
+                      "examples": [
+                        401
+                      ],
+                      "example": 401
+                    },
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "Unauthorized"
+                      ],
+                      "examples": [
+                        "Unauthorized"
+                      ],
+                      "example": "Unauthorized"
+                    },
+                    "message": {
+                      "type": "string",
+                      "examples": [
+                        "Missing Authorization header"
+                      ],
+                      "example": "Missing Authorization header"
+                    }
+                  },
+                  "required": [
+                    "statusCode",
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "This request cannot be fulfilled because the workspace does not have an active paid plan",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "number",
+                      "enum": [
+                        402
+                      ],
+                      "examples": [
+                        402
+                      ],
+                      "example": 402
+                    },
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "Payment Required"
+                      ],
+                      "examples": [
+                        "Payment Required"
+                      ],
+                      "example": "Payment Required"
+                    },
+                    "message": {
+                      "type": "string",
+                      "examples": [
+                        "Workspace does not have an active paid plan"
+                      ],
+                      "example": "Workspace does not have an active paid plan"
+                    }
+                  },
+                  "required": [
+                    "statusCode",
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested resource was not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "number",
+                      "enum": [
+                        404
+                      ],
+                      "examples": [
+                        404
+                      ],
+                      "example": 404
+                    },
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "Not Found"
+                      ],
+                      "examples": [
+                        "Not Found"
+                      ],
+                      "example": "Not Found"
+                    },
+                    "message": {
+                      "type": "string",
+                      "examples": [
+                        "Resource not found"
+                      ],
+                      "example": "Resource not found"
+                    }
+                  },
+                  "required": [
+                    "statusCode",
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "You have exceeded the rate limit. Please check the rate limit docs for more information.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "number",
+                      "enum": [
+                        429
+                      ],
+                      "examples": [
+                        429
+                      ],
+                      "example": 429
+                    },
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "Too Many Requests"
+                      ],
+                      "examples": [
+                        "Too Many Requests"
+                      ],
+                      "example": "Too Many Requests"
+                    },
+                    "message": {
+                      "type": "string",
+                      "examples": [
+                        "Rate limit exceeded"
+                      ],
+                      "example": "Rate limit exceeded"
+                    }
+                  },
+                  "required": [
+                    "statusCode",
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The file could not be read right now; try again later",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "number",
+                      "enum": [
+                        503
+                      ],
+                      "examples": [
+                        503
+                      ],
+                      "example": 503
+                    },
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "Service Unavailable"
+                      ],
+                      "examples": [
+                        "Service Unavailable"
+                      ],
+                      "example": "Service Unavailable"
+                    },
+                    "message": {
+                      "type": "string",
+                      "examples": [
+                        "The file could not be read. Try again later."
+                      ],
+                      "example": "The file could not be read. Try again later."
                     }
                   },
                   "required": [
@@ -52310,7 +52714,7 @@
         "tags": [
           "Lead"
         ],
-        "description": "Update the interest status of a lead",
+        "description": "Update the interest status of matching lead records by email. \n\n**Update scope:** When neither \u0060campaign_id\u0060 nor \u0060list_id\u0060 is provided, all matching lead records in the workspace are updated, including records in different campaigns, even when global lead status sync is disabled. An email-only request is not limited to a single lead record. \n\nTo update a lead in one campaign, include \u0060campaign_id\u0060 and ensure global lead status sync is disabled. Use \u0060list_id\u0060 to target a lead in one list under the same setting. When global lead status sync is enabled, matching records across the workspace are updated regardless of these filters. Updates remain subject to the API key\u0027s access permissions. \n\n**Campaign-scoped example (global lead status sync disabled):** \n\u0060\u0060\u0060json\n{\u0022lead_email\u0022:\u0022test@test.com\u0022,\u0022interest_value\u0022:1,\u0022campaign_id\u0022:\u0022123e4567-e89b-12d3-a456-426614174000\u0022}\n\u0060\u0060\u0060",
         "requestBody": {
           "content": {
             "application/json": {
@@ -52319,7 +52723,7 @@
                 "properties": {
                   "lead_email": {
                     "type": "string",
-                    "description": "The email of the lead to update the interest status of.",
+                    "description": "The email to match. Without \u0060campaign_id\u0060 or \u0060list_id\u0060, all matching lead records in the workspace are updated, even when global lead status sync is disabled.",
                     "example": "test@test.com"
                   },
                   "interest_value": {
@@ -52332,7 +52736,7 @@
                   },
                   "campaign_id": {
                     "type": "string",
-                    "description": "The ID of the campaign to update the interest status of.",
+                    "description": "Limits the update to matching lead records in this campaign only when global lead status sync is disabled. When global sync is enabled, this filter does not limit the update.",
                     "example": "f9cc070d-8dba-4341-b847-f083c358e460"
                   },
                   "ai_interest_value": {
@@ -52347,7 +52751,7 @@
                   },
                   "list_id": {
                     "type": "string",
-                    "description": "The ID of the list to update the interest status of.",
+                    "description": "Limits the update to matching lead records in this list only when global lead status sync is disabled. When global sync is enabled, this filter does not limit the update.",
                     "example": "f9cc070d-8dba-4341-b847-f083c358e460"
                   }
                 },
@@ -63195,6 +63599,11 @@
                               "description": "Maximum additional units selectable in one update.",
                               "example": 20
                             },
+                            "available_quantity": {
+                              "type": "number",
+                              "description": "Additional units the workspace can buy right now. Purchases are limited per 24 hours, so this can be lower than max_quantity, and 0 until the limit resets.",
+                              "example": 10
+                            },
                             "interval": {
                               "type": [
                                 "null",
@@ -72695,6 +73104,7 @@
                   "recommend_lead",
                   "recommend_autopilot",
                   "recommend_lead_quality",
+                  "recommend_kb_update",
                   "warning",
                   "initial_setup_scrape",
                   "initial_setup_campaigns",
@@ -72713,6 +73123,7 @@
                   "recommend_lead": "Recommend a previewed lead for the user to approve before enrichment",
                   "recommend_autopilot": "Recommend turning on autopilot; approving it turns autopilot on",
                   "recommend_lead_quality": "Recommend turning on the prospect filters the plan includes; approving it turns them on",
+                  "recommend_kb_update": "Recommend updating the agent from the Knowledge Base; approving it applies the change",
                   "initial_setup_scrape": "Initial setup: scrape website to understand business",
                   "initial_setup_campaigns": "Initial setup: prepare initial campaigns",
                   "initial_setup_enrich": "Initial setup: enrich initial leads",
@@ -72992,7 +73403,7 @@
         "tags": [
           "AISalesAgent"
         ],
-        "description": "Approve a pending AI Sales Agent activity action. Approving a \u0060recommend_autopilot\u0060 activity turns on autopilot for the agent, and a \u0060recommend_lead_quality\u0060 activity turns on its prospect filters. Returns 404 when the activity does not exist or is not pending.\n\n\nRequires one of the following scopes: \u0060ai_sdr:update\u0060, \u0060ai_sdr:all\u0060, \u0060all:update\u0060, \u0060all:all\u0060",
+        "description": "Approve a pending AI Sales Agent activity action. Approving a \u0060recommend_autopilot\u0060 activity turns on autopilot for the agent, a \u0060recommend_lead_quality\u0060 activity turns on its prospect filters, and a \u0060recommend_kb_update\u0060 activity applies the change the Knowledge Base suggests to the agent. Returns 404 when the activity does not exist or is not pending, and 409 when a \u0060recommend_kb_update\u0060 change can no longer be applied.\n\n\nRequires one of the following scopes: \u0060ai_sdr:update\u0060, \u0060ai_sdr:all\u0060, \u0060all:update\u0060, \u0060all:all\u0060",
         "parameters": [
           {
             "schema": {
@@ -73214,7 +73625,7 @@
         "tags": [
           "AISalesAgent"
         ],
-        "description": "Reject a pending AI Sales Agent activity action. Returns 404 when the activity does not exist or is not pending.\n\n\nRequires one of the following scopes: \u0060ai_sdr:update\u0060, \u0060ai_sdr:all\u0060, \u0060all:update\u0060, \u0060all:all\u0060",
+        "description": "Reject a pending AI Sales Agent activity action. A rejected \u0060recommend_kb_update\u0060 activity is not suggested again. Returns 404 when the activity does not exist or is not pending.\n\n\nRequires one of the following scopes: \u0060ai_sdr:update\u0060, \u0060ai_sdr:all\u0060, \u0060all:update\u0060, \u0060all:all\u0060",
         "requestBody": {
           "content": {
             "application/json": {
@@ -73508,7 +73919,7 @@
         "tags": [
           "AISalesAgent"
         ],
-        "description": "Approve multiple pending AI Sales Agent activity actions. \u0060recommend_autopilot\u0060 and \u0060recommend_lead_quality\u0060 activities are skipped: approve them one at a time. Returns 404 when none of the activities exist or none are pending.\n\n\nRequires one of the following scopes: \u0060ai_sdr:update\u0060, \u0060ai_sdr:all\u0060, \u0060all:update\u0060, \u0060all:all\u0060",
+        "description": "Approve multiple pending AI Sales Agent activity actions. \u0060recommend_autopilot\u0060, \u0060recommend_lead_quality\u0060 and \u0060recommend_kb_update\u0060 activities are skipped: approve them one at a time. Returns 404 when none of the activities exist or none are pending.\n\n\nRequires one of the following scopes: \u0060ai_sdr:update\u0060, \u0060ai_sdr:all\u0060, \u0060all:update\u0060, \u0060all:all\u0060",
         "requestBody": {
           "content": {
             "application/json": {
@@ -73813,7 +74224,7 @@
         "tags": [
           "AISalesAgent"
         ],
-        "description": "Reject multiple pending AI Sales Agent activity actions. \u0060recommend_autopilot\u0060 and \u0060recommend_lead_quality\u0060 activities are skipped: reject them one at a time. Returns 404 when none of the activities exist or none are pending.\n\n\nRequires one of the following scopes: \u0060ai_sdr:update\u0060, \u0060ai_sdr:all\u0060, \u0060all:update\u0060, \u0060all:all\u0060",
+        "description": "Reject multiple pending AI Sales Agent activity actions. \u0060recommend_autopilot\u0060, \u0060recommend_lead_quality\u0060 and \u0060recommend_kb_update\u0060 activities are skipped: reject them one at a time. Returns 404 when none of the activities exist or none are pending.\n\n\nRequires one of the following scopes: \u0060ai_sdr:update\u0060, \u0060ai_sdr:all\u0060, \u0060all:update\u0060, \u0060all:all\u0060",
         "requestBody": {
           "content": {
             "application/json": {
@@ -114105,7 +114516,8 @@
                           "highlevel",
                           "leadconnector",
                           "zoho_crm",
-                          "attio"
+                          "attio",
+                          "airtable"
                         ],
                         "description": "Event source: \u0060instantly\u0060, \u0060api\u0060, or a connected integration",
                         "example": "instantly"
@@ -115831,7 +116243,8 @@
                           "highlevel",
                           "leadconnector",
                           "zoho_crm",
-                          "attio"
+                          "attio",
+                          "airtable"
                         ],
                         "description": "Event source: \u0060instantly\u0060, \u0060api\u0060, or a connected integration",
                         "examples": [
@@ -120531,7 +120944,8 @@
                               "highlevel",
                               "leadconnector",
                               "zoho_crm",
-                              "attio"
+                              "attio",
+                              "airtable"
                             ],
                             "description": "Producer of the conversion event",
                             "examples": [
@@ -120941,7 +121355,8 @@
                             "highlevel",
                             "leadconnector",
                             "zoho_crm",
-                            "attio"
+                            "attio",
+                            "airtable"
                           ],
                           "description": "Producer of the conversion event",
                           "example": "api"
@@ -121020,7 +121435,8 @@
                               "highlevel",
                               "leadconnector",
                               "zoho_crm",
-                              "attio"
+                              "attio",
+                              "airtable"
                             ],
                             "description": "Producer of the conversion event",
                             "examples": [
@@ -121445,7 +121861,8 @@
                 "highlevel",
                 "leadconnector",
                 "zoho_crm",
-                "attio"
+                "attio",
+                "airtable"
               ],
               "example": "api"
             },
@@ -121967,7 +122384,8 @@
                 "highlevel",
                 "leadconnector",
                 "zoho_crm",
-                "attio"
+                "attio",
+                "airtable"
               ],
               "example": "api"
             },
@@ -124349,6 +124767,344 @@
         "x-excluded": true
       }
     },
+    "/api/v2/lifecycle/domains/{id}/restart-verification": {
+      "post": {
+        "operationId": "restartDomainVerification",
+        "summary": "Restart verification of a sending domain",
+        "tags": [
+          "Domain"
+        ],
+        "description": "Verification checks DNS for 72 hours and then fails for good. This starts a new 72-hour check without deleting the domain. The domain gets a new DKIM key, so its DKIM record changes: publish the \u0060dns_records\u0060 this returns at your DNS provider. A verified domain is a 400 with code \u0060DOMAIN_ALREADY_VERIFIED\u0060, and one still being checked is a 400 with code \u0060DOMAIN_VERIFICATION_IN_PROGRESS\u0060.\n\n\nRequires one of the following scopes: \u0060lifecycle_domains:update\u0060, \u0060lifecycle_domains:all\u0060, \u0060all:update\u0060, \u0060all:all\u0060",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "example": "f9cc070d-8dba-4341-b847-f083c358e460"
+            },
+            "example": "f9cc070d-8dba-4341-b847-f083c358e460",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "description": "ID of the domain to verify again"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The domain with its new DNS records",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Domain"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is invalid. \u0060message\u0060 names the field and the problem. \u0060code\u0060 is \u0060FST_ERR_VALIDATION\u0060 when the request does not match this schema and \u0060VALIDATION_ERROR\u0060 when a value is refused after that. A request the resource\u0027s current state does not allow, such as pausing a broadcast that is not sending, has its own \u0060code\u0060 named on that operation. \u0060code\u0060 is absent on a few request-level checks.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "The request is invalid. \u0060message\u0060 names the field and the problem. \u0060code\u0060 is \u0060FST_ERR_VALIDATION\u0060 when the request does not match this schema and \u0060VALIDATION_ERROR\u0060 when a value is refused after that. A request the resource\u0027s current state does not allow, such as pausing a broadcast that is not sending, has its own \u0060code\u0060 named on that operation. \u0060code\u0060 is absent on a few request-level checks.",
+                  "properties": {
+                    "statusCode": {
+                      "type": "number",
+                      "example": 400
+                    },
+                    "error": {
+                      "type": "string",
+                      "example": "Bad Request"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "limit: must be at most 50"
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Machine-readable error code. Branch on this, not on the message.",
+                      "example": "VALIDATION_ERROR"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "This request is unauthorized (either the Authorization header is missing or invalid, or the API key has been revoked)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "number",
+                      "enum": [
+                        401
+                      ],
+                      "examples": [
+                        401
+                      ],
+                      "example": 401
+                    },
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "Unauthorized"
+                      ],
+                      "examples": [
+                        "Unauthorized"
+                      ],
+                      "example": "Unauthorized"
+                    },
+                    "message": {
+                      "type": "string",
+                      "examples": [
+                        "Missing Authorization header"
+                      ],
+                      "example": "Missing Authorization header"
+                    }
+                  },
+                  "required": [
+                    "statusCode",
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "This request cannot be fulfilled because the workspace does not have an active paid plan",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "number",
+                      "enum": [
+                        402
+                      ],
+                      "examples": [
+                        402
+                      ],
+                      "example": 402
+                    },
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "Payment Required"
+                      ],
+                      "examples": [
+                        "Payment Required"
+                      ],
+                      "example": "Payment Required"
+                    },
+                    "message": {
+                      "type": "string",
+                      "examples": [
+                        "Workspace does not have an active paid plan"
+                      ],
+                      "example": "Workspace does not have an active paid plan"
+                    }
+                  },
+                  "required": [
+                    "statusCode",
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The workspace may not perform this action, for example while it is suspended. A key without the required scope gets a 401.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "The workspace may not perform this action, for example while it is suspended. A key without the required scope gets a 401.",
+                  "properties": {
+                    "statusCode": {
+                      "type": "number",
+                      "example": 403
+                    },
+                    "error": {
+                      "type": "string",
+                      "example": "Forbidden"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Workspace suspended due to a high bounce or spam complaint rate. Please contact support."
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Machine-readable error code. Branch on this, not on the message.",
+                      "example": "WORKSPACE_SUSPENDED"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The resource does not exist in this workspace.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "The resource does not exist in this workspace.",
+                  "properties": {
+                    "statusCode": {
+                      "type": "number",
+                      "example": 404
+                    },
+                    "error": {
+                      "type": "string",
+                      "example": "Not Found"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Domain not found"
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Machine-readable error code. Branch on this, not on the message.",
+                      "example": "DOMAIN_NOT_FOUND"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "408": {
+            "description": "The request timed out. The outcome is unknown: a write may or may not have been applied. Read the resource back before retrying.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "The request timed out. The outcome is unknown: a write may or may not have been applied. Read the resource back before retrying.",
+                  "properties": {
+                    "statusCode": {
+                      "type": "number",
+                      "example": 408
+                    },
+                    "error": {
+                      "type": "string",
+                      "example": "Request Timeout"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "An internal error occurred"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The request conflicts with the current state of the resource.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "The request conflicts with the current state of the resource.",
+                  "properties": {
+                    "statusCode": {
+                      "type": "number",
+                      "example": 409
+                    },
+                    "error": {
+                      "type": "string",
+                      "example": "Conflict"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Verification was just restarted. Try again in a minute"
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "Machine-readable error code. Branch on this, not on the message.",
+                      "example": "DOMAIN_VERIFICATION_RECENTLY_RESTARTED"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "You have exceeded the rate limit. Please check the rate limit docs for more information.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "number",
+                      "enum": [
+                        429
+                      ],
+                      "examples": [
+                        429
+                      ],
+                      "example": 429
+                    },
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "Too Many Requests"
+                      ],
+                      "examples": [
+                        "Too Many Requests"
+                      ],
+                      "example": "Too Many Requests"
+                    },
+                    "message": {
+                      "type": "string",
+                      "examples": [
+                        "Rate limit exceeded"
+                      ],
+                      "example": "Rate limit exceeded"
+                    }
+                  },
+                  "required": [
+                    "statusCode",
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An internal error occurred. The outcome is unknown: a write may or may not have been applied. Read the resource back before retrying.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "An internal error occurred. The outcome is unknown: a write may or may not have been applied. Read the resource back before retrying.",
+                  "properties": {
+                    "statusCode": {
+                      "type": "number",
+                      "example": 500
+                    },
+                    "error": {
+                      "type": "string",
+                      "example": "Internal Server Error"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "An internal error occurred"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-excluded": true
+      }
+    },
     "/api/v2/lifecycle/events": {
       "post": {
         "operationId": "trackCustomerEvent",
@@ -125268,7 +126024,8 @@
                               "highlevel",
                               "leadconnector",
                               "zoho_crm",
-                              "attio"
+                              "attio",
+                              "airtable"
                             ],
                             "description": "Event triggers only. Where the trigger event comes from: \u0060api\u0060 for events you send, \u0060instantly\u0060 for Instantly events, or a connected app.",
                             "example": "instantly"
@@ -125521,7 +126278,8 @@
                               "highlevel",
                               "leadconnector",
                               "zoho_crm",
-                              "attio"
+                              "attio",
+                              "airtable"
                             ],
                             "description": "Where the goal event comes from.",
                             "example": "api"
@@ -125735,7 +126493,8 @@
                                 "highlevel",
                                 "leadconnector",
                                 "zoho_crm",
-                                "attio"
+                                "attio",
+                                "airtable"
                               ],
                               "description": "Where the exit event comes from.",
                               "example": "instantly"
@@ -127688,7 +128447,8 @@
                               "highlevel",
                               "leadconnector",
                               "zoho_crm",
-                              "attio"
+                              "attio",
+                              "airtable"
                             ],
                             "description": "Event triggers only. Where the trigger event comes from: \u0060api\u0060 for events you send, \u0060instantly\u0060 for Instantly events, or a connected app.",
                             "example": "instantly"
@@ -127941,7 +128701,8 @@
                               "highlevel",
                               "leadconnector",
                               "zoho_crm",
-                              "attio"
+                              "attio",
+                              "airtable"
                             ],
                             "description": "Where the goal event comes from.",
                             "example": "api"
@@ -128155,7 +128916,8 @@
                                 "highlevel",
                                 "leadconnector",
                                 "zoho_crm",
-                                "attio"
+                                "attio",
+                                "airtable"
                               ],
                               "description": "Where the exit event comes from.",
                               "example": "instantly"
@@ -128697,7 +129459,8 @@
                 "highlevel",
                 "leadconnector",
                 "zoho_crm",
-                "attio"
+                "attio",
+                "airtable"
               ],
               "example": "api"
             },
@@ -129417,7 +130180,8 @@
                             "highlevel",
                             "leadconnector",
                             "zoho_crm",
-                            "attio"
+                            "attio",
+                            "airtable"
                           ],
                           "examples": [
                             "api"
@@ -129538,7 +130302,8 @@
                                   "highlevel",
                                   "leadconnector",
                                   "zoho_crm",
-                                  "attio"
+                                  "attio",
+                                  "airtable"
                                 ],
                                 "examples": [
                                   "api"
@@ -130486,7 +131251,8 @@
                                   "highlevel",
                                   "leadconnector",
                                   "zoho_crm",
-                                  "attio"
+                                  "attio",
+                                  "airtable"
                                 ],
                                 "examples": [
                                   "api"
@@ -131965,7 +132731,7 @@
                       "string",
                       "null"
                     ],
-                    "description": "The connection an integration trigger listens to. A workspace can connect several stores or accounts of the same app, and they all send the same event names. Required for WooCommerce, Jotform, Wix, Intercom, Pipedrive, Salesforce, Zoho CRM, HubSpot, HighLevel, Attio and LeadConnector triggers: without it activation returns 400 with code \u0060CONNECTION_REQUIRED\u0060. Optional for Shopify and Calendly triggers: when omitted, a journey reactivated on the same trigger source keeps its last connection, otherwise it enrols on every connection of the source, and \u0060null\u0060 clears the scope so the journey enrols on every connection. A connection of another app returns 400 with code \u0060CONNECTION_SOURCE_MISMATCH\u0060.",
+                    "description": "The connection an integration trigger listens to. A workspace can connect several stores or accounts of the same app, and they all send the same event names. Required for WooCommerce, Jotform, Wix, Intercom, Pipedrive, Salesforce, Zoho CRM, HubSpot, HighLevel, Attio, Airtable and LeadConnector triggers: without it activation returns 400 with code \u0060CONNECTION_REQUIRED\u0060. Optional for Shopify and Calendly triggers: when omitted, a journey reactivated on the same trigger source keeps its last connection, otherwise it enrols on every connection of the source, and \u0060null\u0060 clears the scope so the journey enrols on every connection. A connection of another app returns 400 with code \u0060CONNECTION_SOURCE_MISMATCH\u0060.",
                     "examples": [
                       "f9cc070d-8dba-4341-b847-f083c358e460"
                     ],
@@ -132500,7 +133266,7 @@
                       "string",
                       "null"
                     ],
-                    "description": "The connection an integration trigger listens to. A workspace can connect several stores or accounts of the same app, and they all send the same event names. Required for WooCommerce, Jotform, Wix, Intercom, Pipedrive, Salesforce, Zoho CRM, HubSpot, HighLevel, Attio and LeadConnector triggers: without it activation returns 400 with code \u0060CONNECTION_REQUIRED\u0060. Optional for Shopify and Calendly triggers: when omitted, a journey reactivated on the same trigger source keeps its last connection, otherwise it enrols on every connection of the source, and \u0060null\u0060 clears the scope so the journey enrols on every connection. A connection of another app returns 400 with code \u0060CONNECTION_SOURCE_MISMATCH\u0060.",
+                    "description": "The connection an integration trigger listens to. A workspace can connect several stores or accounts of the same app, and they all send the same event names. Required for WooCommerce, Jotform, Wix, Intercom, Pipedrive, Salesforce, Zoho CRM, HubSpot, HighLevel, Attio, Airtable and LeadConnector triggers: without it activation returns 400 with code \u0060CONNECTION_REQUIRED\u0060. Optional for Shopify and Calendly triggers: when omitted, a journey reactivated on the same trigger source keeps its last connection, otherwise it enrols on every connection of the source, and \u0060null\u0060 clears the scope so the journey enrols on every connection. A connection of another app returns 400 with code \u0060CONNECTION_SOURCE_MISMATCH\u0060.",
                     "example": "f9cc070d-8dba-4341-b847-f083c358e460"
                   },
                   "typeform_connection_id": {

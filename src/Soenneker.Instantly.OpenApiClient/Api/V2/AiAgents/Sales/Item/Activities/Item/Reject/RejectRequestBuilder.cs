@@ -34,7 +34,7 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.AiAgents.Sales.Item.Activitie
         {
         }
         /// <summary>
-        /// Reject a pending AI Sales Agent activity action. Returns 404 when the activity does not exist or is not pending.Requires one of the following scopes: `ai_sdr:update`, `ai_sdr:all`, `all:update`, `all:all`
+        /// Reject a pending AI Sales Agent activity action. A rejected `recommend_kb_update` activity is not suggested again. Returns 404 when the activity does not exist or is not pending.Requires one of the following scopes: `ai_sdr:update`, `ai_sdr:all`, `all:update`, `all:all`
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Instantly.OpenApiClient.Models.AiSalesAgentActivity"/></returns>
         /// <param name="body">The request body</param>
@@ -69,7 +69,7 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.AiAgents.Sales.Item.Activitie
             return await RequestAdapter.SendAsync<global::Soenneker.Instantly.OpenApiClient.Models.AiSalesAgentActivity>(requestInfo, global::Soenneker.Instantly.OpenApiClient.Models.AiSalesAgentActivity.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Reject a pending AI Sales Agent activity action. Returns 404 when the activity does not exist or is not pending.Requires one of the following scopes: `ai_sdr:update`, `ai_sdr:all`, `all:update`, `all:all`
+        /// Reject a pending AI Sales Agent activity action. A rejected `recommend_kb_update` activity is not suggested again. Returns 404 when the activity does not exist or is not pending.Requires one of the following scopes: `ai_sdr:update`, `ai_sdr:all`, `all:update`, `all:all`
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

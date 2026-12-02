@@ -72,5 +72,9 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         #pragma warning disable CS1591
         Attio,
         #pragma warning restore CS1591
+        [EnumMember(Value = "airtable")]
+        #pragma warning disable CS1591
+        Airtable,
+        #pragma warning restore CS1591
     }
 }

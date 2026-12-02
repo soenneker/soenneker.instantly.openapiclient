@@ -19,6 +19,8 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         {
             if (parseNode.GetChildNode("annual_discount_percent") is null) { _explicitNullValueAnnualDiscountPercent = default!; _explicitNullProperties?.Remove("annual_discount_percent"); }
             else if (parseNode.GetChildNode("annual_discount_percent") is { } nullNodeAnnualDiscountPercent && nullNodeAnnualDiscountPercent.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AnnualDiscountPercent = null;
+            if (parseNode.GetChildNode("available_quantity") is null) { _explicitNullValueAvailableQuantity = default!; _explicitNullProperties?.Remove("available_quantity"); }
+            else if (parseNode.GetChildNode("available_quantity") is { } nullNodeAvailableQuantity && nullNodeAvailableQuantity.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AvailableQuantity = null;
             if (parseNode.GetChildNode("can_purchase") is null) { _explicitNullValueCanPurchase = default!; _explicitNullProperties?.Remove("can_purchase"); }
             else if (parseNode.GetChildNode("can_purchase") is { } nullNodeCanPurchase && nullNodeCanPurchase.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CanPurchase = null;
             if (parseNode.GetChildNode("existing_quantity") is null) { _explicitNullValueExistingQuantity = default!; _explicitNullProperties?.Remove("existing_quantity"); }
@@ -42,6 +44,9 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <summary>Annual billing discount percentage.</summary>
         public double? AnnualDiscountPercent { get => _explicitNullValueAnnualDiscountPercent; set { _explicitNullValueAnnualDiscountPercent = value; AdditionalData?.Remove("annual_discount_percent"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("annual_discount_percent"); else _explicitNullProperties?.Remove("annual_discount_percent"); } }
         private double? _explicitNullValueAnnualDiscountPercent = default!;
+        /// <summary>Additional units the workspace can buy right now. Purchases are limited per 24 hours, so this can be lower than max_quantity, and 0 until the limit resets.</summary>
+        public double? AvailableQuantity { get => _explicitNullValueAvailableQuantity; set { _explicitNullValueAvailableQuantity = value; AdditionalData?.Remove("available_quantity"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("available_quantity"); else _explicitNullProperties?.Remove("available_quantity"); } }
+        private double? _explicitNullValueAvailableQuantity = default!;
         /// <summary>Whether the workspace can purchase Outreach add-ons.</summary>
         public bool? CanPurchase { get => _explicitNullValueCanPurchase; set { _explicitNullValueCanPurchase = value; AdditionalData?.Remove("can_purchase"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("can_purchase"); else _explicitNullProperties?.Remove("can_purchase"); } }
         private bool? _explicitNullValueCanPurchase = default!;
@@ -110,9 +115,10 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(9)
+            return new Dictionary<string, Action<IParseNode>>(10)
             {
                 { "annual_discount_percent", n => { AnnualDiscountPercent = n.GetDoubleValue(); } },
+                { "available_quantity", n => { AvailableQuantity = n.GetDoubleValue(); } },
                 { "can_purchase", n => { CanPurchase = n.GetBoolValue(); } },
                 { "existing_quantity", n => { ExistingQuantity = n.GetDoubleValue(); } },
                 { "interval", n => { Interval = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseAddonsOutreachInterval>(global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseAddonsOutreachInterval.CreateFromDiscriminatorValue); } },
@@ -131,6 +137,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDoubleValue("annual_discount_percent", AnnualDiscountPercent);
+            writer.WriteDoubleValue("available_quantity", AvailableQuantity);
             writer.WriteBoolValue("can_purchase", CanPurchase);
             writer.WriteDoubleValue("existing_quantity", ExistingQuantity);
             writer.WriteObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseAddonsOutreachInterval>("interval", Interval);
