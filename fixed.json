@@ -42099,7 +42099,7 @@
           },
           "type": {
             "type": "string",
-            "description": "The type of Engage item: ai_agent, campaign, automation, broadcast, or journey",
+            "description": "The type of Engage item: ai_agent, campaign, automation, broadcast, journey, or in_app_message",
             "readOnly": true,
             "example": "campaign"
           },
@@ -42151,7 +42151,7 @@
           }
         },
         "additionalProperties": false,
-        "description": "A unified Engage item representing a campaign, AI agent, automation workflow, broadcast, or journey.",
+        "description": "A unified Engage item representing a campaign, AI agent, automation workflow, broadcast, journey, or in-app message.",
         "x-tags": [
           "Schemas",
           "EngageItem"
@@ -109966,6 +109966,9 @@
           "locations": {
             "$ref": "#/components/schemas/CreateLeadFinderAgentRequestSearchFiltersLocations"
           },
+          "company_locations": {
+            "$ref": "#/components/schemas/CreateLeadFinderAgentRequestSearchFiltersCompanyLocations"
+          },
           "department": {
             "type": "array",
             "items": {
@@ -110184,6 +110187,9 @@
           "locations": {
             "$ref": "#/components/schemas/CreateLeadFinderAgentRequestFallbackSearchFiltersLocations"
           },
+          "company_locations": {
+            "$ref": "#/components/schemas/CreateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocations"
+          },
           "department": {
             "type": "array",
             "items": {
@@ -110401,6 +110407,9 @@
           },
           "locations": {
             "$ref": "#/components/schemas/UpdateLeadFinderAgentRequestSearchFiltersLocations"
+          },
+          "company_locations": {
+            "$ref": "#/components/schemas/UpdateLeadFinderAgentRequestSearchFiltersCompanyLocations"
           },
           "department": {
             "type": "array",
@@ -110633,6 +110642,9 @@
           },
           "locations": {
             "$ref": "#/components/schemas/UpdateLeadFinderAgentRequestFallbackSearchFiltersLocations"
+          },
+          "company_locations": {
+            "$ref": "#/components/schemas/UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocations"
           },
           "department": {
             "type": "array",
@@ -111599,6 +111611,26 @@
           }
         ]
       },
+      "EnrichLeadsFromSupersearchRequestSearchFiltersCompanyLocationsIncludeItem": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/EnrichLeadsFromSupersearchRequestSearchFiltersCompanyLocationsIncludeItemOneOf1"
+          },
+          {
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
+          }
+        ]
+      },
+      "EnrichLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItem": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/EnrichLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf1"
+          },
+          {
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
+          }
+        ]
+      },
       "EnrichLeadsFromSupersearchRequestSearchFiltersEmployeeCountItem": {
         "oneOf": [
           {
@@ -111659,6 +111691,26 @@
           }
         ]
       },
+      "CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsIncludeItem": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsIncludeItemOneOf1"
+          },
+          {
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
+          }
+        ]
+      },
+      "CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItem": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf1"
+          },
+          {
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
+          }
+        ]
+      },
       "CountLeadsFromSupersearchRequestSearchFiltersEmployeeCountItem": {
         "oneOf": [
           {
@@ -111706,6 +111758,26 @@
           },
           {
             "$ref": "#/components/schemas/PreviewLeadsFromSupersearchRequestSearchFiltersLocationsOneOf2"
+          }
+        ]
+      },
+      "PreviewLeadsFromSupersearchRequestSearchFiltersCompanyLocationsIncludeItem": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/PreviewLeadsFromSupersearchRequestSearchFiltersCompanyLocationsIncludeItemOneOf1"
+          },
+          {
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
+          }
+        ]
+      },
+      "PreviewLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItem": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/PreviewLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf1"
+          },
+          {
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
           }
         ]
       },
@@ -111797,6 +111869,26 @@
           }
         ]
       },
+      "CreateSavedSearchRequestSearchFiltersCompanyLocationsIncludeItem": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/CreateSavedSearchRequestSearchFiltersCompanyLocationsIncludeItemOneOf1"
+          },
+          {
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
+          }
+        ]
+      },
+      "CreateSavedSearchRequestSearchFiltersCompanyLocationsExcludeItem": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/CreateSavedSearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf1"
+          },
+          {
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
+          }
+        ]
+      },
       "CreateSavedSearchRequestSearchFiltersEmployeeCountItem": {
         "oneOf": [
           {
@@ -111844,6 +111936,26 @@
           },
           {
             "$ref": "#/components/schemas/UpdateSavedSearchRequestSearchFiltersLocationsOneOf2"
+          }
+        ]
+      },
+      "UpdateSavedSearchRequestSearchFiltersCompanyLocationsIncludeItem": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/UpdateSavedSearchRequestSearchFiltersCompanyLocationsIncludeItemOneOf1"
+          },
+          {
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
+          }
+        ]
+      },
+      "UpdateSavedSearchRequestSearchFiltersCompanyLocationsExcludeItem": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/UpdateSavedSearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf1"
+          },
+          {
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
           }
         ]
       },
@@ -111984,6 +112096,26 @@
           }
         ]
       },
+      "CreateLeadFinderAgentRequestSearchFiltersCompanyLocationsIncludeItem": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/CreateLeadFinderAgentRequestSearchFiltersCompanyLocationsIncludeItemOneOf1"
+          },
+          {
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
+          }
+        ]
+      },
+      "CreateLeadFinderAgentRequestSearchFiltersCompanyLocationsExcludeItem": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/CreateLeadFinderAgentRequestSearchFiltersCompanyLocationsExcludeItemOneOf1"
+          },
+          {
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
+          }
+        ]
+      },
       "CreateLeadFinderAgentRequestSearchFiltersEmployeeCountItem": {
         "oneOf": [
           {
@@ -112031,6 +112163,26 @@
           },
           {
             "$ref": "#/components/schemas/CreateLeadFinderAgentRequestFallbackSearchFiltersLocationsOneOf2"
+          }
+        ]
+      },
+      "CreateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItem": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/CreateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf1"
+          },
+          {
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
+          }
+        ]
+      },
+      "CreateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsExcludeItem": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/CreateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsExcludeItemOneOf1"
+          },
+          {
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
           }
         ]
       },
@@ -112084,6 +112236,26 @@
           }
         ]
       },
+      "UpdateLeadFinderAgentRequestSearchFiltersCompanyLocationsIncludeItem": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/UpdateLeadFinderAgentRequestSearchFiltersCompanyLocationsIncludeItemOneOf1"
+          },
+          {
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
+          }
+        ]
+      },
+      "UpdateLeadFinderAgentRequestSearchFiltersCompanyLocationsExcludeItem": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/UpdateLeadFinderAgentRequestSearchFiltersCompanyLocationsExcludeItemOneOf1"
+          },
+          {
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
+          }
+        ]
+      },
       "UpdateLeadFinderAgentRequestSearchFiltersEmployeeCountItem": {
         "oneOf": [
           {
@@ -112131,6 +112303,26 @@
           },
           {
             "$ref": "#/components/schemas/UpdateLeadFinderAgentRequestFallbackSearchFiltersLocationsOneOf2"
+          }
+        ]
+      },
+      "UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItem": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf1"
+          },
+          {
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
+          }
+        ]
+      },
+      "UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsExcludeItem": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsExcludeItemOneOf1"
+          },
+          {
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
           }
         ]
       },
@@ -114015,7 +114207,7 @@
             "$ref": "#/components/schemas/EnrichLeadsFromSupersearchRequestSearchFiltersLocationsOneOf1ItemOneOf1"
           },
           {
-            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersLocationsOneOf1ItemOneOf2"
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
           }
         ]
       },
@@ -114038,6 +114230,56 @@
           }
         },
         "description": "Locations to include or exclude in the search"
+      },
+      "EnrichLeadsFromSupersearchRequestSearchFiltersCompanyLocationsIncludeItemOneOf1": {
+        "required": [
+          "place_id"
+        ],
+        "type": "object",
+        "properties": {
+          "place_id": {
+            "examples": [
+              "ChIJN1t_t3uEmsRUso9K6W47H4"
+            ],
+            "type": "string",
+            "description": "Google Maps Place ID of the lead\u0027s location (https://developers.google.com/maps/documentation/places/web-service/place-id)",
+            "example": "ChIJN1t_t3uEmsRUso9K6W47H4"
+          },
+          "label": {
+            "examples": [
+              "San Francisco, CA, USA"
+            ],
+            "type": "string",
+            "description": "Label of the lead\u0027s location",
+            "example": "San Francisco, CA, USA"
+          }
+        },
+        "additionalProperties": false
+      },
+      "EnrichLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf1": {
+        "required": [
+          "place_id"
+        ],
+        "type": "object",
+        "properties": {
+          "place_id": {
+            "examples": [
+              "ChIJN1t_t3uEmsRUso9K6W47H4"
+            ],
+            "type": "string",
+            "description": "Google Maps Place ID of the lead\u0027s location (https://developers.google.com/maps/documentation/places/web-service/place-id)",
+            "example": "ChIJN1t_t3uEmsRUso9K6W47H4"
+          },
+          "label": {
+            "examples": [
+              "San Francisco, CA, USA"
+            ],
+            "type": "string",
+            "description": "Label of the lead\u0027s location",
+            "example": "San Francisco, CA, USA"
+          }
+        },
+        "additionalProperties": false
       },
       "EnrichLeadsFromSupersearchRequestSearchFiltersEmployeeCountItemOneOf2": {
         "required": [
@@ -114182,7 +114424,7 @@
             "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersLocationsOneOf1ItemOneOf1"
           },
           {
-            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersLocationsOneOf1ItemOneOf2"
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
           }
         ]
       },
@@ -114205,6 +114447,103 @@
           }
         },
         "description": "Locations to include or exclude in the search"
+      },
+      "CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsIncludeItemOneOf1": {
+        "required": [
+          "place_id"
+        ],
+        "type": "object",
+        "properties": {
+          "place_id": {
+            "examples": [
+              "ChIJN1t_t3uEmsRUso9K6W47H4"
+            ],
+            "type": "string",
+            "description": "Google Maps Place ID of the lead\u0027s location (https://developers.google.com/maps/documentation/places/web-service/place-id)",
+            "example": "ChIJN1t_t3uEmsRUso9K6W47H4"
+          },
+          "label": {
+            "examples": [
+              "San Francisco, CA, USA"
+            ],
+            "type": "string",
+            "description": "Label of the lead\u0027s location",
+            "example": "San Francisco, CA, USA"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf1": {
+        "required": [
+          "place_id"
+        ],
+        "type": "object",
+        "properties": {
+          "place_id": {
+            "examples": [
+              "ChIJN1t_t3uEmsRUso9K6W47H4"
+            ],
+            "type": "string",
+            "description": "Google Maps Place ID of the lead\u0027s location (https://developers.google.com/maps/documentation/places/web-service/place-id)",
+            "example": "ChIJN1t_t3uEmsRUso9K6W47H4"
+          },
+          "label": {
+            "examples": [
+              "San Francisco, CA, USA"
+            ],
+            "type": "string",
+            "description": "Label of the lead\u0027s location",
+            "example": "San Francisco, CA, USA"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2": {
+        "type": "object",
+        "anyOf": [
+          {
+            "required": [
+              "city"
+            ]
+          },
+          {
+            "required": [
+              "state"
+            ]
+          },
+          {
+            "required": [
+              "country"
+            ]
+          }
+        ],
+        "properties": {
+          "city": {
+            "examples": [
+              "San Francisco"
+            ],
+            "type": "string",
+            "description": "City of the lead",
+            "example": "San Francisco"
+          },
+          "state": {
+            "examples": [
+              "California"
+            ],
+            "type": "string",
+            "description": "State of the lead",
+            "example": "California"
+          },
+          "country": {
+            "examples": [
+              "United States"
+            ],
+            "type": "string",
+            "description": "Country of the lead",
+            "example": "United States"
+          }
+        },
+        "additionalProperties": false
       },
       "CountLeadsFromSupersearchRequestSearchFiltersEmployeeCountItemOneOf2": {
         "required": [
@@ -114323,7 +114662,7 @@
             "$ref": "#/components/schemas/PreviewLeadsFromSupersearchRequestSearchFiltersLocationsOneOf1ItemOneOf1"
           },
           {
-            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersLocationsOneOf1ItemOneOf2"
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
           }
         ]
       },
@@ -114346,6 +114685,56 @@
           }
         },
         "description": "Locations to include or exclude in the search"
+      },
+      "PreviewLeadsFromSupersearchRequestSearchFiltersCompanyLocationsIncludeItemOneOf1": {
+        "required": [
+          "place_id"
+        ],
+        "type": "object",
+        "properties": {
+          "place_id": {
+            "examples": [
+              "ChIJN1t_t3uEmsRUso9K6W47H4"
+            ],
+            "type": "string",
+            "description": "Google Maps Place ID of the lead\u0027s location (https://developers.google.com/maps/documentation/places/web-service/place-id)",
+            "example": "ChIJN1t_t3uEmsRUso9K6W47H4"
+          },
+          "label": {
+            "examples": [
+              "San Francisco, CA, USA"
+            ],
+            "type": "string",
+            "description": "Label of the lead\u0027s location",
+            "example": "San Francisco, CA, USA"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PreviewLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf1": {
+        "required": [
+          "place_id"
+        ],
+        "type": "object",
+        "properties": {
+          "place_id": {
+            "examples": [
+              "ChIJN1t_t3uEmsRUso9K6W47H4"
+            ],
+            "type": "string",
+            "description": "Google Maps Place ID of the lead\u0027s location (https://developers.google.com/maps/documentation/places/web-service/place-id)",
+            "example": "ChIJN1t_t3uEmsRUso9K6W47H4"
+          },
+          "label": {
+            "examples": [
+              "San Francisco, CA, USA"
+            ],
+            "type": "string",
+            "description": "Label of the lead\u0027s location",
+            "example": "San Francisco, CA, USA"
+          }
+        },
+        "additionalProperties": false
       },
       "PreviewLeadsFromSupersearchRequestSearchFiltersEmployeeCountItemOneOf2": {
         "required": [
@@ -114464,7 +114853,7 @@
             "$ref": "#/components/schemas/CreateSavedSearchRequestSearchFiltersLocationsOneOf1ItemOneOf1"
           },
           {
-            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersLocationsOneOf1ItemOneOf2"
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
           }
         ]
       },
@@ -114487,6 +114876,56 @@
           }
         },
         "description": "Locations to include or exclude in the search"
+      },
+      "CreateSavedSearchRequestSearchFiltersCompanyLocationsIncludeItemOneOf1": {
+        "required": [
+          "place_id"
+        ],
+        "type": "object",
+        "properties": {
+          "place_id": {
+            "examples": [
+              "ChIJN1t_t3uEmsRUso9K6W47H4"
+            ],
+            "type": "string",
+            "description": "Google Maps Place ID of the lead\u0027s location (https://developers.google.com/maps/documentation/places/web-service/place-id)",
+            "example": "ChIJN1t_t3uEmsRUso9K6W47H4"
+          },
+          "label": {
+            "examples": [
+              "San Francisco, CA, USA"
+            ],
+            "type": "string",
+            "description": "Label of the lead\u0027s location",
+            "example": "San Francisco, CA, USA"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateSavedSearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf1": {
+        "required": [
+          "place_id"
+        ],
+        "type": "object",
+        "properties": {
+          "place_id": {
+            "examples": [
+              "ChIJN1t_t3uEmsRUso9K6W47H4"
+            ],
+            "type": "string",
+            "description": "Google Maps Place ID of the lead\u0027s location (https://developers.google.com/maps/documentation/places/web-service/place-id)",
+            "example": "ChIJN1t_t3uEmsRUso9K6W47H4"
+          },
+          "label": {
+            "examples": [
+              "San Francisco, CA, USA"
+            ],
+            "type": "string",
+            "description": "Label of the lead\u0027s location",
+            "example": "San Francisco, CA, USA"
+          }
+        },
+        "additionalProperties": false
       },
       "CreateSavedSearchRequestSearchFiltersEmployeeCountItemOneOf2": {
         "required": [
@@ -114605,7 +115044,7 @@
             "$ref": "#/components/schemas/UpdateSavedSearchRequestSearchFiltersLocationsOneOf1ItemOneOf1"
           },
           {
-            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersLocationsOneOf1ItemOneOf2"
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
           }
         ]
       },
@@ -114628,6 +115067,56 @@
           }
         },
         "description": "Locations to include or exclude in the search"
+      },
+      "UpdateSavedSearchRequestSearchFiltersCompanyLocationsIncludeItemOneOf1": {
+        "required": [
+          "place_id"
+        ],
+        "type": "object",
+        "properties": {
+          "place_id": {
+            "examples": [
+              "ChIJN1t_t3uEmsRUso9K6W47H4"
+            ],
+            "type": "string",
+            "description": "Google Maps Place ID of the lead\u0027s location (https://developers.google.com/maps/documentation/places/web-service/place-id)",
+            "example": "ChIJN1t_t3uEmsRUso9K6W47H4"
+          },
+          "label": {
+            "examples": [
+              "San Francisco, CA, USA"
+            ],
+            "type": "string",
+            "description": "Label of the lead\u0027s location",
+            "example": "San Francisco, CA, USA"
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateSavedSearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf1": {
+        "required": [
+          "place_id"
+        ],
+        "type": "object",
+        "properties": {
+          "place_id": {
+            "examples": [
+              "ChIJN1t_t3uEmsRUso9K6W47H4"
+            ],
+            "type": "string",
+            "description": "Google Maps Place ID of the lead\u0027s location (https://developers.google.com/maps/documentation/places/web-service/place-id)",
+            "example": "ChIJN1t_t3uEmsRUso9K6W47H4"
+          },
+          "label": {
+            "examples": [
+              "San Francisco, CA, USA"
+            ],
+            "type": "string",
+            "description": "Label of the lead\u0027s location",
+            "example": "San Francisco, CA, USA"
+          }
+        },
+        "additionalProperties": false
       },
       "UpdateSavedSearchRequestSearchFiltersEmployeeCountItemOneOf2": {
         "required": [
@@ -114769,7 +115258,7 @@
             "$ref": "#/components/schemas/CreateLeadFinderAgentRequestSearchFiltersLocationsOneOf1ItemOneOf1"
           },
           {
-            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersLocationsOneOf1ItemOneOf2"
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
           }
         ]
       },
@@ -114793,6 +115282,56 @@
         },
         "additionalProperties": false,
         "description": "Locations to include or exclude in the search"
+      },
+      "CreateLeadFinderAgentRequestSearchFiltersCompanyLocationsIncludeItemOneOf1": {
+        "required": [
+          "place_id"
+        ],
+        "type": "object",
+        "properties": {
+          "place_id": {
+            "examples": [
+              "ChIJN1t_t3uEmsRUso9K6W47H4"
+            ],
+            "type": "string",
+            "description": "Google Maps Place ID of the lead\u0027s location (https://developers.google.com/maps/documentation/places/web-service/place-id)",
+            "example": "ChIJN1t_t3uEmsRUso9K6W47H4"
+          },
+          "label": {
+            "examples": [
+              "San Francisco, CA, USA"
+            ],
+            "type": "string",
+            "description": "Label of the lead\u0027s location",
+            "example": "San Francisco, CA, USA"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateLeadFinderAgentRequestSearchFiltersCompanyLocationsExcludeItemOneOf1": {
+        "required": [
+          "place_id"
+        ],
+        "type": "object",
+        "properties": {
+          "place_id": {
+            "examples": [
+              "ChIJN1t_t3uEmsRUso9K6W47H4"
+            ],
+            "type": "string",
+            "description": "Google Maps Place ID of the lead\u0027s location (https://developers.google.com/maps/documentation/places/web-service/place-id)",
+            "example": "ChIJN1t_t3uEmsRUso9K6W47H4"
+          },
+          "label": {
+            "examples": [
+              "San Francisco, CA, USA"
+            ],
+            "type": "string",
+            "description": "Label of the lead\u0027s location",
+            "example": "San Francisco, CA, USA"
+          }
+        },
+        "additionalProperties": false
       },
       "CreateLeadFinderAgentRequestSearchFiltersEmployeeCountItemOneOf2": {
         "required": [
@@ -114911,7 +115450,7 @@
             "$ref": "#/components/schemas/CreateLeadFinderAgentRequestFallbackSearchFiltersLocationsOneOf1ItemOneOf1"
           },
           {
-            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersLocationsOneOf1ItemOneOf2"
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
           }
         ]
       },
@@ -114935,6 +115474,56 @@
         },
         "additionalProperties": false,
         "description": "Locations to include or exclude in the search"
+      },
+      "CreateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf1": {
+        "required": [
+          "place_id"
+        ],
+        "type": "object",
+        "properties": {
+          "place_id": {
+            "examples": [
+              "ChIJN1t_t3uEmsRUso9K6W47H4"
+            ],
+            "type": "string",
+            "description": "Google Maps Place ID of the lead\u0027s location (https://developers.google.com/maps/documentation/places/web-service/place-id)",
+            "example": "ChIJN1t_t3uEmsRUso9K6W47H4"
+          },
+          "label": {
+            "examples": [
+              "San Francisco, CA, USA"
+            ],
+            "type": "string",
+            "description": "Label of the lead\u0027s location",
+            "example": "San Francisco, CA, USA"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsExcludeItemOneOf1": {
+        "required": [
+          "place_id"
+        ],
+        "type": "object",
+        "properties": {
+          "place_id": {
+            "examples": [
+              "ChIJN1t_t3uEmsRUso9K6W47H4"
+            ],
+            "type": "string",
+            "description": "Google Maps Place ID of the lead\u0027s location (https://developers.google.com/maps/documentation/places/web-service/place-id)",
+            "example": "ChIJN1t_t3uEmsRUso9K6W47H4"
+          },
+          "label": {
+            "examples": [
+              "San Francisco, CA, USA"
+            ],
+            "type": "string",
+            "description": "Label of the lead\u0027s location",
+            "example": "San Francisco, CA, USA"
+          }
+        },
+        "additionalProperties": false
       },
       "CreateLeadFinderAgentRequestFallbackSearchFiltersEmployeeCountItemOneOf2": {
         "required": [
@@ -115053,7 +115642,7 @@
             "$ref": "#/components/schemas/UpdateLeadFinderAgentRequestSearchFiltersLocationsOneOf1ItemOneOf1"
           },
           {
-            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersLocationsOneOf1ItemOneOf2"
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
           }
         ]
       },
@@ -115077,6 +115666,56 @@
         },
         "additionalProperties": false,
         "description": "Locations to include or exclude in the search"
+      },
+      "UpdateLeadFinderAgentRequestSearchFiltersCompanyLocationsIncludeItemOneOf1": {
+        "required": [
+          "place_id"
+        ],
+        "type": "object",
+        "properties": {
+          "place_id": {
+            "examples": [
+              "ChIJN1t_t3uEmsRUso9K6W47H4"
+            ],
+            "type": "string",
+            "description": "Google Maps Place ID of the lead\u0027s location (https://developers.google.com/maps/documentation/places/web-service/place-id)",
+            "example": "ChIJN1t_t3uEmsRUso9K6W47H4"
+          },
+          "label": {
+            "examples": [
+              "San Francisco, CA, USA"
+            ],
+            "type": "string",
+            "description": "Label of the lead\u0027s location",
+            "example": "San Francisco, CA, USA"
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateLeadFinderAgentRequestSearchFiltersCompanyLocationsExcludeItemOneOf1": {
+        "required": [
+          "place_id"
+        ],
+        "type": "object",
+        "properties": {
+          "place_id": {
+            "examples": [
+              "ChIJN1t_t3uEmsRUso9K6W47H4"
+            ],
+            "type": "string",
+            "description": "Google Maps Place ID of the lead\u0027s location (https://developers.google.com/maps/documentation/places/web-service/place-id)",
+            "example": "ChIJN1t_t3uEmsRUso9K6W47H4"
+          },
+          "label": {
+            "examples": [
+              "San Francisco, CA, USA"
+            ],
+            "type": "string",
+            "description": "Label of the lead\u0027s location",
+            "example": "San Francisco, CA, USA"
+          }
+        },
+        "additionalProperties": false
       },
       "UpdateLeadFinderAgentRequestSearchFiltersEmployeeCountItemOneOf2": {
         "required": [
@@ -115195,7 +115834,7 @@
             "$ref": "#/components/schemas/UpdateLeadFinderAgentRequestFallbackSearchFiltersLocationsOneOf1ItemOneOf1"
           },
           {
-            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersLocationsOneOf1ItemOneOf2"
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
           }
         ]
       },
@@ -115219,6 +115858,56 @@
         },
         "additionalProperties": false,
         "description": "Locations to include or exclude in the search"
+      },
+      "UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf1": {
+        "required": [
+          "place_id"
+        ],
+        "type": "object",
+        "properties": {
+          "place_id": {
+            "examples": [
+              "ChIJN1t_t3uEmsRUso9K6W47H4"
+            ],
+            "type": "string",
+            "description": "Google Maps Place ID of the lead\u0027s location (https://developers.google.com/maps/documentation/places/web-service/place-id)",
+            "example": "ChIJN1t_t3uEmsRUso9K6W47H4"
+          },
+          "label": {
+            "examples": [
+              "San Francisco, CA, USA"
+            ],
+            "type": "string",
+            "description": "Label of the lead\u0027s location",
+            "example": "San Francisco, CA, USA"
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsExcludeItemOneOf1": {
+        "required": [
+          "place_id"
+        ],
+        "type": "object",
+        "properties": {
+          "place_id": {
+            "examples": [
+              "ChIJN1t_t3uEmsRUso9K6W47H4"
+            ],
+            "type": "string",
+            "description": "Google Maps Place ID of the lead\u0027s location (https://developers.google.com/maps/documentation/places/web-service/place-id)",
+            "example": "ChIJN1t_t3uEmsRUso9K6W47H4"
+          },
+          "label": {
+            "examples": [
+              "San Francisco, CA, USA"
+            ],
+            "type": "string",
+            "description": "Label of the lead\u0027s location",
+            "example": "San Francisco, CA, USA"
+          }
+        },
+        "additionalProperties": false
       },
       "UpdateLeadFinderAgentRequestFallbackSearchFiltersEmployeeCountItemOneOf2": {
         "required": [
@@ -115362,7 +116051,7 @@
             "$ref": "#/components/schemas/EnrichLeadsFromSupersearchRequestSearchFiltersLocationsOneOf2IncludeItemOneOf1"
           },
           {
-            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersLocationsOneOf1ItemOneOf2"
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
           }
         ]
       },
@@ -115372,7 +116061,7 @@
             "$ref": "#/components/schemas/EnrichLeadsFromSupersearchRequestSearchFiltersLocationsOneOf2ExcludeItemOneOf1"
           },
           {
-            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersLocationsOneOf1ItemOneOf2"
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
           }
         ]
       },
@@ -115439,60 +116128,13 @@
         },
         "additionalProperties": false
       },
-      "CountLeadsFromSupersearchRequestSearchFiltersLocationsOneOf1ItemOneOf2": {
-        "type": "object",
-        "anyOf": [
-          {
-            "required": [
-              "city"
-            ]
-          },
-          {
-            "required": [
-              "state"
-            ]
-          },
-          {
-            "required": [
-              "country"
-            ]
-          }
-        ],
-        "properties": {
-          "city": {
-            "examples": [
-              "San Francisco"
-            ],
-            "type": "string",
-            "description": "City of the lead",
-            "example": "San Francisco"
-          },
-          "state": {
-            "examples": [
-              "California"
-            ],
-            "type": "string",
-            "description": "State of the lead",
-            "example": "California"
-          },
-          "country": {
-            "examples": [
-              "United States"
-            ],
-            "type": "string",
-            "description": "Country of the lead",
-            "example": "United States"
-          }
-        },
-        "additionalProperties": false
-      },
       "CountLeadsFromSupersearchRequestSearchFiltersLocationsOneOf2IncludeItem": {
         "oneOf": [
           {
             "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersLocationsOneOf2IncludeItemOneOf1"
           },
           {
-            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersLocationsOneOf1ItemOneOf2"
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
           }
         ]
       },
@@ -115502,7 +116144,7 @@
             "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersLocationsOneOf2ExcludeItemOneOf1"
           },
           {
-            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersLocationsOneOf1ItemOneOf2"
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
           }
         ]
       },
@@ -115556,7 +116198,7 @@
             "$ref": "#/components/schemas/PreviewLeadsFromSupersearchRequestSearchFiltersLocationsOneOf2IncludeItemOneOf1"
           },
           {
-            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersLocationsOneOf1ItemOneOf2"
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
           }
         ]
       },
@@ -115566,7 +116208,7 @@
             "$ref": "#/components/schemas/PreviewLeadsFromSupersearchRequestSearchFiltersLocationsOneOf2ExcludeItemOneOf1"
           },
           {
-            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersLocationsOneOf1ItemOneOf2"
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
           }
         ]
       },
@@ -115620,7 +116262,7 @@
             "$ref": "#/components/schemas/CreateSavedSearchRequestSearchFiltersLocationsOneOf2IncludeItemOneOf1"
           },
           {
-            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersLocationsOneOf1ItemOneOf2"
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
           }
         ]
       },
@@ -115630,7 +116272,7 @@
             "$ref": "#/components/schemas/CreateSavedSearchRequestSearchFiltersLocationsOneOf2ExcludeItemOneOf1"
           },
           {
-            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersLocationsOneOf1ItemOneOf2"
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
           }
         ]
       },
@@ -115684,7 +116326,7 @@
             "$ref": "#/components/schemas/UpdateSavedSearchRequestSearchFiltersLocationsOneOf2IncludeItemOneOf1"
           },
           {
-            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersLocationsOneOf1ItemOneOf2"
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
           }
         ]
       },
@@ -115694,7 +116336,7 @@
             "$ref": "#/components/schemas/UpdateSavedSearchRequestSearchFiltersLocationsOneOf2ExcludeItemOneOf1"
           },
           {
-            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersLocationsOneOf1ItemOneOf2"
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
           }
         ]
       },
@@ -115748,7 +116390,7 @@
             "$ref": "#/components/schemas/CreateLeadFinderAgentRequestSearchFiltersLocationsOneOf2IncludeItemOneOf1"
           },
           {
-            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersLocationsOneOf1ItemOneOf2"
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
           }
         ]
       },
@@ -115758,7 +116400,7 @@
             "$ref": "#/components/schemas/CreateLeadFinderAgentRequestSearchFiltersLocationsOneOf2ExcludeItemOneOf1"
           },
           {
-            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersLocationsOneOf1ItemOneOf2"
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
           }
         ]
       },
@@ -115812,7 +116454,7 @@
             "$ref": "#/components/schemas/CreateLeadFinderAgentRequestFallbackSearchFiltersLocationsOneOf2IncludeItemOneOf1"
           },
           {
-            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersLocationsOneOf1ItemOneOf2"
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
           }
         ]
       },
@@ -115822,7 +116464,7 @@
             "$ref": "#/components/schemas/CreateLeadFinderAgentRequestFallbackSearchFiltersLocationsOneOf2ExcludeItemOneOf1"
           },
           {
-            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersLocationsOneOf1ItemOneOf2"
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
           }
         ]
       },
@@ -115876,7 +116518,7 @@
             "$ref": "#/components/schemas/UpdateLeadFinderAgentRequestSearchFiltersLocationsOneOf2IncludeItemOneOf1"
           },
           {
-            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersLocationsOneOf1ItemOneOf2"
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
           }
         ]
       },
@@ -115886,7 +116528,7 @@
             "$ref": "#/components/schemas/UpdateLeadFinderAgentRequestSearchFiltersLocationsOneOf2ExcludeItemOneOf1"
           },
           {
-            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersLocationsOneOf1ItemOneOf2"
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
           }
         ]
       },
@@ -115940,7 +116582,7 @@
             "$ref": "#/components/schemas/UpdateLeadFinderAgentRequestFallbackSearchFiltersLocationsOneOf2IncludeItemOneOf1"
           },
           {
-            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersLocationsOneOf1ItemOneOf2"
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
           }
         ]
       },
@@ -115950,7 +116592,7 @@
             "$ref": "#/components/schemas/UpdateLeadFinderAgentRequestFallbackSearchFiltersLocationsOneOf2ExcludeItemOneOf1"
           },
           {
-            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersLocationsOneOf1ItemOneOf2"
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"
           }
         ]
       },
@@ -125779,6 +126421,9 @@
           "locations": {
             "$ref": "#/components/schemas/EnrichLeadsFromSupersearchRequestSearchFiltersLocations"
           },
+          "company_locations": {
+            "$ref": "#/components/schemas/EnrichLeadsFromSupersearchRequestSearchFiltersCompanyLocations"
+          },
           "department": {
             "type": "array",
             "items": {
@@ -125993,6 +126638,9 @@
           "locations": {
             "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersLocations"
           },
+          "company_locations": {
+            "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocations"
+          },
           "department": {
             "type": "array",
             "items": {
@@ -126159,6 +126807,9 @@
           },
           "locations": {
             "$ref": "#/components/schemas/PreviewLeadsFromSupersearchRequestSearchFiltersLocations"
+          },
+          "company_locations": {
+            "$ref": "#/components/schemas/PreviewLeadsFromSupersearchRequestSearchFiltersCompanyLocations"
           },
           "department": {
             "type": "array",
@@ -126432,6 +127083,9 @@
           "locations": {
             "$ref": "#/components/schemas/CreateSavedSearchRequestSearchFiltersLocations"
           },
+          "company_locations": {
+            "$ref": "#/components/schemas/CreateSavedSearchRequestSearchFiltersCompanyLocations"
+          },
           "department": {
             "type": "array",
             "items": {
@@ -126599,6 +127253,9 @@
           "locationMode": {
             "$ref": "#/components/schemas/CreateSavedSearch200ResponseSearchFiltersLocationMode"
           },
+          "company_locations": {
+            "$ref": "#/components/schemas/CreateSavedSearch200ResponseSearchFiltersCompanyLocations"
+          },
           "department": {
             "type": "array",
             "items": {
@@ -126760,6 +127417,9 @@
           "locationMode": {
             "$ref": "#/components/schemas/GetSavedSearch200ResponseSearchFiltersLocationMode"
           },
+          "company_locations": {
+            "$ref": "#/components/schemas/GetSavedSearch200ResponseSearchFiltersCompanyLocations"
+          },
           "department": {
             "type": "array",
             "items": {
@@ -126920,6 +127580,9 @@
           },
           "locations": {
             "$ref": "#/components/schemas/UpdateSavedSearchRequestSearchFiltersLocations"
+          },
+          "company_locations": {
+            "$ref": "#/components/schemas/UpdateSavedSearchRequestSearchFiltersCompanyLocations"
           },
           "department": {
             "type": "array",
@@ -127087,6 +127750,9 @@
           },
           "locationMode": {
             "$ref": "#/components/schemas/UpdateSavedSearch200ResponseSearchFiltersLocationMode"
+          },
+          "company_locations": {
+            "$ref": "#/components/schemas/UpdateSavedSearch200ResponseSearchFiltersCompanyLocations"
           },
           "department": {
             "type": "array",
@@ -128390,6 +129056,27 @@
           }
         }
       },
+      "CreateLeadFinderAgentRequestSearchFiltersCompanyLocations": {
+        "type": "object",
+        "properties": {
+          "include": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreateLeadFinderAgentRequestSearchFiltersCompanyLocationsIncludeItem"
+            },
+            "description": "Company HQ locations to include in the search"
+          },
+          "exclude": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreateLeadFinderAgentRequestSearchFiltersCompanyLocationsExcludeItem"
+            },
+            "description": "Company HQ locations to exclude from the search"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Company HQ locations, combined with a contact \u0060locations\u0060 filter. Cannot be combined with \u0060location_mode: company\u0060."
+      },
       "CreateLeadFinderAgentRequestSearchFiltersTitle": {
         "type": "object",
         "properties": {
@@ -128537,6 +129224,27 @@
           }
         },
         "additionalProperties": false
+      },
+      "CreateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocations": {
+        "type": "object",
+        "properties": {
+          "include": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItem"
+            },
+            "description": "Company HQ locations to include in the search"
+          },
+          "exclude": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsExcludeItem"
+            },
+            "description": "Company HQ locations to exclude from the search"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Company HQ locations, combined with a contact \u0060locations\u0060 filter. Cannot be combined with \u0060location_mode: company\u0060."
       },
       "CreateLeadFinderAgentRequestFallbackSearchFiltersTitle": {
         "type": "object",
@@ -128686,6 +129394,27 @@
         },
         "additionalProperties": false
       },
+      "UpdateLeadFinderAgentRequestSearchFiltersCompanyLocations": {
+        "type": "object",
+        "properties": {
+          "include": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UpdateLeadFinderAgentRequestSearchFiltersCompanyLocationsIncludeItem"
+            },
+            "description": "Company HQ locations to include in the search"
+          },
+          "exclude": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UpdateLeadFinderAgentRequestSearchFiltersCompanyLocationsExcludeItem"
+            },
+            "description": "Company HQ locations to exclude from the search"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Company HQ locations, combined with a contact \u0060locations\u0060 filter. Cannot be combined with \u0060location_mode: company\u0060."
+      },
       "UpdateLeadFinderAgentRequestSearchFiltersTitle": {
         "type": "object",
         "properties": {
@@ -128833,6 +129562,27 @@
           }
         },
         "additionalProperties": false
+      },
+      "UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocations": {
+        "type": "object",
+        "properties": {
+          "include": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItem"
+            },
+            "description": "Company HQ locations to include in the search"
+          },
+          "exclude": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsExcludeItem"
+            },
+            "description": "Company HQ locations to exclude from the search"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Company HQ locations, combined with a contact \u0060locations\u0060 filter. Cannot be combined with \u0060location_mode: company\u0060."
       },
       "UpdateLeadFinderAgentRequestFallbackSearchFiltersTitle": {
         "type": "object",
@@ -137699,6 +138449,26 @@
           "$ref": "#/components/schemas/CreateSuperSearchEnrichmentRequestIntegrationActionsAdditionalPropertiesAdditionalProperties"
         }
       },
+      "EnrichLeadsFromSupersearchRequestSearchFiltersCompanyLocations": {
+        "type": "object",
+        "properties": {
+          "include": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EnrichLeadsFromSupersearchRequestSearchFiltersCompanyLocationsIncludeItem"
+            },
+            "description": "Company HQ locations to include in the search"
+          },
+          "exclude": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EnrichLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItem"
+            },
+            "description": "Company HQ locations to exclude from the search"
+          }
+        },
+        "description": "Company HQ locations, combined with a contact \u0060locations\u0060 filter. Cannot be combined with \u0060location_mode: company\u0060."
+      },
       "EnrichLeadsFromSupersearchRequestSearchFiltersTitle": {
         "type": "object",
         "properties": {
@@ -137840,6 +138610,26 @@
           }
         }
       },
+      "CountLeadsFromSupersearchRequestSearchFiltersCompanyLocations": {
+        "type": "object",
+        "properties": {
+          "include": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsIncludeItem"
+            },
+            "description": "Company HQ locations to include in the search"
+          },
+          "exclude": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItem"
+            },
+            "description": "Company HQ locations to exclude from the search"
+          }
+        },
+        "description": "Company HQ locations, combined with a contact \u0060locations\u0060 filter. Cannot be combined with \u0060location_mode: company\u0060."
+      },
       "CountLeadsFromSupersearchRequestSearchFiltersTitle": {
         "type": "object",
         "properties": {
@@ -137980,6 +138770,26 @@
             "description": "Subindustries of the lead company to include in the search"
           }
         }
+      },
+      "PreviewLeadsFromSupersearchRequestSearchFiltersCompanyLocations": {
+        "type": "object",
+        "properties": {
+          "include": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PreviewLeadsFromSupersearchRequestSearchFiltersCompanyLocationsIncludeItem"
+            },
+            "description": "Company HQ locations to include in the search"
+          },
+          "exclude": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PreviewLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItem"
+            },
+            "description": "Company HQ locations to exclude from the search"
+          }
+        },
+        "description": "Company HQ locations, combined with a contact \u0060locations\u0060 filter. Cannot be combined with \u0060location_mode: company\u0060."
       },
       "PreviewLeadsFromSupersearchRequestSearchFiltersTitle": {
         "type": "object",
@@ -138167,6 +138977,9 @@
           "locationMode": {
             "$ref": "#/components/schemas/ListSavedSearches200ResponseItemsItemSearchFiltersLocationMode"
           },
+          "company_locations": {
+            "$ref": "#/components/schemas/ListSavedSearches200ResponseItemsItemSearchFiltersCompanyLocations"
+          },
           "department": {
             "type": "array",
             "items": {
@@ -138315,6 +139128,26 @@
             "exclude": []
           }
         }
+      },
+      "CreateSavedSearchRequestSearchFiltersCompanyLocations": {
+        "type": "object",
+        "properties": {
+          "include": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreateSavedSearchRequestSearchFiltersCompanyLocationsIncludeItem"
+            },
+            "description": "Company HQ locations to include in the search"
+          },
+          "exclude": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreateSavedSearchRequestSearchFiltersCompanyLocationsExcludeItem"
+            },
+            "description": "Company HQ locations to exclude from the search"
+          }
+        },
+        "description": "Company HQ locations, combined with a contact \u0060locations\u0060 filter. Cannot be combined with \u0060location_mode: company\u0060."
       },
       "CreateSavedSearchRequestSearchFiltersTitle": {
         "type": "object",
@@ -138495,6 +139328,23 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/CreateSavedSearch200ResponseSearchFiltersLocationsExcludeItem"
+            }
+          }
+        }
+      },
+      "CreateSavedSearch200ResponseSearchFiltersCompanyLocations": {
+        "type": "object",
+        "properties": {
+          "include": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreateSavedSearch200ResponseSearchFiltersCompanyLocationsIncludeItem"
+            }
+          },
+          "exclude": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreateSavedSearch200ResponseSearchFiltersCompanyLocationsExcludeItem"
             }
           }
         }
@@ -138691,6 +139541,23 @@
           }
         }
       },
+      "GetSavedSearch200ResponseSearchFiltersCompanyLocations": {
+        "type": "object",
+        "properties": {
+          "include": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetSavedSearch200ResponseSearchFiltersCompanyLocationsIncludeItem"
+            }
+          },
+          "exclude": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetSavedSearch200ResponseSearchFiltersCompanyLocationsExcludeItem"
+            }
+          }
+        }
+      },
       "GetSavedSearch200ResponseSearchFiltersSignalsItem": {
         "required": [
           "key"
@@ -138840,6 +139707,26 @@
             }
           }
         }
+      },
+      "UpdateSavedSearchRequestSearchFiltersCompanyLocations": {
+        "type": "object",
+        "properties": {
+          "include": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UpdateSavedSearchRequestSearchFiltersCompanyLocationsIncludeItem"
+            },
+            "description": "Company HQ locations to include in the search"
+          },
+          "exclude": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UpdateSavedSearchRequestSearchFiltersCompanyLocationsExcludeItem"
+            },
+            "description": "Company HQ locations to exclude from the search"
+          }
+        },
+        "description": "Company HQ locations, combined with a contact \u0060locations\u0060 filter. Cannot be combined with \u0060location_mode: company\u0060."
       },
       "UpdateSavedSearchRequestSearchFiltersTitle": {
         "type": "object",
@@ -139020,6 +139907,23 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/UpdateSavedSearch200ResponseSearchFiltersLocationsExcludeItem"
+            }
+          }
+        }
+      },
+      "UpdateSavedSearch200ResponseSearchFiltersCompanyLocations": {
+        "type": "object",
+        "properties": {
+          "include": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UpdateSavedSearch200ResponseSearchFiltersCompanyLocationsIncludeItem"
+            }
+          },
+          "exclude": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UpdateSavedSearch200ResponseSearchFiltersCompanyLocationsExcludeItem"
             }
           }
         }
@@ -142726,6 +143630,23 @@
           }
         }
       },
+      "ListSavedSearches200ResponseItemsItemSearchFiltersCompanyLocations": {
+        "type": "object",
+        "properties": {
+          "include": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ListSavedSearches200ResponseItemsItemSearchFiltersCompanyLocationsIncludeItem"
+            }
+          },
+          "exclude": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ListSavedSearches200ResponseItemsItemSearchFiltersCompanyLocationsExcludeItem"
+            }
+          }
+        }
+      },
       "ListSavedSearches200ResponseItemsItemSearchFiltersSignalsItem": {
         "required": [
           "key"
@@ -142926,6 +143847,56 @@
           }
         }
       },
+      "CreateSavedSearch200ResponseSearchFiltersCompanyLocationsIncludeItem": {
+        "type": "object",
+        "properties": {
+          "place_id": {
+            "type": "string",
+            "example": "ChIJIQBpAG2ahYAR_6128GcTUEo"
+          },
+          "label": {
+            "type": "string",
+            "example": "San Francisco, CA, USA"
+          },
+          "city": {
+            "type": "string",
+            "example": "San Francisco"
+          },
+          "state": {
+            "type": "string",
+            "example": "California"
+          },
+          "country": {
+            "type": "string",
+            "example": "United States"
+          }
+        }
+      },
+      "CreateSavedSearch200ResponseSearchFiltersCompanyLocationsExcludeItem": {
+        "type": "object",
+        "properties": {
+          "place_id": {
+            "type": "string",
+            "example": "ChIJIQBpAG2ahYAR_6128GcTUEo"
+          },
+          "label": {
+            "type": "string",
+            "example": "San Francisco, CA, USA"
+          },
+          "city": {
+            "type": "string",
+            "example": "San Francisco"
+          },
+          "state": {
+            "type": "string",
+            "example": "California"
+          },
+          "country": {
+            "type": "string",
+            "example": "United States"
+          }
+        }
+      },
       "CreateSavedSearch200ResponseSearchFiltersSignalsItemKeywords": {
         "type": "object",
         "additionalProperties": {
@@ -142990,6 +143961,56 @@
           }
         }
       },
+      "GetSavedSearch200ResponseSearchFiltersCompanyLocationsIncludeItem": {
+        "type": "object",
+        "properties": {
+          "place_id": {
+            "type": "string",
+            "example": "ChIJIQBpAG2ahYAR_6128GcTUEo"
+          },
+          "label": {
+            "type": "string",
+            "example": "San Francisco, CA, USA"
+          },
+          "city": {
+            "type": "string",
+            "example": "San Francisco"
+          },
+          "state": {
+            "type": "string",
+            "example": "California"
+          },
+          "country": {
+            "type": "string",
+            "example": "United States"
+          }
+        }
+      },
+      "GetSavedSearch200ResponseSearchFiltersCompanyLocationsExcludeItem": {
+        "type": "object",
+        "properties": {
+          "place_id": {
+            "type": "string",
+            "example": "ChIJIQBpAG2ahYAR_6128GcTUEo"
+          },
+          "label": {
+            "type": "string",
+            "example": "San Francisco, CA, USA"
+          },
+          "city": {
+            "type": "string",
+            "example": "San Francisco"
+          },
+          "state": {
+            "type": "string",
+            "example": "California"
+          },
+          "country": {
+            "type": "string",
+            "example": "United States"
+          }
+        }
+      },
       "GetSavedSearch200ResponseSearchFiltersSignalsItemKeywords": {
         "type": "object",
         "additionalProperties": {
@@ -143030,6 +144051,56 @@
         }
       },
       "UpdateSavedSearch200ResponseSearchFiltersLocationsExcludeItem": {
+        "type": "object",
+        "properties": {
+          "place_id": {
+            "type": "string",
+            "example": "ChIJIQBpAG2ahYAR_6128GcTUEo"
+          },
+          "label": {
+            "type": "string",
+            "example": "San Francisco, CA, USA"
+          },
+          "city": {
+            "type": "string",
+            "example": "San Francisco"
+          },
+          "state": {
+            "type": "string",
+            "example": "California"
+          },
+          "country": {
+            "type": "string",
+            "example": "United States"
+          }
+        }
+      },
+      "UpdateSavedSearch200ResponseSearchFiltersCompanyLocationsIncludeItem": {
+        "type": "object",
+        "properties": {
+          "place_id": {
+            "type": "string",
+            "example": "ChIJIQBpAG2ahYAR_6128GcTUEo"
+          },
+          "label": {
+            "type": "string",
+            "example": "San Francisco, CA, USA"
+          },
+          "city": {
+            "type": "string",
+            "example": "San Francisco"
+          },
+          "state": {
+            "type": "string",
+            "example": "California"
+          },
+          "country": {
+            "type": "string",
+            "example": "United States"
+          }
+        }
+      },
+      "UpdateSavedSearch200ResponseSearchFiltersCompanyLocationsExcludeItem": {
         "type": "object",
         "properties": {
           "place_id": {
@@ -144407,6 +145478,56 @@
         }
       },
       "ListSavedSearches200ResponseItemsItemSearchFiltersLocationsExcludeItem": {
+        "type": "object",
+        "properties": {
+          "place_id": {
+            "type": "string",
+            "example": "ChIJIQBpAG2ahYAR_6128GcTUEo"
+          },
+          "label": {
+            "type": "string",
+            "example": "San Francisco, CA, USA"
+          },
+          "city": {
+            "type": "string",
+            "example": "San Francisco"
+          },
+          "state": {
+            "type": "string",
+            "example": "California"
+          },
+          "country": {
+            "type": "string",
+            "example": "United States"
+          }
+        }
+      },
+      "ListSavedSearches200ResponseItemsItemSearchFiltersCompanyLocationsIncludeItem": {
+        "type": "object",
+        "properties": {
+          "place_id": {
+            "type": "string",
+            "example": "ChIJIQBpAG2ahYAR_6128GcTUEo"
+          },
+          "label": {
+            "type": "string",
+            "example": "San Francisco, CA, USA"
+          },
+          "city": {
+            "type": "string",
+            "example": "San Francisco"
+          },
+          "state": {
+            "type": "string",
+            "example": "California"
+          },
+          "country": {
+            "type": "string",
+            "example": "United States"
+          }
+        }
+      },
+      "ListSavedSearches200ResponseItemsItemSearchFiltersCompanyLocationsExcludeItem": {
         "type": "object",
         "properties": {
           "place_id": {
@@ -220448,7 +221569,7 @@
     },
     {
       "name": "EngageItem",
-      "description": "A unified Engage item representing a campaign, AI agent, automation workflow, broadcast, or journey.",
+      "description": "A unified Engage item representing a campaign, AI agent, automation workflow, broadcast, journey, or in-app message.",
       "x-group": "Engage Item"
     }
   ],
@@ -221975,6 +223096,429 @@
         }
       ]
     },
+    "EnrichLeadsFromSupersearchRequestSearchFiltersCompanyLocationsIncludeItemOneOf2": {
+      "type": "object",
+      "anyOf": [
+        {
+          "required": [
+            "city"
+          ]
+        },
+        {
+          "required": [
+            "state"
+          ]
+        },
+        {
+          "required": [
+            "country"
+          ]
+        }
+      ],
+      "properties": {
+        "city": {
+          "examples": [
+            "San Francisco"
+          ],
+          "type": "string",
+          "description": "City of the lead",
+          "example": "San Francisco"
+        },
+        "state": {
+          "examples": [
+            "California"
+          ],
+          "type": "string",
+          "description": "State of the lead",
+          "example": "California"
+        },
+        "country": {
+          "examples": [
+            "United States"
+          ],
+          "type": "string",
+          "description": "Country of the lead",
+          "example": "United States"
+        }
+      },
+      "additionalProperties": false
+    },
+    "EnrichLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2": {
+      "type": "object",
+      "anyOf": [
+        {
+          "required": [
+            "city"
+          ]
+        },
+        {
+          "required": [
+            "state"
+          ]
+        },
+        {
+          "required": [
+            "country"
+          ]
+        }
+      ],
+      "properties": {
+        "city": {
+          "examples": [
+            "San Francisco"
+          ],
+          "type": "string",
+          "description": "City of the lead",
+          "example": "San Francisco"
+        },
+        "state": {
+          "examples": [
+            "California"
+          ],
+          "type": "string",
+          "description": "State of the lead",
+          "example": "California"
+        },
+        "country": {
+          "examples": [
+            "United States"
+          ],
+          "type": "string",
+          "description": "Country of the lead",
+          "example": "United States"
+        }
+      },
+      "additionalProperties": false
+    },
+    "CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsIncludeItemOneOf2": {
+      "type": "object",
+      "anyOf": [
+        {
+          "required": [
+            "city"
+          ]
+        },
+        {
+          "required": [
+            "state"
+          ]
+        },
+        {
+          "required": [
+            "country"
+          ]
+        }
+      ],
+      "properties": {
+        "city": {
+          "examples": [
+            "San Francisco"
+          ],
+          "type": "string",
+          "description": "City of the lead",
+          "example": "San Francisco"
+        },
+        "state": {
+          "examples": [
+            "California"
+          ],
+          "type": "string",
+          "description": "State of the lead",
+          "example": "California"
+        },
+        "country": {
+          "examples": [
+            "United States"
+          ],
+          "type": "string",
+          "description": "Country of the lead",
+          "example": "United States"
+        }
+      },
+      "additionalProperties": false
+    },
+    "PreviewLeadsFromSupersearchRequestSearchFiltersCompanyLocationsIncludeItemOneOf2": {
+      "type": "object",
+      "anyOf": [
+        {
+          "required": [
+            "city"
+          ]
+        },
+        {
+          "required": [
+            "state"
+          ]
+        },
+        {
+          "required": [
+            "country"
+          ]
+        }
+      ],
+      "properties": {
+        "city": {
+          "examples": [
+            "San Francisco"
+          ],
+          "type": "string",
+          "description": "City of the lead",
+          "example": "San Francisco"
+        },
+        "state": {
+          "examples": [
+            "California"
+          ],
+          "type": "string",
+          "description": "State of the lead",
+          "example": "California"
+        },
+        "country": {
+          "examples": [
+            "United States"
+          ],
+          "type": "string",
+          "description": "Country of the lead",
+          "example": "United States"
+        }
+      },
+      "additionalProperties": false
+    },
+    "PreviewLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2": {
+      "type": "object",
+      "anyOf": [
+        {
+          "required": [
+            "city"
+          ]
+        },
+        {
+          "required": [
+            "state"
+          ]
+        },
+        {
+          "required": [
+            "country"
+          ]
+        }
+      ],
+      "properties": {
+        "city": {
+          "examples": [
+            "San Francisco"
+          ],
+          "type": "string",
+          "description": "City of the lead",
+          "example": "San Francisco"
+        },
+        "state": {
+          "examples": [
+            "California"
+          ],
+          "type": "string",
+          "description": "State of the lead",
+          "example": "California"
+        },
+        "country": {
+          "examples": [
+            "United States"
+          ],
+          "type": "string",
+          "description": "Country of the lead",
+          "example": "United States"
+        }
+      },
+      "additionalProperties": false
+    },
+    "CreateSavedSearchRequestSearchFiltersCompanyLocationsIncludeItemOneOf2": {
+      "type": "object",
+      "anyOf": [
+        {
+          "required": [
+            "city"
+          ]
+        },
+        {
+          "required": [
+            "state"
+          ]
+        },
+        {
+          "required": [
+            "country"
+          ]
+        }
+      ],
+      "properties": {
+        "city": {
+          "examples": [
+            "San Francisco"
+          ],
+          "type": "string",
+          "description": "City of the lead",
+          "example": "San Francisco"
+        },
+        "state": {
+          "examples": [
+            "California"
+          ],
+          "type": "string",
+          "description": "State of the lead",
+          "example": "California"
+        },
+        "country": {
+          "examples": [
+            "United States"
+          ],
+          "type": "string",
+          "description": "Country of the lead",
+          "example": "United States"
+        }
+      },
+      "additionalProperties": false
+    },
+    "CreateSavedSearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2": {
+      "type": "object",
+      "anyOf": [
+        {
+          "required": [
+            "city"
+          ]
+        },
+        {
+          "required": [
+            "state"
+          ]
+        },
+        {
+          "required": [
+            "country"
+          ]
+        }
+      ],
+      "properties": {
+        "city": {
+          "examples": [
+            "San Francisco"
+          ],
+          "type": "string",
+          "description": "City of the lead",
+          "example": "San Francisco"
+        },
+        "state": {
+          "examples": [
+            "California"
+          ],
+          "type": "string",
+          "description": "State of the lead",
+          "example": "California"
+        },
+        "country": {
+          "examples": [
+            "United States"
+          ],
+          "type": "string",
+          "description": "Country of the lead",
+          "example": "United States"
+        }
+      },
+      "additionalProperties": false
+    },
+    "UpdateSavedSearchRequestSearchFiltersCompanyLocationsIncludeItemOneOf2": {
+      "type": "object",
+      "anyOf": [
+        {
+          "required": [
+            "city"
+          ]
+        },
+        {
+          "required": [
+            "state"
+          ]
+        },
+        {
+          "required": [
+            "country"
+          ]
+        }
+      ],
+      "properties": {
+        "city": {
+          "examples": [
+            "San Francisco"
+          ],
+          "type": "string",
+          "description": "City of the lead",
+          "example": "San Francisco"
+        },
+        "state": {
+          "examples": [
+            "California"
+          ],
+          "type": "string",
+          "description": "State of the lead",
+          "example": "California"
+        },
+        "country": {
+          "examples": [
+            "United States"
+          ],
+          "type": "string",
+          "description": "Country of the lead",
+          "example": "United States"
+        }
+      },
+      "additionalProperties": false
+    },
+    "UpdateSavedSearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2": {
+      "type": "object",
+      "anyOf": [
+        {
+          "required": [
+            "city"
+          ]
+        },
+        {
+          "required": [
+            "state"
+          ]
+        },
+        {
+          "required": [
+            "country"
+          ]
+        }
+      ],
+      "properties": {
+        "city": {
+          "examples": [
+            "San Francisco"
+          ],
+          "type": "string",
+          "description": "City of the lead",
+          "example": "San Francisco"
+        },
+        "state": {
+          "examples": [
+            "California"
+          ],
+          "type": "string",
+          "description": "State of the lead",
+          "example": "California"
+        },
+        "country": {
+          "examples": [
+            "United States"
+          ],
+          "type": "string",
+          "description": "Country of the lead",
+          "example": "United States"
+        }
+      },
+      "additionalProperties": false
+    },
     "ForwardEmailRequestAnyOf1BodyAnyOf1": {
       "required": [
         "html"
@@ -221998,6 +223542,382 @@
           "type": "string"
         }
       }
+    },
+    "CreateLeadFinderAgentRequestSearchFiltersCompanyLocationsIncludeItemOneOf2": {
+      "type": "object",
+      "anyOf": [
+        {
+          "required": [
+            "city"
+          ]
+        },
+        {
+          "required": [
+            "state"
+          ]
+        },
+        {
+          "required": [
+            "country"
+          ]
+        }
+      ],
+      "properties": {
+        "city": {
+          "examples": [
+            "San Francisco"
+          ],
+          "type": "string",
+          "description": "City of the lead",
+          "example": "San Francisco"
+        },
+        "state": {
+          "examples": [
+            "California"
+          ],
+          "type": "string",
+          "description": "State of the lead",
+          "example": "California"
+        },
+        "country": {
+          "examples": [
+            "United States"
+          ],
+          "type": "string",
+          "description": "Country of the lead",
+          "example": "United States"
+        }
+      },
+      "additionalProperties": false
+    },
+    "CreateLeadFinderAgentRequestSearchFiltersCompanyLocationsExcludeItemOneOf2": {
+      "type": "object",
+      "anyOf": [
+        {
+          "required": [
+            "city"
+          ]
+        },
+        {
+          "required": [
+            "state"
+          ]
+        },
+        {
+          "required": [
+            "country"
+          ]
+        }
+      ],
+      "properties": {
+        "city": {
+          "examples": [
+            "San Francisco"
+          ],
+          "type": "string",
+          "description": "City of the lead",
+          "example": "San Francisco"
+        },
+        "state": {
+          "examples": [
+            "California"
+          ],
+          "type": "string",
+          "description": "State of the lead",
+          "example": "California"
+        },
+        "country": {
+          "examples": [
+            "United States"
+          ],
+          "type": "string",
+          "description": "Country of the lead",
+          "example": "United States"
+        }
+      },
+      "additionalProperties": false
+    },
+    "CreateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf2": {
+      "type": "object",
+      "anyOf": [
+        {
+          "required": [
+            "city"
+          ]
+        },
+        {
+          "required": [
+            "state"
+          ]
+        },
+        {
+          "required": [
+            "country"
+          ]
+        }
+      ],
+      "properties": {
+        "city": {
+          "examples": [
+            "San Francisco"
+          ],
+          "type": "string",
+          "description": "City of the lead",
+          "example": "San Francisco"
+        },
+        "state": {
+          "examples": [
+            "California"
+          ],
+          "type": "string",
+          "description": "State of the lead",
+          "example": "California"
+        },
+        "country": {
+          "examples": [
+            "United States"
+          ],
+          "type": "string",
+          "description": "Country of the lead",
+          "example": "United States"
+        }
+      },
+      "additionalProperties": false
+    },
+    "CreateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsExcludeItemOneOf2": {
+      "type": "object",
+      "anyOf": [
+        {
+          "required": [
+            "city"
+          ]
+        },
+        {
+          "required": [
+            "state"
+          ]
+        },
+        {
+          "required": [
+            "country"
+          ]
+        }
+      ],
+      "properties": {
+        "city": {
+          "examples": [
+            "San Francisco"
+          ],
+          "type": "string",
+          "description": "City of the lead",
+          "example": "San Francisco"
+        },
+        "state": {
+          "examples": [
+            "California"
+          ],
+          "type": "string",
+          "description": "State of the lead",
+          "example": "California"
+        },
+        "country": {
+          "examples": [
+            "United States"
+          ],
+          "type": "string",
+          "description": "Country of the lead",
+          "example": "United States"
+        }
+      },
+      "additionalProperties": false
+    },
+    "UpdateLeadFinderAgentRequestSearchFiltersCompanyLocationsIncludeItemOneOf2": {
+      "type": "object",
+      "anyOf": [
+        {
+          "required": [
+            "city"
+          ]
+        },
+        {
+          "required": [
+            "state"
+          ]
+        },
+        {
+          "required": [
+            "country"
+          ]
+        }
+      ],
+      "properties": {
+        "city": {
+          "examples": [
+            "San Francisco"
+          ],
+          "type": "string",
+          "description": "City of the lead",
+          "example": "San Francisco"
+        },
+        "state": {
+          "examples": [
+            "California"
+          ],
+          "type": "string",
+          "description": "State of the lead",
+          "example": "California"
+        },
+        "country": {
+          "examples": [
+            "United States"
+          ],
+          "type": "string",
+          "description": "Country of the lead",
+          "example": "United States"
+        }
+      },
+      "additionalProperties": false
+    },
+    "UpdateLeadFinderAgentRequestSearchFiltersCompanyLocationsExcludeItemOneOf2": {
+      "type": "object",
+      "anyOf": [
+        {
+          "required": [
+            "city"
+          ]
+        },
+        {
+          "required": [
+            "state"
+          ]
+        },
+        {
+          "required": [
+            "country"
+          ]
+        }
+      ],
+      "properties": {
+        "city": {
+          "examples": [
+            "San Francisco"
+          ],
+          "type": "string",
+          "description": "City of the lead",
+          "example": "San Francisco"
+        },
+        "state": {
+          "examples": [
+            "California"
+          ],
+          "type": "string",
+          "description": "State of the lead",
+          "example": "California"
+        },
+        "country": {
+          "examples": [
+            "United States"
+          ],
+          "type": "string",
+          "description": "Country of the lead",
+          "example": "United States"
+        }
+      },
+      "additionalProperties": false
+    },
+    "UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf2": {
+      "type": "object",
+      "anyOf": [
+        {
+          "required": [
+            "city"
+          ]
+        },
+        {
+          "required": [
+            "state"
+          ]
+        },
+        {
+          "required": [
+            "country"
+          ]
+        }
+      ],
+      "properties": {
+        "city": {
+          "examples": [
+            "San Francisco"
+          ],
+          "type": "string",
+          "description": "City of the lead",
+          "example": "San Francisco"
+        },
+        "state": {
+          "examples": [
+            "California"
+          ],
+          "type": "string",
+          "description": "State of the lead",
+          "example": "California"
+        },
+        "country": {
+          "examples": [
+            "United States"
+          ],
+          "type": "string",
+          "description": "Country of the lead",
+          "example": "United States"
+        }
+      },
+      "additionalProperties": false
+    },
+    "UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsExcludeItemOneOf2": {
+      "type": "object",
+      "anyOf": [
+        {
+          "required": [
+            "city"
+          ]
+        },
+        {
+          "required": [
+            "state"
+          ]
+        },
+        {
+          "required": [
+            "country"
+          ]
+        }
+      ],
+      "properties": {
+        "city": {
+          "examples": [
+            "San Francisco"
+          ],
+          "type": "string",
+          "description": "City of the lead",
+          "example": "San Francisco"
+        },
+        "state": {
+          "examples": [
+            "California"
+          ],
+          "type": "string",
+          "description": "State of the lead",
+          "example": "California"
+        },
+        "country": {
+          "examples": [
+            "United States"
+          ],
+          "type": "string",
+          "description": "Country of the lead",
+          "example": "United States"
+        }
+      },
+      "additionalProperties": false
     },
     "EnrichLeadsFromSupersearchRequestSearchFiltersLocationsOneOf1ItemOneOf2": {
       "type": "object",
@@ -222089,6 +224009,53 @@
           "type": "number"
         }
       }
+    },
+    "CountLeadsFromSupersearchRequestSearchFiltersLocationsOneOf1ItemOneOf2": {
+      "type": "object",
+      "anyOf": [
+        {
+          "required": [
+            "city"
+          ]
+        },
+        {
+          "required": [
+            "state"
+          ]
+        },
+        {
+          "required": [
+            "country"
+          ]
+        }
+      ],
+      "properties": {
+        "city": {
+          "examples": [
+            "San Francisco"
+          ],
+          "type": "string",
+          "description": "City of the lead",
+          "example": "San Francisco"
+        },
+        "state": {
+          "examples": [
+            "California"
+          ],
+          "type": "string",
+          "description": "State of the lead",
+          "example": "California"
+        },
+        "country": {
+          "examples": [
+            "United States"
+          ],
+          "type": "string",
+          "description": "Country of the lead",
+          "example": "United States"
+        }
+      },
+      "additionalProperties": false
     },
     "CountLeadsFromSupersearchRequestSearchFiltersEmployeeCountItemOneOf4AnyOf1": {
       "required": [

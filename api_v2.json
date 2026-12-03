@@ -13474,7 +13474,7 @@
       },
       "EngageItem": {
         "title": "Engage Item",
-        "description": "A unified Engage item representing a campaign, AI agent, automation workflow, broadcast, or journey.",
+        "description": "A unified Engage item representing a campaign, AI agent, automation workflow, broadcast, journey, or in-app message.",
         "x-tags": [
           "Schemas",
           "EngageItem"
@@ -13489,7 +13489,7 @@
           },
           "type": {
             "type": "string",
-            "description": "The type of Engage item: ai_agent, campaign, automation, broadcast, or journey",
+            "description": "The type of Engage item: ai_agent, campaign, automation, broadcast, journey, or in_app_message",
             "readOnly": true,
             "example": "campaign"
           },
@@ -82627,6 +82627,173 @@
                           }
                         ]
                       },
+                      "company_locations": {
+                        "type": "object",
+                        "properties": {
+                          "include": {
+                            "type": "array",
+                            "items": {
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "place_id": {
+                                      "type": "string",
+                                      "examples": [
+                                        "ChIJN1t_t3uEmsRUso9K6W47H4"
+                                      ],
+                                      "description": "Google Maps Place ID of the lead\u0027s location (https://developers.google.com/maps/documentation/places/web-service/place-id)",
+                                      "example": "ChIJN1t_t3uEmsRUso9K6W47H4"
+                                    },
+                                    "label": {
+                                      "type": "string",
+                                      "examples": [
+                                        "San Francisco, CA, USA"
+                                      ],
+                                      "description": "Label of the lead\u0027s location",
+                                      "example": "San Francisco, CA, USA"
+                                    }
+                                  },
+                                  "required": [
+                                    "place_id"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "city": {
+                                      "type": "string",
+                                      "examples": [
+                                        "San Francisco"
+                                      ],
+                                      "description": "City of the lead",
+                                      "example": "San Francisco"
+                                    },
+                                    "state": {
+                                      "type": "string",
+                                      "examples": [
+                                        "California"
+                                      ],
+                                      "description": "State of the lead",
+                                      "example": "California"
+                                    },
+                                    "country": {
+                                      "type": "string",
+                                      "examples": [
+                                        "United States"
+                                      ],
+                                      "description": "Country of the lead",
+                                      "example": "United States"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "anyOf": [
+                                    {
+                                      "required": [
+                                        "city"
+                                      ]
+                                    },
+                                    {
+                                      "required": [
+                                        "state"
+                                      ]
+                                    },
+                                    {
+                                      "required": [
+                                        "country"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            "description": "Company HQ locations to include in the search"
+                          },
+                          "exclude": {
+                            "type": "array",
+                            "items": {
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "place_id": {
+                                      "type": "string",
+                                      "examples": [
+                                        "ChIJN1t_t3uEmsRUso9K6W47H4"
+                                      ],
+                                      "description": "Google Maps Place ID of the lead\u0027s location (https://developers.google.com/maps/documentation/places/web-service/place-id)",
+                                      "example": "ChIJN1t_t3uEmsRUso9K6W47H4"
+                                    },
+                                    "label": {
+                                      "type": "string",
+                                      "examples": [
+                                        "San Francisco, CA, USA"
+                                      ],
+                                      "description": "Label of the lead\u0027s location",
+                                      "example": "San Francisco, CA, USA"
+                                    }
+                                  },
+                                  "required": [
+                                    "place_id"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "city": {
+                                      "type": "string",
+                                      "examples": [
+                                        "San Francisco"
+                                      ],
+                                      "description": "City of the lead",
+                                      "example": "San Francisco"
+                                    },
+                                    "state": {
+                                      "type": "string",
+                                      "examples": [
+                                        "California"
+                                      ],
+                                      "description": "State of the lead",
+                                      "example": "California"
+                                    },
+                                    "country": {
+                                      "type": "string",
+                                      "examples": [
+                                        "United States"
+                                      ],
+                                      "description": "Country of the lead",
+                                      "example": "United States"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "anyOf": [
+                                    {
+                                      "required": [
+                                        "city"
+                                      ]
+                                    },
+                                    {
+                                      "required": [
+                                        "state"
+                                      ]
+                                    },
+                                    {
+                                      "required": [
+                                        "country"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            "description": "Company HQ locations to exclude from the search"
+                          }
+                        },
+                        "description": "Company HQ locations, combined with a contact \u0060locations\u0060 filter. Cannot be combined with \u0060location_mode: company\u0060.",
+                        "additionalProperties": false
+                      },
                       "department": {
                         "type": "array",
                         "items": {
@@ -84550,6 +84717,173 @@
                             "additionalProperties": false
                           }
                         ]
+                      },
+                      "company_locations": {
+                        "type": "object",
+                        "properties": {
+                          "include": {
+                            "type": "array",
+                            "items": {
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "place_id": {
+                                      "type": "string",
+                                      "examples": [
+                                        "ChIJN1t_t3uEmsRUso9K6W47H4"
+                                      ],
+                                      "description": "Google Maps Place ID of the lead\u0027s location (https://developers.google.com/maps/documentation/places/web-service/place-id)",
+                                      "example": "ChIJN1t_t3uEmsRUso9K6W47H4"
+                                    },
+                                    "label": {
+                                      "type": "string",
+                                      "examples": [
+                                        "San Francisco, CA, USA"
+                                      ],
+                                      "description": "Label of the lead\u0027s location",
+                                      "example": "San Francisco, CA, USA"
+                                    }
+                                  },
+                                  "required": [
+                                    "place_id"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "city": {
+                                      "type": "string",
+                                      "examples": [
+                                        "San Francisco"
+                                      ],
+                                      "description": "City of the lead",
+                                      "example": "San Francisco"
+                                    },
+                                    "state": {
+                                      "type": "string",
+                                      "examples": [
+                                        "California"
+                                      ],
+                                      "description": "State of the lead",
+                                      "example": "California"
+                                    },
+                                    "country": {
+                                      "type": "string",
+                                      "examples": [
+                                        "United States"
+                                      ],
+                                      "description": "Country of the lead",
+                                      "example": "United States"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "anyOf": [
+                                    {
+                                      "required": [
+                                        "city"
+                                      ]
+                                    },
+                                    {
+                                      "required": [
+                                        "state"
+                                      ]
+                                    },
+                                    {
+                                      "required": [
+                                        "country"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            "description": "Company HQ locations to include in the search"
+                          },
+                          "exclude": {
+                            "type": "array",
+                            "items": {
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "place_id": {
+                                      "type": "string",
+                                      "examples": [
+                                        "ChIJN1t_t3uEmsRUso9K6W47H4"
+                                      ],
+                                      "description": "Google Maps Place ID of the lead\u0027s location (https://developers.google.com/maps/documentation/places/web-service/place-id)",
+                                      "example": "ChIJN1t_t3uEmsRUso9K6W47H4"
+                                    },
+                                    "label": {
+                                      "type": "string",
+                                      "examples": [
+                                        "San Francisco, CA, USA"
+                                      ],
+                                      "description": "Label of the lead\u0027s location",
+                                      "example": "San Francisco, CA, USA"
+                                    }
+                                  },
+                                  "required": [
+                                    "place_id"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "city": {
+                                      "type": "string",
+                                      "examples": [
+                                        "San Francisco"
+                                      ],
+                                      "description": "City of the lead",
+                                      "example": "San Francisco"
+                                    },
+                                    "state": {
+                                      "type": "string",
+                                      "examples": [
+                                        "California"
+                                      ],
+                                      "description": "State of the lead",
+                                      "example": "California"
+                                    },
+                                    "country": {
+                                      "type": "string",
+                                      "examples": [
+                                        "United States"
+                                      ],
+                                      "description": "Country of the lead",
+                                      "example": "United States"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "anyOf": [
+                                    {
+                                      "required": [
+                                        "city"
+                                      ]
+                                    },
+                                    {
+                                      "required": [
+                                        "state"
+                                      ]
+                                    },
+                                    {
+                                      "required": [
+                                        "country"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            "description": "Company HQ locations to exclude from the search"
+                          }
+                        },
+                        "description": "Company HQ locations, combined with a contact \u0060locations\u0060 filter. Cannot be combined with \u0060location_mode: company\u0060.",
+                        "additionalProperties": false
                       },
                       "department": {
                         "type": "array",
@@ -87163,6 +87497,173 @@
                           }
                         ]
                       },
+                      "company_locations": {
+                        "type": "object",
+                        "properties": {
+                          "include": {
+                            "type": "array",
+                            "items": {
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "place_id": {
+                                      "type": "string",
+                                      "examples": [
+                                        "ChIJN1t_t3uEmsRUso9K6W47H4"
+                                      ],
+                                      "description": "Google Maps Place ID of the lead\u0027s location (https://developers.google.com/maps/documentation/places/web-service/place-id)",
+                                      "example": "ChIJN1t_t3uEmsRUso9K6W47H4"
+                                    },
+                                    "label": {
+                                      "type": "string",
+                                      "examples": [
+                                        "San Francisco, CA, USA"
+                                      ],
+                                      "description": "Label of the lead\u0027s location",
+                                      "example": "San Francisco, CA, USA"
+                                    }
+                                  },
+                                  "required": [
+                                    "place_id"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "city": {
+                                      "type": "string",
+                                      "examples": [
+                                        "San Francisco"
+                                      ],
+                                      "description": "City of the lead",
+                                      "example": "San Francisco"
+                                    },
+                                    "state": {
+                                      "type": "string",
+                                      "examples": [
+                                        "California"
+                                      ],
+                                      "description": "State of the lead",
+                                      "example": "California"
+                                    },
+                                    "country": {
+                                      "type": "string",
+                                      "examples": [
+                                        "United States"
+                                      ],
+                                      "description": "Country of the lead",
+                                      "example": "United States"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "anyOf": [
+                                    {
+                                      "required": [
+                                        "city"
+                                      ]
+                                    },
+                                    {
+                                      "required": [
+                                        "state"
+                                      ]
+                                    },
+                                    {
+                                      "required": [
+                                        "country"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            "description": "Company HQ locations to include in the search"
+                          },
+                          "exclude": {
+                            "type": "array",
+                            "items": {
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "place_id": {
+                                      "type": "string",
+                                      "examples": [
+                                        "ChIJN1t_t3uEmsRUso9K6W47H4"
+                                      ],
+                                      "description": "Google Maps Place ID of the lead\u0027s location (https://developers.google.com/maps/documentation/places/web-service/place-id)",
+                                      "example": "ChIJN1t_t3uEmsRUso9K6W47H4"
+                                    },
+                                    "label": {
+                                      "type": "string",
+                                      "examples": [
+                                        "San Francisco, CA, USA"
+                                      ],
+                                      "description": "Label of the lead\u0027s location",
+                                      "example": "San Francisco, CA, USA"
+                                    }
+                                  },
+                                  "required": [
+                                    "place_id"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "city": {
+                                      "type": "string",
+                                      "examples": [
+                                        "San Francisco"
+                                      ],
+                                      "description": "City of the lead",
+                                      "example": "San Francisco"
+                                    },
+                                    "state": {
+                                      "type": "string",
+                                      "examples": [
+                                        "California"
+                                      ],
+                                      "description": "State of the lead",
+                                      "example": "California"
+                                    },
+                                    "country": {
+                                      "type": "string",
+                                      "examples": [
+                                        "United States"
+                                      ],
+                                      "description": "Country of the lead",
+                                      "example": "United States"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "anyOf": [
+                                    {
+                                      "required": [
+                                        "city"
+                                      ]
+                                    },
+                                    {
+                                      "required": [
+                                        "state"
+                                      ]
+                                    },
+                                    {
+                                      "required": [
+                                        "country"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            "description": "Company HQ locations to exclude from the search"
+                          }
+                        },
+                        "description": "Company HQ locations, combined with a contact \u0060locations\u0060 filter. Cannot be combined with \u0060location_mode: company\u0060.",
+                        "additionalProperties": false
+                      },
                       "department": {
                         "type": "array",
                         "items": {
@@ -89091,6 +89592,173 @@
                                 "additionalProperties": false
                               }
                             ]
+                          },
+                          "company_locations": {
+                            "type": "object",
+                            "properties": {
+                              "include": {
+                                "type": "array",
+                                "items": {
+                                  "oneOf": [
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "place_id": {
+                                          "type": "string",
+                                          "examples": [
+                                            "ChIJN1t_t3uEmsRUso9K6W47H4"
+                                          ],
+                                          "description": "Google Maps Place ID of the lead\u0027s location (https://developers.google.com/maps/documentation/places/web-service/place-id)",
+                                          "example": "ChIJN1t_t3uEmsRUso9K6W47H4"
+                                        },
+                                        "label": {
+                                          "type": "string",
+                                          "examples": [
+                                            "San Francisco, CA, USA"
+                                          ],
+                                          "description": "Label of the lead\u0027s location",
+                                          "example": "San Francisco, CA, USA"
+                                        }
+                                      },
+                                      "required": [
+                                        "place_id"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "city": {
+                                          "type": "string",
+                                          "examples": [
+                                            "San Francisco"
+                                          ],
+                                          "description": "City of the lead",
+                                          "example": "San Francisco"
+                                        },
+                                        "state": {
+                                          "type": "string",
+                                          "examples": [
+                                            "California"
+                                          ],
+                                          "description": "State of the lead",
+                                          "example": "California"
+                                        },
+                                        "country": {
+                                          "type": "string",
+                                          "examples": [
+                                            "United States"
+                                          ],
+                                          "description": "Country of the lead",
+                                          "example": "United States"
+                                        }
+                                      },
+                                      "additionalProperties": false,
+                                      "anyOf": [
+                                        {
+                                          "required": [
+                                            "city"
+                                          ]
+                                        },
+                                        {
+                                          "required": [
+                                            "state"
+                                          ]
+                                        },
+                                        {
+                                          "required": [
+                                            "country"
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                "description": "Company HQ locations to include in the search"
+                              },
+                              "exclude": {
+                                "type": "array",
+                                "items": {
+                                  "oneOf": [
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "place_id": {
+                                          "type": "string",
+                                          "examples": [
+                                            "ChIJN1t_t3uEmsRUso9K6W47H4"
+                                          ],
+                                          "description": "Google Maps Place ID of the lead\u0027s location (https://developers.google.com/maps/documentation/places/web-service/place-id)",
+                                          "example": "ChIJN1t_t3uEmsRUso9K6W47H4"
+                                        },
+                                        "label": {
+                                          "type": "string",
+                                          "examples": [
+                                            "San Francisco, CA, USA"
+                                          ],
+                                          "description": "Label of the lead\u0027s location",
+                                          "example": "San Francisco, CA, USA"
+                                        }
+                                      },
+                                      "required": [
+                                        "place_id"
+                                      ],
+                                      "additionalProperties": false
+                                    },
+                                    {
+                                      "type": "object",
+                                      "properties": {
+                                        "city": {
+                                          "type": "string",
+                                          "examples": [
+                                            "San Francisco"
+                                          ],
+                                          "description": "City of the lead",
+                                          "example": "San Francisco"
+                                        },
+                                        "state": {
+                                          "type": "string",
+                                          "examples": [
+                                            "California"
+                                          ],
+                                          "description": "State of the lead",
+                                          "example": "California"
+                                        },
+                                        "country": {
+                                          "type": "string",
+                                          "examples": [
+                                            "United States"
+                                          ],
+                                          "description": "Country of the lead",
+                                          "example": "United States"
+                                        }
+                                      },
+                                      "additionalProperties": false,
+                                      "anyOf": [
+                                        {
+                                          "required": [
+                                            "city"
+                                          ]
+                                        },
+                                        {
+                                          "required": [
+                                            "state"
+                                          ]
+                                        },
+                                        {
+                                          "required": [
+                                            "country"
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                "description": "Company HQ locations to exclude from the search"
+                              }
+                            },
+                            "description": "Company HQ locations, combined with a contact \u0060locations\u0060 filter. Cannot be combined with \u0060location_mode: company\u0060.",
+                            "additionalProperties": false
                           },
                           "department": {
                             "type": "array",
@@ -163613,6 +164281,172 @@
                           }
                         ]
                       },
+                      "company_locations": {
+                        "type": "object",
+                        "properties": {
+                          "include": {
+                            "type": "array",
+                            "items": {
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "place_id": {
+                                      "type": "string",
+                                      "examples": [
+                                        "ChIJN1t_t3uEmsRUso9K6W47H4"
+                                      ],
+                                      "description": "Google Maps Place ID of the lead\u0027s location (https://developers.google.com/maps/documentation/places/web-service/place-id)",
+                                      "example": "ChIJN1t_t3uEmsRUso9K6W47H4"
+                                    },
+                                    "label": {
+                                      "type": "string",
+                                      "examples": [
+                                        "San Francisco, CA, USA"
+                                      ],
+                                      "description": "Label of the lead\u0027s location",
+                                      "example": "San Francisco, CA, USA"
+                                    }
+                                  },
+                                  "required": [
+                                    "place_id"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "city": {
+                                      "type": "string",
+                                      "examples": [
+                                        "San Francisco"
+                                      ],
+                                      "description": "City of the lead",
+                                      "example": "San Francisco"
+                                    },
+                                    "state": {
+                                      "type": "string",
+                                      "examples": [
+                                        "California"
+                                      ],
+                                      "description": "State of the lead",
+                                      "example": "California"
+                                    },
+                                    "country": {
+                                      "type": "string",
+                                      "examples": [
+                                        "United States"
+                                      ],
+                                      "description": "Country of the lead",
+                                      "example": "United States"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "anyOf": [
+                                    {
+                                      "required": [
+                                        "city"
+                                      ]
+                                    },
+                                    {
+                                      "required": [
+                                        "state"
+                                      ]
+                                    },
+                                    {
+                                      "required": [
+                                        "country"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            "description": "Company HQ locations to include in the search"
+                          },
+                          "exclude": {
+                            "type": "array",
+                            "items": {
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "place_id": {
+                                      "type": "string",
+                                      "examples": [
+                                        "ChIJN1t_t3uEmsRUso9K6W47H4"
+                                      ],
+                                      "description": "Google Maps Place ID of the lead\u0027s location (https://developers.google.com/maps/documentation/places/web-service/place-id)",
+                                      "example": "ChIJN1t_t3uEmsRUso9K6W47H4"
+                                    },
+                                    "label": {
+                                      "type": "string",
+                                      "examples": [
+                                        "San Francisco, CA, USA"
+                                      ],
+                                      "description": "Label of the lead\u0027s location",
+                                      "example": "San Francisco, CA, USA"
+                                    }
+                                  },
+                                  "required": [
+                                    "place_id"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "city": {
+                                      "type": "string",
+                                      "examples": [
+                                        "San Francisco"
+                                      ],
+                                      "description": "City of the lead",
+                                      "example": "San Francisco"
+                                    },
+                                    "state": {
+                                      "type": "string",
+                                      "examples": [
+                                        "California"
+                                      ],
+                                      "description": "State of the lead",
+                                      "example": "California"
+                                    },
+                                    "country": {
+                                      "type": "string",
+                                      "examples": [
+                                        "United States"
+                                      ],
+                                      "description": "Country of the lead",
+                                      "example": "United States"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "anyOf": [
+                                    {
+                                      "required": [
+                                        "city"
+                                      ]
+                                    },
+                                    {
+                                      "required": [
+                                        "state"
+                                      ]
+                                    },
+                                    {
+                                      "required": [
+                                        "country"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            "description": "Company HQ locations to exclude from the search"
+                          }
+                        },
+                        "description": "Company HQ locations, combined with a contact \u0060locations\u0060 filter. Cannot be combined with \u0060location_mode: company\u0060."
+                      },
                       "department": {
                         "type": "array",
                         "items": {
@@ -166396,6 +167230,172 @@
                           }
                         ]
                       },
+                      "company_locations": {
+                        "type": "object",
+                        "properties": {
+                          "include": {
+                            "type": "array",
+                            "items": {
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "place_id": {
+                                      "type": "string",
+                                      "examples": [
+                                        "ChIJN1t_t3uEmsRUso9K6W47H4"
+                                      ],
+                                      "description": "Google Maps Place ID of the lead\u0027s location (https://developers.google.com/maps/documentation/places/web-service/place-id)",
+                                      "example": "ChIJN1t_t3uEmsRUso9K6W47H4"
+                                    },
+                                    "label": {
+                                      "type": "string",
+                                      "examples": [
+                                        "San Francisco, CA, USA"
+                                      ],
+                                      "description": "Label of the lead\u0027s location",
+                                      "example": "San Francisco, CA, USA"
+                                    }
+                                  },
+                                  "required": [
+                                    "place_id"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "city": {
+                                      "type": "string",
+                                      "examples": [
+                                        "San Francisco"
+                                      ],
+                                      "description": "City of the lead",
+                                      "example": "San Francisco"
+                                    },
+                                    "state": {
+                                      "type": "string",
+                                      "examples": [
+                                        "California"
+                                      ],
+                                      "description": "State of the lead",
+                                      "example": "California"
+                                    },
+                                    "country": {
+                                      "type": "string",
+                                      "examples": [
+                                        "United States"
+                                      ],
+                                      "description": "Country of the lead",
+                                      "example": "United States"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "anyOf": [
+                                    {
+                                      "required": [
+                                        "city"
+                                      ]
+                                    },
+                                    {
+                                      "required": [
+                                        "state"
+                                      ]
+                                    },
+                                    {
+                                      "required": [
+                                        "country"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            "description": "Company HQ locations to include in the search"
+                          },
+                          "exclude": {
+                            "type": "array",
+                            "items": {
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "place_id": {
+                                      "type": "string",
+                                      "examples": [
+                                        "ChIJN1t_t3uEmsRUso9K6W47H4"
+                                      ],
+                                      "description": "Google Maps Place ID of the lead\u0027s location (https://developers.google.com/maps/documentation/places/web-service/place-id)",
+                                      "example": "ChIJN1t_t3uEmsRUso9K6W47H4"
+                                    },
+                                    "label": {
+                                      "type": "string",
+                                      "examples": [
+                                        "San Francisco, CA, USA"
+                                      ],
+                                      "description": "Label of the lead\u0027s location",
+                                      "example": "San Francisco, CA, USA"
+                                    }
+                                  },
+                                  "required": [
+                                    "place_id"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "city": {
+                                      "type": "string",
+                                      "examples": [
+                                        "San Francisco"
+                                      ],
+                                      "description": "City of the lead",
+                                      "example": "San Francisco"
+                                    },
+                                    "state": {
+                                      "type": "string",
+                                      "examples": [
+                                        "California"
+                                      ],
+                                      "description": "State of the lead",
+                                      "example": "California"
+                                    },
+                                    "country": {
+                                      "type": "string",
+                                      "examples": [
+                                        "United States"
+                                      ],
+                                      "description": "Country of the lead",
+                                      "example": "United States"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "anyOf": [
+                                    {
+                                      "required": [
+                                        "city"
+                                      ]
+                                    },
+                                    {
+                                      "required": [
+                                        "state"
+                                      ]
+                                    },
+                                    {
+                                      "required": [
+                                        "country"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            "description": "Company HQ locations to exclude from the search"
+                          }
+                        },
+                        "description": "Company HQ locations, combined with a contact \u0060locations\u0060 filter. Cannot be combined with \u0060location_mode: company\u0060."
+                      },
                       "department": {
                         "type": "array",
                         "items": {
@@ -168571,6 +169571,172 @@
                             "description": "Locations to include or exclude in the search"
                           }
                         ]
+                      },
+                      "company_locations": {
+                        "type": "object",
+                        "properties": {
+                          "include": {
+                            "type": "array",
+                            "items": {
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "place_id": {
+                                      "type": "string",
+                                      "examples": [
+                                        "ChIJN1t_t3uEmsRUso9K6W47H4"
+                                      ],
+                                      "description": "Google Maps Place ID of the lead\u0027s location (https://developers.google.com/maps/documentation/places/web-service/place-id)",
+                                      "example": "ChIJN1t_t3uEmsRUso9K6W47H4"
+                                    },
+                                    "label": {
+                                      "type": "string",
+                                      "examples": [
+                                        "San Francisco, CA, USA"
+                                      ],
+                                      "description": "Label of the lead\u0027s location",
+                                      "example": "San Francisco, CA, USA"
+                                    }
+                                  },
+                                  "required": [
+                                    "place_id"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "city": {
+                                      "type": "string",
+                                      "examples": [
+                                        "San Francisco"
+                                      ],
+                                      "description": "City of the lead",
+                                      "example": "San Francisco"
+                                    },
+                                    "state": {
+                                      "type": "string",
+                                      "examples": [
+                                        "California"
+                                      ],
+                                      "description": "State of the lead",
+                                      "example": "California"
+                                    },
+                                    "country": {
+                                      "type": "string",
+                                      "examples": [
+                                        "United States"
+                                      ],
+                                      "description": "Country of the lead",
+                                      "example": "United States"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "anyOf": [
+                                    {
+                                      "required": [
+                                        "city"
+                                      ]
+                                    },
+                                    {
+                                      "required": [
+                                        "state"
+                                      ]
+                                    },
+                                    {
+                                      "required": [
+                                        "country"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            "description": "Company HQ locations to include in the search"
+                          },
+                          "exclude": {
+                            "type": "array",
+                            "items": {
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "place_id": {
+                                      "type": "string",
+                                      "examples": [
+                                        "ChIJN1t_t3uEmsRUso9K6W47H4"
+                                      ],
+                                      "description": "Google Maps Place ID of the lead\u0027s location (https://developers.google.com/maps/documentation/places/web-service/place-id)",
+                                      "example": "ChIJN1t_t3uEmsRUso9K6W47H4"
+                                    },
+                                    "label": {
+                                      "type": "string",
+                                      "examples": [
+                                        "San Francisco, CA, USA"
+                                      ],
+                                      "description": "Label of the lead\u0027s location",
+                                      "example": "San Francisco, CA, USA"
+                                    }
+                                  },
+                                  "required": [
+                                    "place_id"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "city": {
+                                      "type": "string",
+                                      "examples": [
+                                        "San Francisco"
+                                      ],
+                                      "description": "City of the lead",
+                                      "example": "San Francisco"
+                                    },
+                                    "state": {
+                                      "type": "string",
+                                      "examples": [
+                                        "California"
+                                      ],
+                                      "description": "State of the lead",
+                                      "example": "California"
+                                    },
+                                    "country": {
+                                      "type": "string",
+                                      "examples": [
+                                        "United States"
+                                      ],
+                                      "description": "Country of the lead",
+                                      "example": "United States"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "anyOf": [
+                                    {
+                                      "required": [
+                                        "city"
+                                      ]
+                                    },
+                                    {
+                                      "required": [
+                                        "state"
+                                      ]
+                                    },
+                                    {
+                                      "required": [
+                                        "country"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            "description": "Company HQ locations to exclude from the search"
+                          }
+                        },
+                        "description": "Company HQ locations, combined with a contact \u0060locations\u0060 filter. Cannot be combined with \u0060location_mode: company\u0060."
                       },
                       "department": {
                         "type": "array",
@@ -171835,6 +173001,67 @@
                                 ],
                                 "example": "contact"
                               },
+                              "company_locations": {
+                                "type": "object",
+                                "properties": {
+                                  "include": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "place_id": {
+                                          "type": "string",
+                                          "example": "ChIJIQBpAG2ahYAR_6128GcTUEo"
+                                        },
+                                        "label": {
+                                          "type": "string",
+                                          "example": "San Francisco, CA, USA"
+                                        },
+                                        "city": {
+                                          "type": "string",
+                                          "example": "San Francisco"
+                                        },
+                                        "state": {
+                                          "type": "string",
+                                          "example": "California"
+                                        },
+                                        "country": {
+                                          "type": "string",
+                                          "example": "United States"
+                                        }
+                                      }
+                                    }
+                                  },
+                                  "exclude": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "place_id": {
+                                          "type": "string",
+                                          "example": "ChIJIQBpAG2ahYAR_6128GcTUEo"
+                                        },
+                                        "label": {
+                                          "type": "string",
+                                          "example": "San Francisco, CA, USA"
+                                        },
+                                        "city": {
+                                          "type": "string",
+                                          "example": "San Francisco"
+                                        },
+                                        "state": {
+                                          "type": "string",
+                                          "example": "California"
+                                        },
+                                        "country": {
+                                          "type": "string",
+                                          "example": "United States"
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
                               "department": {
                                 "type": "array",
                                 "items": {
@@ -172653,6 +173880,172 @@
                             "description": "Locations to include or exclude in the search"
                           }
                         ]
+                      },
+                      "company_locations": {
+                        "type": "object",
+                        "properties": {
+                          "include": {
+                            "type": "array",
+                            "items": {
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "place_id": {
+                                      "type": "string",
+                                      "examples": [
+                                        "ChIJN1t_t3uEmsRUso9K6W47H4"
+                                      ],
+                                      "description": "Google Maps Place ID of the lead\u0027s location (https://developers.google.com/maps/documentation/places/web-service/place-id)",
+                                      "example": "ChIJN1t_t3uEmsRUso9K6W47H4"
+                                    },
+                                    "label": {
+                                      "type": "string",
+                                      "examples": [
+                                        "San Francisco, CA, USA"
+                                      ],
+                                      "description": "Label of the lead\u0027s location",
+                                      "example": "San Francisco, CA, USA"
+                                    }
+                                  },
+                                  "required": [
+                                    "place_id"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "city": {
+                                      "type": "string",
+                                      "examples": [
+                                        "San Francisco"
+                                      ],
+                                      "description": "City of the lead",
+                                      "example": "San Francisco"
+                                    },
+                                    "state": {
+                                      "type": "string",
+                                      "examples": [
+                                        "California"
+                                      ],
+                                      "description": "State of the lead",
+                                      "example": "California"
+                                    },
+                                    "country": {
+                                      "type": "string",
+                                      "examples": [
+                                        "United States"
+                                      ],
+                                      "description": "Country of the lead",
+                                      "example": "United States"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "anyOf": [
+                                    {
+                                      "required": [
+                                        "city"
+                                      ]
+                                    },
+                                    {
+                                      "required": [
+                                        "state"
+                                      ]
+                                    },
+                                    {
+                                      "required": [
+                                        "country"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            "description": "Company HQ locations to include in the search"
+                          },
+                          "exclude": {
+                            "type": "array",
+                            "items": {
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "place_id": {
+                                      "type": "string",
+                                      "examples": [
+                                        "ChIJN1t_t3uEmsRUso9K6W47H4"
+                                      ],
+                                      "description": "Google Maps Place ID of the lead\u0027s location (https://developers.google.com/maps/documentation/places/web-service/place-id)",
+                                      "example": "ChIJN1t_t3uEmsRUso9K6W47H4"
+                                    },
+                                    "label": {
+                                      "type": "string",
+                                      "examples": [
+                                        "San Francisco, CA, USA"
+                                      ],
+                                      "description": "Label of the lead\u0027s location",
+                                      "example": "San Francisco, CA, USA"
+                                    }
+                                  },
+                                  "required": [
+                                    "place_id"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "city": {
+                                      "type": "string",
+                                      "examples": [
+                                        "San Francisco"
+                                      ],
+                                      "description": "City of the lead",
+                                      "example": "San Francisco"
+                                    },
+                                    "state": {
+                                      "type": "string",
+                                      "examples": [
+                                        "California"
+                                      ],
+                                      "description": "State of the lead",
+                                      "example": "California"
+                                    },
+                                    "country": {
+                                      "type": "string",
+                                      "examples": [
+                                        "United States"
+                                      ],
+                                      "description": "Country of the lead",
+                                      "example": "United States"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "anyOf": [
+                                    {
+                                      "required": [
+                                        "city"
+                                      ]
+                                    },
+                                    {
+                                      "required": [
+                                        "state"
+                                      ]
+                                    },
+                                    {
+                                      "required": [
+                                        "country"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            "description": "Company HQ locations to exclude from the search"
+                          }
+                        },
+                        "description": "Company HQ locations, combined with a contact \u0060locations\u0060 filter. Cannot be combined with \u0060location_mode: company\u0060."
                       },
                       "department": {
                         "type": "array",
@@ -174334,6 +175727,67 @@
                           ],
                           "example": "contact"
                         },
+                        "company_locations": {
+                          "type": "object",
+                          "properties": {
+                            "include": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "place_id": {
+                                    "type": "string",
+                                    "example": "ChIJIQBpAG2ahYAR_6128GcTUEo"
+                                  },
+                                  "label": {
+                                    "type": "string",
+                                    "example": "San Francisco, CA, USA"
+                                  },
+                                  "city": {
+                                    "type": "string",
+                                    "example": "San Francisco"
+                                  },
+                                  "state": {
+                                    "type": "string",
+                                    "example": "California"
+                                  },
+                                  "country": {
+                                    "type": "string",
+                                    "example": "United States"
+                                  }
+                                }
+                              }
+                            },
+                            "exclude": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "place_id": {
+                                    "type": "string",
+                                    "example": "ChIJIQBpAG2ahYAR_6128GcTUEo"
+                                  },
+                                  "label": {
+                                    "type": "string",
+                                    "example": "San Francisco, CA, USA"
+                                  },
+                                  "city": {
+                                    "type": "string",
+                                    "example": "San Francisco"
+                                  },
+                                  "state": {
+                                    "type": "string",
+                                    "example": "California"
+                                  },
+                                  "country": {
+                                    "type": "string",
+                                    "example": "United States"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
                         "department": {
                           "type": "array",
                           "items": {
@@ -175105,6 +176559,67 @@
                             "company"
                           ],
                           "example": "contact"
+                        },
+                        "company_locations": {
+                          "type": "object",
+                          "properties": {
+                            "include": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "place_id": {
+                                    "type": "string",
+                                    "example": "ChIJIQBpAG2ahYAR_6128GcTUEo"
+                                  },
+                                  "label": {
+                                    "type": "string",
+                                    "example": "San Francisco, CA, USA"
+                                  },
+                                  "city": {
+                                    "type": "string",
+                                    "example": "San Francisco"
+                                  },
+                                  "state": {
+                                    "type": "string",
+                                    "example": "California"
+                                  },
+                                  "country": {
+                                    "type": "string",
+                                    "example": "United States"
+                                  }
+                                }
+                              }
+                            },
+                            "exclude": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "place_id": {
+                                    "type": "string",
+                                    "example": "ChIJIQBpAG2ahYAR_6128GcTUEo"
+                                  },
+                                  "label": {
+                                    "type": "string",
+                                    "example": "San Francisco, CA, USA"
+                                  },
+                                  "city": {
+                                    "type": "string",
+                                    "example": "San Francisco"
+                                  },
+                                  "state": {
+                                    "type": "string",
+                                    "example": "California"
+                                  },
+                                  "country": {
+                                    "type": "string",
+                                    "example": "United States"
+                                  }
+                                }
+                              }
+                            }
+                          }
                         },
                         "department": {
                           "type": "array",
@@ -175913,6 +177428,172 @@
                             "description": "Locations to include or exclude in the search"
                           }
                         ]
+                      },
+                      "company_locations": {
+                        "type": "object",
+                        "properties": {
+                          "include": {
+                            "type": "array",
+                            "items": {
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "place_id": {
+                                      "type": "string",
+                                      "examples": [
+                                        "ChIJN1t_t3uEmsRUso9K6W47H4"
+                                      ],
+                                      "description": "Google Maps Place ID of the lead\u0027s location (https://developers.google.com/maps/documentation/places/web-service/place-id)",
+                                      "example": "ChIJN1t_t3uEmsRUso9K6W47H4"
+                                    },
+                                    "label": {
+                                      "type": "string",
+                                      "examples": [
+                                        "San Francisco, CA, USA"
+                                      ],
+                                      "description": "Label of the lead\u0027s location",
+                                      "example": "San Francisco, CA, USA"
+                                    }
+                                  },
+                                  "required": [
+                                    "place_id"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "city": {
+                                      "type": "string",
+                                      "examples": [
+                                        "San Francisco"
+                                      ],
+                                      "description": "City of the lead",
+                                      "example": "San Francisco"
+                                    },
+                                    "state": {
+                                      "type": "string",
+                                      "examples": [
+                                        "California"
+                                      ],
+                                      "description": "State of the lead",
+                                      "example": "California"
+                                    },
+                                    "country": {
+                                      "type": "string",
+                                      "examples": [
+                                        "United States"
+                                      ],
+                                      "description": "Country of the lead",
+                                      "example": "United States"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "anyOf": [
+                                    {
+                                      "required": [
+                                        "city"
+                                      ]
+                                    },
+                                    {
+                                      "required": [
+                                        "state"
+                                      ]
+                                    },
+                                    {
+                                      "required": [
+                                        "country"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            "description": "Company HQ locations to include in the search"
+                          },
+                          "exclude": {
+                            "type": "array",
+                            "items": {
+                              "oneOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "place_id": {
+                                      "type": "string",
+                                      "examples": [
+                                        "ChIJN1t_t3uEmsRUso9K6W47H4"
+                                      ],
+                                      "description": "Google Maps Place ID of the lead\u0027s location (https://developers.google.com/maps/documentation/places/web-service/place-id)",
+                                      "example": "ChIJN1t_t3uEmsRUso9K6W47H4"
+                                    },
+                                    "label": {
+                                      "type": "string",
+                                      "examples": [
+                                        "San Francisco, CA, USA"
+                                      ],
+                                      "description": "Label of the lead\u0027s location",
+                                      "example": "San Francisco, CA, USA"
+                                    }
+                                  },
+                                  "required": [
+                                    "place_id"
+                                  ],
+                                  "additionalProperties": false
+                                },
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "city": {
+                                      "type": "string",
+                                      "examples": [
+                                        "San Francisco"
+                                      ],
+                                      "description": "City of the lead",
+                                      "example": "San Francisco"
+                                    },
+                                    "state": {
+                                      "type": "string",
+                                      "examples": [
+                                        "California"
+                                      ],
+                                      "description": "State of the lead",
+                                      "example": "California"
+                                    },
+                                    "country": {
+                                      "type": "string",
+                                      "examples": [
+                                        "United States"
+                                      ],
+                                      "description": "Country of the lead",
+                                      "example": "United States"
+                                    }
+                                  },
+                                  "additionalProperties": false,
+                                  "anyOf": [
+                                    {
+                                      "required": [
+                                        "city"
+                                      ]
+                                    },
+                                    {
+                                      "required": [
+                                        "state"
+                                      ]
+                                    },
+                                    {
+                                      "required": [
+                                        "country"
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            "description": "Company HQ locations to exclude from the search"
+                          }
+                        },
+                        "description": "Company HQ locations, combined with a contact \u0060locations\u0060 filter. Cannot be combined with \u0060location_mode: company\u0060."
                       },
                       "department": {
                         "type": "array",
@@ -177603,6 +179284,67 @@
                           ],
                           "example": "contact"
                         },
+                        "company_locations": {
+                          "type": "object",
+                          "properties": {
+                            "include": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "place_id": {
+                                    "type": "string",
+                                    "example": "ChIJIQBpAG2ahYAR_6128GcTUEo"
+                                  },
+                                  "label": {
+                                    "type": "string",
+                                    "example": "San Francisco, CA, USA"
+                                  },
+                                  "city": {
+                                    "type": "string",
+                                    "example": "San Francisco"
+                                  },
+                                  "state": {
+                                    "type": "string",
+                                    "example": "California"
+                                  },
+                                  "country": {
+                                    "type": "string",
+                                    "example": "United States"
+                                  }
+                                }
+                              }
+                            },
+                            "exclude": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "place_id": {
+                                    "type": "string",
+                                    "example": "ChIJIQBpAG2ahYAR_6128GcTUEo"
+                                  },
+                                  "label": {
+                                    "type": "string",
+                                    "example": "San Francisco, CA, USA"
+                                  },
+                                  "city": {
+                                    "type": "string",
+                                    "example": "San Francisco"
+                                  },
+                                  "state": {
+                                    "type": "string",
+                                    "example": "California"
+                                  },
+                                  "country": {
+                                    "type": "string",
+                                    "example": "United States"
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
                         "department": {
                           "type": "array",
                           "items": {
@@ -178712,7 +180454,7 @@
     },
     {
       "name": "EngageItem",
-      "description": "A unified Engage item representing a campaign, AI agent, automation workflow, broadcast, or journey.",
+      "description": "A unified Engage item representing a campaign, AI agent, automation workflow, broadcast, journey, or in-app message.",
       "x-group": "Engage Item"
     }
   ]

@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Instantly.OpenApiClient.Models
 {
     /// <summary>
-    /// A unified Engage item representing a campaign, AI agent, automation workflow, broadcast, or journey.
+    /// A unified Engage item representing a campaign, AI agent, automation workflow, broadcast, journey, or in-app message.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class EngageItem : IParsable
@@ -64,7 +64,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         public DateTimeOffset? TimestampCreated { get; private set; }
         /// <summary>Last update timestamp</summary>
         public DateTimeOffset? TimestampUpdated { get; private set; }
-        /// <summary>The type of Engage item: ai_agent, campaign, automation, broadcast, or journey</summary>
+        /// <summary>The type of Engage item: ai_agent, campaign, automation, broadcast, journey, or in_app_message</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Type { get; private set; }
