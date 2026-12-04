@@ -26632,7 +26632,7 @@
             }
           },
           "404": {
-            "description": "The resource does not exist in this workspace.",
+            "description": "The \u0060external_id\u0060 was sent alone and is not linked to a contact yet. Send it again with \u0060email\u0060.",
             "content": {
               "application/json": {
                 "schema": {
@@ -37541,7 +37541,7 @@
               "null",
               "string"
             ],
-            "description": "Timestamp for the reminder.",
+            "description": "Timestamp for the reminder. Must be a UTC timestamp between 1970-01-01T00:00:01Z and 2038-01-19T03:14:07Z (inclusive).",
             "format": "date-time",
             "example": "1970-01-01T00:00:00.000Z"
           },
@@ -60936,7 +60936,7 @@
           },
           "reminder_ts": {
             "type": "string",
-            "description": "If provided then a reminder will be attached to this email, you will see this reminder in the Unibox in the web app",
+            "description": "If provided then a reminder will be attached to this email, you will see this reminder in the Unibox in the web app. Must be a UTC timestamp between 1970-01-01T00:00:01Z and 2038-01-19T03:14:07Z (inclusive).",
             "format": "date-time",
             "example": "1970-01-01T00:00:00.000Z"
           },
@@ -61410,7 +61410,7 @@
               "null",
               "string"
             ],
-            "description": "Timestamp for the reminder.",
+            "description": "Timestamp for the reminder. Must be a UTC timestamp between 1970-01-01T00:00:01Z and 2038-01-19T03:14:07Z (inclusive).",
             "format": "date-time",
             "example": "1970-01-01T00:00:00.000Z"
           }
@@ -90393,13 +90393,42 @@
           },
           {
             "required": [
+              "external_id"
+            ],
+            "not": {
+              "type": "object",
+              "anyOf": [
+                {
+                  "required": [
+                    "email"
+                  ]
+                },
+                {
+                  "required": [
+                    "subscriber_id"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "required": [
               "subscriber_id"
             ],
             "not": {
-              "required": [
-                "email"
-              ],
-              "type": "object"
+              "type": "object",
+              "anyOf": [
+                {
+                  "required": [
+                    "email"
+                  ]
+                },
+                {
+                  "required": [
+                    "external_id"
+                  ]
+                }
+              ]
             }
           }
         ],
@@ -90425,14 +90454,22 @@
           "email": {
             "maxLength": 254,
             "type": "string",
-            "description": "Email address of the contact the event is about. Send exactly one of \u0060email\u0060 and \u0060subscriber_id\u0060.",
+            "description": "Email address of the contact the event is about. Send \u0060email\u0060, \u0060external_id\u0060, both, or \u0060subscriber_id\u0060 alone.",
             "example": "jane@acme.com",
             "x-client-original-format": "email"
+          },
+          "external_id": {
+            "maxLength": 128,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9._:-]\u002B$",
+            "type": "string",
+            "description": "Your own stable ID for the person, such as the user ID in your app: 1 to 128 letters, digits, \u0060.\u0060, \u0060_\u0060, \u0060:\u0060 or \u0060-\u0060, compared exactly. The first event that sends it together with \u0060email\u0060 links it to that contact for good; later events can send \u0060external_id\u0060 alone. Alone before it is linked, the request gives 404 \u0060PERSON_NOT_LINKED\u0060: send it again with \u0060email\u0060. In-app messages find the contact by the same ID passed to \u0060identify\u0060.",
+            "example": "usr_8f3a2c"
           },
           "subscriber_id": {
             "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",
             "type": "string",
-            "description": "ID of the contact the event is about, as returned by the contacts endpoints (a lowercase UUID v7). Send exactly one of \u0060email\u0060 and \u0060subscriber_id\u0060.",
+            "description": "ID of the contact the event is about, as returned by the contacts endpoints (a lowercase UUID v7). Cannot be combined with \u0060email\u0060 or \u0060external_id\u0060.",
             "example": "f9cc070d-8dba-4341-b847-f083c358e460"
           },
           "properties": {
@@ -90587,15 +90624,15 @@
           },
           "message": {
             "type": "string",
-            "example": "Not found"
+            "example": "external_id is not linked to a person in this workspace; send email with it to link"
           },
           "code": {
             "type": "string",
             "description": "Machine-readable error code. Branch on this, not on the message.",
-            "example": "NOT_FOUND"
+            "example": "PERSON_NOT_LINKED"
           }
         },
-        "description": "The resource does not exist in this workspace."
+        "description": "The \u0060external_id\u0060 was sent alone and is not linked to a contact yet. Send it again with \u0060email\u0060."
       },
       "TrackCustomerEvent408Response": {
         "type": "object",
@@ -103163,6 +103200,13 @@
             ],
             "description": "How many businesses match; may be null"
           },
+          "expected_leads": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "About how many of the matching businesses convert into a lead with an email; may be null"
+          },
           "filters": {
             "$ref": "#/components/schemas/SearchLocalBusinesses200ResponseFilters"
           }
@@ -105876,7 +105920,7 @@
               "type": "string",
               "example": "instantly"
             },
-            "description": "Ordered email providers for a \u0060custom_flow\u0060 enrichment. Required when \u0060type\u0060 is \u0060custom_flow\u0060; ignored for every other type. A non-empty list of distinct ids, each spelled exactly as one of: instantly, findymail, leadmagic, icypeas, prospeo, contactout, wiza, bettercontact."
+            "description": "Ordered email providers for a \u0060custom_flow\u0060 enrichment. Required when \u0060type\u0060 is \u0060custom_flow\u0060; ignored for every other type. A non-empty list of distinct ids, each spelled exactly as one of: instantly, findymail, leadmagic, icypeas, prospeo, contactout, wiza."
           },
           "integration_actions": {
             "$ref": "#/components/schemas/CreateSuperSearchEnrichmentRequestIntegrationActions"
@@ -106253,7 +106297,7 @@
               "type": "string",
               "example": "instantly"
             },
-            "description": "Ordered list of providers for waterfall enrichment (enabled platforms only). When sent, it must be a non-empty list of distinct provider ids, spelled exactly as one of: instantly, findymail, leadmagic, icypeas, prospeo, contactout, wiza, bettercontact. An empty list, a repeated id or any other value is refused with a 400 that names each invalid entry.",
+            "description": "Ordered list of providers for waterfall enrichment (enabled platforms only). When sent, it must be a non-empty list of distinct provider ids, spelled exactly as one of: instantly, findymail, leadmagic, icypeas, prospeo, contactout, wiza. An empty list, a repeated id or any other value is refused with a 400 that names each invalid entry.",
             "example": [
               "instantly",
               "findymail",
@@ -123055,6 +123099,9 @@
             "type": "boolean",
             "description": "\u0060true\u0060 records marketing consent for the contact. \u0060false\u0060 is ignored: unsubscribe a contact with the bulk unsubscribe endpoint.",
             "example": true
+          },
+          "custom_attributes": {
+            "$ref": "#/components/schemas/TrackCustomerEventRequestSubscriberCustomAttributes"
           }
         },
         "additionalProperties": false,
@@ -136981,6 +137028,45 @@
         },
         "description": "Why the email was skipped. Present on \u0060frequency_capped\u0060 rows."
       },
+      "TrackCustomerEventRequestSubscriberCustomAttributes": {
+        "propertyNames": {
+          "examples": [
+            "plan"
+          ],
+          "minLength": 1,
+          "type": "string",
+          "example": "plan"
+        },
+        "maxProperties": 250,
+        "type": "object",
+        "additionalProperties": {
+          "examples": [
+            "pro"
+          ],
+          "description": "A string, a number, a boolean, or null to remove the attribute",
+          "example": "pro",
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "description": "Custom attributes to set on the contact, keyed by name. Attributes not named are kept, and a null value removes that attribute. Unlike \u0060properties\u0060, which stay on the event, these are saved on the contact, where segments and in-app message rules read them. At most 250 attributes. Attribute names are at most 128 bytes (UTF-8) and text values at most 4,096 bytes. The whole contact record is capped at about 300 KB, so a contact cannot hold the maximum number of attributes at the maximum size.",
+        "example": {
+          "plan": "pro",
+          "seats": 12,
+          "trial": false
+        }
+      },
       "CreateJourneyRequestDraftDesignTrigger": {
         "propertyNames": {
           "enum": [
@@ -148429,7 +148515,11 @@
           77,
           78,
           79,
-          80
+          80,
+          81,
+          82,
+          83,
+          84
         ],
         "type": "number",
         "description": "Type of activity performed",
@@ -148504,7 +148594,11 @@
           "77": "Sequencer platform credentials updated",
           "78": "Sequencer platform disconnected",
           "79": "Mailbox export started",
-          "80": "Sequencer platform connected"
+          "80": "Sequencer platform connected",
+          "81": "Workspace member removed",
+          "82": "Workspace member left",
+          "83": "Workspace member role changed",
+          "84": "API key kept after review"
         }
       },
       "AiAgentGuidanceStatus": {

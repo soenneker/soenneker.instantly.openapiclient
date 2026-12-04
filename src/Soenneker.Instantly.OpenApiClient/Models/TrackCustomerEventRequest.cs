@@ -23,6 +23,8 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             else if (parseNode.GetChildNode("event_id") is { } nullNodeEventId && nullNodeEventId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EventId = null;
             if (parseNode.GetChildNode("event_name") is null) { _explicitNullValueEventName = default!; _explicitNullProperties?.Remove("event_name"); }
             else if (parseNode.GetChildNode("event_name") is { } nullNodeEventName && nullNodeEventName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EventName = null;
+            if (parseNode.GetChildNode("external_id") is null) { _explicitNullValueExternalId = default!; _explicitNullProperties?.Remove("external_id"); }
+            else if (parseNode.GetChildNode("external_id") is { } nullNodeExternalId && nullNodeExternalId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExternalId = null;
             if (parseNode.GetChildNode("is_backfill") is null) { _explicitNullValueIsBackfill = default!; _explicitNullProperties?.Remove("is_backfill"); }
             else if (parseNode.GetChildNode("is_backfill") is { } nullNodeIsBackfill && nullNodeIsBackfill.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IsBackfill = null;
             if (parseNode.GetChildNode("occurred_at") is null) { _explicitNullValueOccurredAt = default!; _explicitNullProperties?.Remove("occurred_at"); }
@@ -35,7 +37,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             else if (parseNode.GetChildNode("subscriber_id") is { } nullNodeSubscriberId && nullNodeSubscriberId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SubscriberId = null;
         }
 
-        /// <summary>Email address of the contact the event is about. Send exactly one of `email` and `subscriber_id`.</summary>
+        /// <summary>Email address of the contact the event is about. Send `email`, `external_id`, both, or `subscriber_id` alone.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Email { get => _explicitNullValueEmail; set { _explicitNullValueEmail = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("email"); else _explicitNullProperties?.Remove("email"); } }
@@ -65,6 +67,16 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         public string EventName { get => _explicitNullValueEventName; set { _explicitNullValueEventName = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("event_name"); else _explicitNullProperties?.Remove("event_name"); } }
         private string _explicitNullValueEventName = default!;
 #endif
+        /// <summary>Your own stable ID for the person, such as the user ID in your app: 1 to 128 letters, digits, `.`, `_`, `:` or `-`, compared exactly. The first event that sends it together with `email` links it to that contact for good; later events can send `external_id` alone. Alone before it is linked, the request gives 404 `PERSON_NOT_LINKED`: send it again with `email`. In-app messages find the contact by the same ID passed to `identify`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ExternalId { get => _explicitNullValueExternalId; set { _explicitNullValueExternalId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("external_id"); else _explicitNullProperties?.Remove("external_id"); } }
+        private string? _explicitNullValueExternalId = default!;
+#nullable restore
+#else
+        public string ExternalId { get => _explicitNullValueExternalId; set { _explicitNullValueExternalId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("external_id"); else _explicitNullProperties?.Remove("external_id"); } }
+        private string _explicitNullValueExternalId = default!;
+#endif
         /// <summary>Marks a historical event. It is stored and counted, but it does not enrol anyone in a journey, complete a goal, record a conversion or trigger an exit rule, and its `subscriber` fields are ignored: a new contact is created with no name and no consent.</summary>
         public bool? IsBackfill { get => _explicitNullValueIsBackfill; set { _explicitNullValueIsBackfill = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_backfill"); else _explicitNullProperties?.Remove("is_backfill"); } }
         private bool? _explicitNullValueIsBackfill = default!;
@@ -91,7 +103,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         public global::Soenneker.Instantly.OpenApiClient.Models.TrackCustomerEventRequestSubscriber Subscriber { get => _explicitNullValueSubscriber; set { _explicitNullValueSubscriber = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("subscriber"); else _explicitNullProperties?.Remove("subscriber"); } }
         private global::Soenneker.Instantly.OpenApiClient.Models.TrackCustomerEventRequestSubscriber _explicitNullValueSubscriber = default!;
 #endif
-        /// <summary>ID of the contact the event is about, as returned by the contacts endpoints (a lowercase UUID v7). Send exactly one of `email` and `subscriber_id`.</summary>
+        /// <summary>ID of the contact the event is about, as returned by the contacts endpoints (a lowercase UUID v7). Cannot be combined with `email` or `external_id`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SubscriberId { get => _explicitNullValueSubscriberId; set { _explicitNullValueSubscriberId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("subscriber_id"); else _explicitNullProperties?.Remove("subscriber_id"); } }
@@ -124,11 +136,12 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(8)
+            return new Dictionary<string, Action<IParseNode>>(9)
             {
                 { "email", n => { Email = n.GetStringValue(); } },
                 { "event_id", n => { EventId = n.GetStringValue(); } },
                 { "event_name", n => { EventName = n.GetStringValue(); } },
+                { "external_id", n => { ExternalId = n.GetStringValue(); } },
                 { "is_backfill", n => { IsBackfill = n.GetBoolValue(); } },
                 { "occurred_at", n => { OccurredAt = n.GetDateTimeOffsetValue(); } },
                 { "properties", n => { Properties = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.TrackCustomerEventRequestProperties>(global::Soenneker.Instantly.OpenApiClient.Models.TrackCustomerEventRequestProperties.CreateFromDiscriminatorValue); } },
@@ -146,6 +159,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             writer.WriteStringValue("email", Email);
             writer.WriteStringValue("event_id", EventId);
             writer.WriteStringValue("event_name", EventName);
+            writer.WriteStringValue("external_id", ExternalId);
             writer.WriteBoolValue("is_backfill", IsBackfill);
             writer.WriteDateTimeOffsetValue("occurred_at", OccurredAt);
             writer.WriteObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.TrackCustomerEventRequestProperties>("properties", Properties);

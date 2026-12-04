@@ -9,7 +9,7 @@ using System;
 namespace Soenneker.Instantly.OpenApiClient.Models
 {
     /// <summary>
-    /// The resource does not exist in this workspace.
+    /// The `external_id` was sent alone and is not linked to a contact yet. Send it again with `email`.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class TrackCustomerEvent404Response : ApiException, IAdditionalDataHolder, IParsable

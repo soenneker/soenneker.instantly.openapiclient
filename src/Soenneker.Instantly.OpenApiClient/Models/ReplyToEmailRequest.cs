@@ -99,7 +99,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         public string Eaccount { get => _explicitNullValueEaccount; set { _explicitNullValueEaccount = value; AdditionalData?.Remove("eaccount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("eaccount"); else _explicitNullProperties?.Remove("eaccount"); } }
         private string _explicitNullValueEaccount = default!;
 #endif
-        /// <summary>If provided then a reminder will be attached to this email, you will see this reminder in the Unibox in the web app</summary>
+        /// <summary>If provided then a reminder will be attached to this email, you will see this reminder in the Unibox in the web app. Must be a UTC timestamp between 1970-01-01T00:00:01Z and 2038-01-19T03:14:07Z (inclusive).</summary>
         public DateTimeOffset? ReminderTs { get => _explicitNullValueReminderTs; set { _explicitNullValueReminderTs = value; AdditionalData?.Remove("reminder_ts"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reminder_ts"); else _explicitNullProperties?.Remove("reminder_ts"); } }
         private DateTimeOffset? _explicitNullValueReminderTs = default!;
         /// <summary>The id of the email to reply to</summary>

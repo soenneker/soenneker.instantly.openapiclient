@@ -26,7 +26,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <summary>Indicates if the email is unread</summary>
         public double? IsUnread { get => _explicitNullValueIsUnread; set { _explicitNullValueIsUnread = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("is_unread"); else _explicitNullProperties?.Remove("is_unread"); } }
         private double? _explicitNullValueIsUnread = default!;
-        /// <summary>Timestamp for the reminder.</summary>
+        /// <summary>Timestamp for the reminder. Must be a UTC timestamp between 1970-01-01T00:00:01Z and 2038-01-19T03:14:07Z (inclusive).</summary>
         public DateTimeOffset? ReminderTs { get => _explicitNullValueReminderTs; set { _explicitNullValueReminderTs = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reminder_ts"); else _explicitNullProperties?.Remove("reminder_ts"); } }
         private DateTimeOffset? _explicitNullValueReminderTs = default!;
         /// <summary>
