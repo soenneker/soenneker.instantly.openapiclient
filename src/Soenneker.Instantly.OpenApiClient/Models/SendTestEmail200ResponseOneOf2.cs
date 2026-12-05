@@ -17,15 +17,32 @@ namespace Soenneker.Instantly.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("display_message") is null) { _explicitNullValueDisplayMessage = default!; _explicitNullProperties?.Remove("display_message"); }
+            else if (parseNode.GetChildNode("display_message") is { } nullNodeDisplayMessage && nullNodeDisplayMessage.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DisplayMessage = null;
             if (parseNode.GetChildNode("error") is null) { _explicitNullValueError = default!; _explicitNullProperties?.Remove("error"); }
             else if (parseNode.GetChildNode("error") is { } nullNodeError && nullNodeError.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Error = null;
+            if (parseNode.GetChildNode("send_outcome_unknown") is null) { _explicitNullValueSendOutcomeUnknown = default!; _explicitNullProperties?.Remove("send_outcome_unknown"); }
+            else if (parseNode.GetChildNode("send_outcome_unknown") is { } nullNodeSendOutcomeUnknown && nullNodeSendOutcomeUnknown.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SendOutcomeUnknown = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>Why the email was not sent, worded for the user.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? DisplayMessage { get => _explicitNullValueDisplayMessage; set { _explicitNullValueDisplayMessage = value; AdditionalData?.Remove("display_message"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("display_message"); else _explicitNullProperties?.Remove("display_message"); } }
+        private string? _explicitNullValueDisplayMessage = default!;
+#nullable restore
+#else
+        public string DisplayMessage { get => _explicitNullValueDisplayMessage; set { _explicitNullValueDisplayMessage = value; AdditionalData?.Remove("display_message"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("display_message"); else _explicitNullProperties?.Remove("display_message"); } }
+        private string _explicitNullValueDisplayMessage = default!;
+#endif
         /// <summary>The error property</summary>
         public global::Soenneker.Instantly.OpenApiClient.Models.SendTestEmail200ResponseOneOf2Error? Error { get => _explicitNullValueError; set { _explicitNullValueError = value; AdditionalData?.Remove("error"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("error"); else _explicitNullProperties?.Remove("error"); } }
         private global::Soenneker.Instantly.OpenApiClient.Models.SendTestEmail200ResponseOneOf2Error? _explicitNullValueError = default!;
+        /// <summary>True when the email may have been sent even though the send failed: check the mailbox&apos;s Sent folder before sending it again.</summary>
+        public bool? SendOutcomeUnknown { get => _explicitNullValueSendOutcomeUnknown; set { _explicitNullValueSendOutcomeUnknown = value; AdditionalData?.Remove("send_outcome_unknown"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("send_outcome_unknown"); else _explicitNullProperties?.Remove("send_outcome_unknown"); } }
+        private bool? _explicitNullValueSendOutcomeUnknown = default!;
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Instantly.OpenApiClient.Models.SendTestEmail200ResponseOneOf2"/> and sets the default values.
         /// </summary>
@@ -51,7 +68,9 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "display_message", n => { DisplayMessage = n.GetStringValue(); } },
                 { "error", n => { var parsed = n.GetEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.SendTestEmail200ResponseOneOf2Error>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueError = default; _explicitNullProperties?.Remove("error"); AdditionalData["error"] = unknown; } else { Error = parsed; AdditionalData.Remove("error"); } } },
+                { "send_outcome_unknown", n => { SendOutcomeUnknown = n.GetBoolValue(); } },
             };
         }
         /// <summary>
@@ -61,7 +80,9 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("display_message", DisplayMessage);
             writer.WriteEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.SendTestEmail200ResponseOneOf2Error>("error", Error);
+            writer.WriteBoolValue("send_outcome_unknown", SendOutcomeUnknown);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

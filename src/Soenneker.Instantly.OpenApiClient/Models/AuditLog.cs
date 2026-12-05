@@ -32,13 +32,21 @@ namespace Soenneker.Instantly.OpenApiClient.Models
 #else
         public string ApiKeyId { get; private set; }
 #endif
+        /// <summary>Name of the API key that performed the activity, when the key still exists</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ApiKeyName { get; private set; }
+#nullable restore
+#else
+        public string ApiKeyName { get; private set; }
+#endif
         /// <summary>Sanitized metadata about the audit log</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Soenneker.Instantly.OpenApiClient.Models.AuditLogAuditMetadataProperty? AuditMetadata { get; private set; }
+        public global::Soenneker.Instantly.OpenApiClient.Models.AuditLogAuditMetadata? AuditMetadata { get; private set; }
 #nullable restore
 #else
-        public global::Soenneker.Instantly.OpenApiClient.Models.AuditLogAuditMetadataProperty AuditMetadata { get; private set; }
+        public global::Soenneker.Instantly.OpenApiClient.Models.AuditLogAuditMetadata AuditMetadata { get; private set; }
 #endif
         /// <summary>Associated campaign ID if applicable</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -140,12 +148,13 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(16)
+            return new Dictionary<string, Action<IParseNode>>(17)
             {
                 { "activity_type", n => { ActivityType = n.GetDoubleValue(); } },
                 { "affected_count", n => { AffectedCount = n.GetDoubleValue(); } },
                 { "api_key_id", n => { ApiKeyId = n.GetStringValue(); } },
-                { "audit_metadata", n => { AuditMetadata = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.AuditLogAuditMetadataProperty>(global::Soenneker.Instantly.OpenApiClient.Models.AuditLogAuditMetadataProperty.CreateFromDiscriminatorValue); } },
+                { "api_key_name", n => { ApiKeyName = n.GetStringValue(); } },
+                { "audit_metadata", n => { AuditMetadata = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.AuditLogAuditMetadata>(global::Soenneker.Instantly.OpenApiClient.Models.AuditLogAuditMetadata.CreateFromDiscriminatorValue); } },
                 { "campaign_id", n => { CampaignId = n.GetStringValue(); } },
                 { "from_api", n => { FromApi = n.GetBoolValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },

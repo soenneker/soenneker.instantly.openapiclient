@@ -7465,6 +7465,11 @@
               10,
               11,
               12,
+              13,
+              14,
+              15,
+              16,
+              17,
               18,
               19,
               20,
@@ -7482,10 +7487,13 @@
               32,
               33,
               34,
+              115,
+              125,
               35,
               36,
               37,
               38,
+              39,
               40,
               41,
               42,
@@ -7525,7 +7533,18 @@
               81,
               82,
               83,
-              84
+              84,
+              94,
+              95,
+              96,
+              97,
+              98,
+              99,
+              100,
+              101,
+              102,
+              103,
+              104
             ],
             "x-enumDescriptions": {
               "1": "User login",
@@ -7540,6 +7559,11 @@
               "10": "Lead merged",
               "11": "Campaign update",
               "12": "Subsequence update",
+              "13": "Lead copied",
+              "14": "Password reset requested",
+              "15": "Password changed",
+              "16": "Instantly credits add-on confirmation code created",
+              "17": "Billing upgrade confirmation code created",
               "18": "Webhook created",
               "19": "Webhook updated",
               "20": "Webhook marked as error",
@@ -7561,6 +7585,7 @@
               "36": "Account update",
               "37": "API key created",
               "38": "API key deleted",
+              "39": "Workspace ownership transfer",
               "40": "Domain forwarding updated",
               "41": "Voice agent phone number added",
               "42": "Voice agent phone number updated",
@@ -7600,7 +7625,20 @@
               "81": "Workspace member removed",
               "82": "Workspace member left",
               "83": "Workspace member role changed",
-              "84": "API key kept after review"
+              "84": "API key kept after review",
+              "94": "Done-for-you email accounts cancelled in bulk",
+              "95": "Workspace member invited",
+              "96": "Workspace invitation accepted",
+              "97": "Integration connected",
+              "98": "Integration updated",
+              "99": "Integration disconnected",
+              "100": "OAuth app authorized",
+              "101": "OAuth app access revoked",
+              "102": "Webhook deleted",
+              "103": "Legacy API key created",
+              "104": "Legacy API key regenerated",
+              "115": "Lead export downloaded",
+              "125": "API key read received emails"
             },
             "example": 1
           },
@@ -7692,7 +7730,42 @@
             "type": "object",
             "description": "Sanitized metadata about the audit log",
             "readOnly": true,
+            "properties": {
+              "export_id": {
+                "type": "string",
+                "example": "f9cc070d-8dba-4341-b847-f083c358e460"
+              },
+              "rows_written": {
+                "type": "number",
+                "example": 120
+              },
+              "has_search": {
+                "type": "boolean",
+                "example": true
+              },
+              "excluded_count": {
+                "type": "number",
+                "example": 5
+              },
+              "smart_view_id": {
+                "type": "string",
+                "example": "f9cc070d-8dba-4341-b847-f083c358e460"
+              },
+              "ip_source": {
+                "type": "string",
+                "example": "vercel_real_ip"
+              }
+            },
             "additionalProperties": true
+          },
+          "api_key_name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name of the API key that performed the activity, when the key still exists",
+            "readOnly": true,
+            "example": "Zapier key"
           },
           "user_name": {
             "type": [
@@ -16617,7 +16690,7 @@
             }
           },
           "400": {
-            "description": "Invalid request body (e.g. missing required fields, or invalid field values)",
+            "description": "Invalid request, or the tracking domain needs a DNS fix (see \u0060dns_status\u0060)",
             "content": {
               "application/json": {
                 "schema": {
@@ -16633,6 +16706,13 @@
                       ],
                       "example": 400
                     },
+                    "code": {
+                      "type": "string",
+                      "examples": [
+                        "FST_ERR_VALIDATION"
+                      ],
+                      "example": "FST_ERR_VALIDATION"
+                    },
                     "error": {
                       "type": "string",
                       "enum": [
@@ -16646,9 +16726,192 @@
                     "message": {
                       "type": "string",
                       "examples": [
-                        "body must have required property \u0027name\u0027"
+                        "CNAME record not correctly set for host"
                       ],
-                      "example": "body must have required property \u0027name\u0027"
+                      "example": "CNAME record not correctly set for host"
+                    },
+                    "dns_status": {
+                      "type": "string",
+                      "description": "Result of the DNS check of the tracking host. \u0060ok\u0060 passes; \u0060fix-*\u0060 needs a DNS change; \u0060wait-no-record\u0060 means no record is visible yet; \u0060retry-*\u0060 is temporary, retry after \u0060Retry-After\u0060; \u0060skipped\u0060 when \u0060skip_cname_check\u0060 was sent.",
+                      "enum": [
+                        "ok",
+                        "fix-wrong-target",
+                        "fix-caa",
+                        "fix-invalid-host",
+                        "fix-blocked",
+                        "wait-no-record",
+                        "retry-dns-transient",
+                        "retry-unavailable",
+                        "skipped"
+                      ],
+                      "examples": [
+                        "ok"
+                      ],
+                      "example": "ok"
+                    },
+                    "via": {
+                      "type": "string",
+                      "enum": [
+                        "cname",
+                        "a",
+                        "http"
+                      ],
+                      "examples": [
+                        "cname"
+                      ],
+                      "example": "cname"
+                    },
+                    "target_kind": {
+                      "type": "string",
+                      "enum": [
+                        "vercel-direct",
+                        "legacy-itrackly",
+                        "vercel-project",
+                        "vercel-ip",
+                        "proxied"
+                      ],
+                      "examples": [
+                        "vercel-direct"
+                      ],
+                      "example": "vercel-direct"
+                    },
+                    "warnings": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "examples": [
+                          "caa-unchecked"
+                        ],
+                        "example": "caa-unchecked"
+                      },
+                      "examples": [
+                        [
+                          "caa-unchecked"
+                        ]
+                      ],
+                      "example": [
+                        "caa-unchecked"
+                      ]
+                    },
+                    "observed": {
+                      "type": "object",
+                      "description": "What DNS returned for the host",
+                      "properties": {
+                        "chain": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "examples": [
+                              "ghs.googlehosted.com"
+                            ],
+                            "example": "ghs.googlehosted.com"
+                          },
+                          "examples": [
+                            [
+                              "ghs.googlehosted.com"
+                            ]
+                          ],
+                          "example": [
+                            "ghs.googlehosted.com"
+                          ]
+                        },
+                        "addresses": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "examples": [
+                              "142.250.0.1"
+                            ],
+                            "example": "142.250.0.1"
+                          },
+                          "examples": [
+                            [
+                              "142.250.0.1"
+                            ]
+                          ],
+                          "example": [
+                            "142.250.0.1"
+                          ]
+                        }
+                      }
+                    },
+                    "expected_targets": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "examples": [
+                          "cname.vercel-dns.com"
+                        ],
+                        "example": "cname.vercel-dns.com"
+                      },
+                      "examples": [
+                        [
+                          "cname.vercel-dns.com",
+                          "76.76.21.21"
+                        ]
+                      ],
+                      "example": [
+                        "cname.vercel-dns.com",
+                        "76.76.21.21"
+                      ]
+                    },
+                    "hint": {
+                      "type": "string",
+                      "enum": [
+                        "cloudflare-proxied",
+                        "per-project-target",
+                        "mixed-addresses"
+                      ],
+                      "examples": [
+                        "cloudflare-proxied"
+                      ],
+                      "example": "cloudflare-proxied"
+                    },
+                    "caa": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "examples": [
+                          "0 issue \u0022digicert.com\u0022"
+                        ],
+                        "example": "0 issue \u0022digicert.com\u0022"
+                      },
+                      "examples": [
+                        [
+                          "0 issue \u0022digicert.com\u0022"
+                        ]
+                      ],
+                      "example": [
+                        "0 issue \u0022digicert.com\u0022"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string",
+                      "examples": [
+                        "restricted"
+                      ],
+                      "example": "restricted"
+                    },
+                    "retry_after_seconds": {
+                      "type": "number",
+                      "examples": [
+                        30
+                      ],
+                      "example": 30
+                    },
+                    "ssl_status": {
+                      "type": "string",
+                      "description": "Why the SSL setup failed, when the DNS check passed",
+                      "enum": [
+                        "fix-needs-txt",
+                        "fix-blocked",
+                        "retry-upstream",
+                        "fail-unexpected"
+                      ],
+                      "examples": [
+                        "retry-upstream"
+                      ],
+                      "example": "retry-upstream"
                     }
                   },
                   "required": [
@@ -16825,6 +17088,240 @@
                         "Rate limit exceeded"
                       ],
                       "example": "Rate limit exceeded"
+                    }
+                  },
+                  "required": [
+                    "statusCode",
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The tracking domain check could not complete. Retry after \u0060Retry-After\u0060 seconds.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "number",
+                      "enum": [
+                        503
+                      ],
+                      "examples": [
+                        503
+                      ],
+                      "example": 503
+                    },
+                    "code": {
+                      "type": "string",
+                      "examples": [
+                        "FST_ERR_VALIDATION"
+                      ],
+                      "example": "FST_ERR_VALIDATION"
+                    },
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "Service Unavailable"
+                      ],
+                      "examples": [
+                        "Service Unavailable"
+                      ],
+                      "example": "Service Unavailable"
+                    },
+                    "message": {
+                      "type": "string",
+                      "examples": [
+                        "DNS lookup timed out, please retry"
+                      ],
+                      "example": "DNS lookup timed out, please retry"
+                    },
+                    "dns_status": {
+                      "type": "string",
+                      "description": "Result of the DNS check of the tracking host. \u0060ok\u0060 passes; \u0060fix-*\u0060 needs a DNS change; \u0060wait-no-record\u0060 means no record is visible yet; \u0060retry-*\u0060 is temporary, retry after \u0060Retry-After\u0060; \u0060skipped\u0060 when \u0060skip_cname_check\u0060 was sent.",
+                      "enum": [
+                        "ok",
+                        "fix-wrong-target",
+                        "fix-caa",
+                        "fix-invalid-host",
+                        "fix-blocked",
+                        "wait-no-record",
+                        "retry-dns-transient",
+                        "retry-unavailable",
+                        "skipped"
+                      ],
+                      "examples": [
+                        "ok"
+                      ],
+                      "example": "ok"
+                    },
+                    "via": {
+                      "type": "string",
+                      "enum": [
+                        "cname",
+                        "a",
+                        "http"
+                      ],
+                      "examples": [
+                        "cname"
+                      ],
+                      "example": "cname"
+                    },
+                    "target_kind": {
+                      "type": "string",
+                      "enum": [
+                        "vercel-direct",
+                        "legacy-itrackly",
+                        "vercel-project",
+                        "vercel-ip",
+                        "proxied"
+                      ],
+                      "examples": [
+                        "vercel-direct"
+                      ],
+                      "example": "vercel-direct"
+                    },
+                    "warnings": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "examples": [
+                          "caa-unchecked"
+                        ],
+                        "example": "caa-unchecked"
+                      },
+                      "examples": [
+                        [
+                          "caa-unchecked"
+                        ]
+                      ],
+                      "example": [
+                        "caa-unchecked"
+                      ]
+                    },
+                    "observed": {
+                      "type": "object",
+                      "description": "What DNS returned for the host",
+                      "properties": {
+                        "chain": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "examples": [
+                              "ghs.googlehosted.com"
+                            ],
+                            "example": "ghs.googlehosted.com"
+                          },
+                          "examples": [
+                            [
+                              "ghs.googlehosted.com"
+                            ]
+                          ],
+                          "example": [
+                            "ghs.googlehosted.com"
+                          ]
+                        },
+                        "addresses": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "examples": [
+                              "142.250.0.1"
+                            ],
+                            "example": "142.250.0.1"
+                          },
+                          "examples": [
+                            [
+                              "142.250.0.1"
+                            ]
+                          ],
+                          "example": [
+                            "142.250.0.1"
+                          ]
+                        }
+                      }
+                    },
+                    "expected_targets": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "examples": [
+                          "cname.vercel-dns.com"
+                        ],
+                        "example": "cname.vercel-dns.com"
+                      },
+                      "examples": [
+                        [
+                          "cname.vercel-dns.com",
+                          "76.76.21.21"
+                        ]
+                      ],
+                      "example": [
+                        "cname.vercel-dns.com",
+                        "76.76.21.21"
+                      ]
+                    },
+                    "hint": {
+                      "type": "string",
+                      "enum": [
+                        "cloudflare-proxied",
+                        "per-project-target",
+                        "mixed-addresses"
+                      ],
+                      "examples": [
+                        "cloudflare-proxied"
+                      ],
+                      "example": "cloudflare-proxied"
+                    },
+                    "caa": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "examples": [
+                          "0 issue \u0022digicert.com\u0022"
+                        ],
+                        "example": "0 issue \u0022digicert.com\u0022"
+                      },
+                      "examples": [
+                        [
+                          "0 issue \u0022digicert.com\u0022"
+                        ]
+                      ],
+                      "example": [
+                        "0 issue \u0022digicert.com\u0022"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string",
+                      "examples": [
+                        "restricted"
+                      ],
+                      "example": "restricted"
+                    },
+                    "retry_after_seconds": {
+                      "type": "number",
+                      "examples": [
+                        30
+                      ],
+                      "example": 30
+                    },
+                    "ssl_status": {
+                      "type": "string",
+                      "description": "Why the SSL setup failed, when the DNS check passed",
+                      "enum": [
+                        "fix-needs-txt",
+                        "fix-blocked",
+                        "retry-upstream",
+                        "fail-unexpected"
+                      ],
+                      "examples": [
+                        "retry-upstream"
+                      ],
+                      "example": "retry-upstream"
                     }
                   },
                   "required": [
@@ -17747,6 +18244,240 @@
               }
             }
           },
+          "400": {
+            "description": "Invalid request, or the tracking domain needs a DNS fix (see \u0060dns_status\u0060)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "number",
+                      "enum": [
+                        400
+                      ],
+                      "examples": [
+                        400
+                      ],
+                      "example": 400
+                    },
+                    "code": {
+                      "type": "string",
+                      "examples": [
+                        "FST_ERR_VALIDATION"
+                      ],
+                      "example": "FST_ERR_VALIDATION"
+                    },
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "Bad Request"
+                      ],
+                      "examples": [
+                        "Bad Request"
+                      ],
+                      "example": "Bad Request"
+                    },
+                    "message": {
+                      "type": "string",
+                      "examples": [
+                        "CNAME record not correctly set for host"
+                      ],
+                      "example": "CNAME record not correctly set for host"
+                    },
+                    "dns_status": {
+                      "type": "string",
+                      "description": "Result of the DNS check of the tracking host. \u0060ok\u0060 passes; \u0060fix-*\u0060 needs a DNS change; \u0060wait-no-record\u0060 means no record is visible yet; \u0060retry-*\u0060 is temporary, retry after \u0060Retry-After\u0060; \u0060skipped\u0060 when \u0060skip_cname_check\u0060 was sent.",
+                      "enum": [
+                        "ok",
+                        "fix-wrong-target",
+                        "fix-caa",
+                        "fix-invalid-host",
+                        "fix-blocked",
+                        "wait-no-record",
+                        "retry-dns-transient",
+                        "retry-unavailable",
+                        "skipped"
+                      ],
+                      "examples": [
+                        "ok"
+                      ],
+                      "example": "ok"
+                    },
+                    "via": {
+                      "type": "string",
+                      "enum": [
+                        "cname",
+                        "a",
+                        "http"
+                      ],
+                      "examples": [
+                        "cname"
+                      ],
+                      "example": "cname"
+                    },
+                    "target_kind": {
+                      "type": "string",
+                      "enum": [
+                        "vercel-direct",
+                        "legacy-itrackly",
+                        "vercel-project",
+                        "vercel-ip",
+                        "proxied"
+                      ],
+                      "examples": [
+                        "vercel-direct"
+                      ],
+                      "example": "vercel-direct"
+                    },
+                    "warnings": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "examples": [
+                          "caa-unchecked"
+                        ],
+                        "example": "caa-unchecked"
+                      },
+                      "examples": [
+                        [
+                          "caa-unchecked"
+                        ]
+                      ],
+                      "example": [
+                        "caa-unchecked"
+                      ]
+                    },
+                    "observed": {
+                      "type": "object",
+                      "description": "What DNS returned for the host",
+                      "properties": {
+                        "chain": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "examples": [
+                              "ghs.googlehosted.com"
+                            ],
+                            "example": "ghs.googlehosted.com"
+                          },
+                          "examples": [
+                            [
+                              "ghs.googlehosted.com"
+                            ]
+                          ],
+                          "example": [
+                            "ghs.googlehosted.com"
+                          ]
+                        },
+                        "addresses": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "examples": [
+                              "142.250.0.1"
+                            ],
+                            "example": "142.250.0.1"
+                          },
+                          "examples": [
+                            [
+                              "142.250.0.1"
+                            ]
+                          ],
+                          "example": [
+                            "142.250.0.1"
+                          ]
+                        }
+                      }
+                    },
+                    "expected_targets": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "examples": [
+                          "cname.vercel-dns.com"
+                        ],
+                        "example": "cname.vercel-dns.com"
+                      },
+                      "examples": [
+                        [
+                          "cname.vercel-dns.com",
+                          "76.76.21.21"
+                        ]
+                      ],
+                      "example": [
+                        "cname.vercel-dns.com",
+                        "76.76.21.21"
+                      ]
+                    },
+                    "hint": {
+                      "type": "string",
+                      "enum": [
+                        "cloudflare-proxied",
+                        "per-project-target",
+                        "mixed-addresses"
+                      ],
+                      "examples": [
+                        "cloudflare-proxied"
+                      ],
+                      "example": "cloudflare-proxied"
+                    },
+                    "caa": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "examples": [
+                          "0 issue \u0022digicert.com\u0022"
+                        ],
+                        "example": "0 issue \u0022digicert.com\u0022"
+                      },
+                      "examples": [
+                        [
+                          "0 issue \u0022digicert.com\u0022"
+                        ]
+                      ],
+                      "example": [
+                        "0 issue \u0022digicert.com\u0022"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string",
+                      "examples": [
+                        "restricted"
+                      ],
+                      "example": "restricted"
+                    },
+                    "retry_after_seconds": {
+                      "type": "number",
+                      "examples": [
+                        30
+                      ],
+                      "example": 30
+                    },
+                    "ssl_status": {
+                      "type": "string",
+                      "description": "Why the SSL setup failed, when the DNS check passed",
+                      "enum": [
+                        "fix-needs-txt",
+                        "fix-blocked",
+                        "retry-upstream",
+                        "fail-unexpected"
+                      ],
+                      "examples": [
+                        "retry-upstream"
+                      ],
+                      "example": "retry-upstream"
+                    }
+                  },
+                  "required": [
+                    "statusCode",
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
           "401": {
             "description": "This request is unauthorized (either the Authorization header is missing or invalid, or the API key has been revoked)",
             "content": {
@@ -17912,6 +18643,240 @@
                         "Rate limit exceeded"
                       ],
                       "example": "Rate limit exceeded"
+                    }
+                  },
+                  "required": [
+                    "statusCode",
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The tracking domain check could not complete. Retry after \u0060Retry-After\u0060 seconds.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "number",
+                      "enum": [
+                        503
+                      ],
+                      "examples": [
+                        503
+                      ],
+                      "example": 503
+                    },
+                    "code": {
+                      "type": "string",
+                      "examples": [
+                        "FST_ERR_VALIDATION"
+                      ],
+                      "example": "FST_ERR_VALIDATION"
+                    },
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "Service Unavailable"
+                      ],
+                      "examples": [
+                        "Service Unavailable"
+                      ],
+                      "example": "Service Unavailable"
+                    },
+                    "message": {
+                      "type": "string",
+                      "examples": [
+                        "DNS lookup timed out, please retry"
+                      ],
+                      "example": "DNS lookup timed out, please retry"
+                    },
+                    "dns_status": {
+                      "type": "string",
+                      "description": "Result of the DNS check of the tracking host. \u0060ok\u0060 passes; \u0060fix-*\u0060 needs a DNS change; \u0060wait-no-record\u0060 means no record is visible yet; \u0060retry-*\u0060 is temporary, retry after \u0060Retry-After\u0060; \u0060skipped\u0060 when \u0060skip_cname_check\u0060 was sent.",
+                      "enum": [
+                        "ok",
+                        "fix-wrong-target",
+                        "fix-caa",
+                        "fix-invalid-host",
+                        "fix-blocked",
+                        "wait-no-record",
+                        "retry-dns-transient",
+                        "retry-unavailable",
+                        "skipped"
+                      ],
+                      "examples": [
+                        "ok"
+                      ],
+                      "example": "ok"
+                    },
+                    "via": {
+                      "type": "string",
+                      "enum": [
+                        "cname",
+                        "a",
+                        "http"
+                      ],
+                      "examples": [
+                        "cname"
+                      ],
+                      "example": "cname"
+                    },
+                    "target_kind": {
+                      "type": "string",
+                      "enum": [
+                        "vercel-direct",
+                        "legacy-itrackly",
+                        "vercel-project",
+                        "vercel-ip",
+                        "proxied"
+                      ],
+                      "examples": [
+                        "vercel-direct"
+                      ],
+                      "example": "vercel-direct"
+                    },
+                    "warnings": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "examples": [
+                          "caa-unchecked"
+                        ],
+                        "example": "caa-unchecked"
+                      },
+                      "examples": [
+                        [
+                          "caa-unchecked"
+                        ]
+                      ],
+                      "example": [
+                        "caa-unchecked"
+                      ]
+                    },
+                    "observed": {
+                      "type": "object",
+                      "description": "What DNS returned for the host",
+                      "properties": {
+                        "chain": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "examples": [
+                              "ghs.googlehosted.com"
+                            ],
+                            "example": "ghs.googlehosted.com"
+                          },
+                          "examples": [
+                            [
+                              "ghs.googlehosted.com"
+                            ]
+                          ],
+                          "example": [
+                            "ghs.googlehosted.com"
+                          ]
+                        },
+                        "addresses": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "examples": [
+                              "142.250.0.1"
+                            ],
+                            "example": "142.250.0.1"
+                          },
+                          "examples": [
+                            [
+                              "142.250.0.1"
+                            ]
+                          ],
+                          "example": [
+                            "142.250.0.1"
+                          ]
+                        }
+                      }
+                    },
+                    "expected_targets": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "examples": [
+                          "cname.vercel-dns.com"
+                        ],
+                        "example": "cname.vercel-dns.com"
+                      },
+                      "examples": [
+                        [
+                          "cname.vercel-dns.com",
+                          "76.76.21.21"
+                        ]
+                      ],
+                      "example": [
+                        "cname.vercel-dns.com",
+                        "76.76.21.21"
+                      ]
+                    },
+                    "hint": {
+                      "type": "string",
+                      "enum": [
+                        "cloudflare-proxied",
+                        "per-project-target",
+                        "mixed-addresses"
+                      ],
+                      "examples": [
+                        "cloudflare-proxied"
+                      ],
+                      "example": "cloudflare-proxied"
+                    },
+                    "caa": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "examples": [
+                          "0 issue \u0022digicert.com\u0022"
+                        ],
+                        "example": "0 issue \u0022digicert.com\u0022"
+                      },
+                      "examples": [
+                        [
+                          "0 issue \u0022digicert.com\u0022"
+                        ]
+                      ],
+                      "example": [
+                        "0 issue \u0022digicert.com\u0022"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string",
+                      "examples": [
+                        "restricted"
+                      ],
+                      "example": "restricted"
+                    },
+                    "retry_after_seconds": {
+                      "type": "number",
+                      "examples": [
+                        30
+                      ],
+                      "example": 30
+                    },
+                    "ssl_status": {
+                      "type": "string",
+                      "description": "Why the SSL setup failed, when the DNS check passed",
+                      "enum": [
+                        "fix-needs-txt",
+                        "fix-blocked",
+                        "retry-upstream",
+                        "fail-unexpected"
+                      ],
+                      "examples": [
+                        "retry-upstream"
+                      ],
+                      "example": "retry-upstream"
                     }
                   },
                   "required": [
@@ -20376,6 +21341,7 @@
                   "properties": {
                     "success": {
                       "type": "boolean",
+                      "description": "DNS and SSL are both ok",
                       "example": true
                     },
                     "ssl": {
@@ -20384,11 +21350,134 @@
                     },
                     "cname": {
                       "type": "boolean",
+                      "description": "DNS points to Instantly (\u0060dns_status\u0060 is \u0060ok\u0060)",
                       "example": true
                     },
                     "host": {
                       "type": "string",
                       "example": "example.com"
+                    },
+                    "dns_status": {
+                      "type": "string",
+                      "description": "Result of the DNS check of the tracking host. \u0060ok\u0060 passes; \u0060fix-*\u0060 needs a DNS change; \u0060wait-no-record\u0060 means no record is visible yet; \u0060retry-*\u0060 is temporary, retry after \u0060Retry-After\u0060; \u0060skipped\u0060 when \u0060skip_cname_check\u0060 was sent.",
+                      "enum": [
+                        "ok",
+                        "fix-wrong-target",
+                        "fix-caa",
+                        "fix-invalid-host",
+                        "fix-blocked",
+                        "wait-no-record",
+                        "retry-dns-transient",
+                        "retry-unavailable",
+                        "skipped"
+                      ],
+                      "example": "ok"
+                    },
+                    "via": {
+                      "type": "string",
+                      "enum": [
+                        "cname",
+                        "a",
+                        "http"
+                      ],
+                      "example": "cname"
+                    },
+                    "target_kind": {
+                      "type": "string",
+                      "enum": [
+                        "vercel-direct",
+                        "legacy-itrackly",
+                        "vercel-project",
+                        "vercel-ip",
+                        "proxied"
+                      ],
+                      "example": "vercel-direct"
+                    },
+                    "warnings": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "example": "caa-unchecked"
+                      },
+                      "example": [
+                        "caa-unchecked"
+                      ]
+                    },
+                    "observed": {
+                      "type": "object",
+                      "description": "What DNS returned for the host",
+                      "properties": {
+                        "chain": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "example": "ghs.googlehosted.com"
+                          },
+                          "example": [
+                            "ghs.googlehosted.com"
+                          ]
+                        },
+                        "addresses": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "example": "142.250.0.1"
+                          },
+                          "example": [
+                            "142.250.0.1"
+                          ]
+                        }
+                      }
+                    },
+                    "expected_targets": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "example": "cname.vercel-dns.com"
+                      },
+                      "example": [
+                        "cname.vercel-dns.com",
+                        "76.76.21.21"
+                      ]
+                    },
+                    "hint": {
+                      "type": "string",
+                      "enum": [
+                        "cloudflare-proxied",
+                        "per-project-target",
+                        "mixed-addresses"
+                      ],
+                      "example": "cloudflare-proxied"
+                    },
+                    "caa": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "example": "0 issue \u0022digicert.com\u0022"
+                      },
+                      "example": [
+                        "0 issue \u0022digicert.com\u0022"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string",
+                      "example": "restricted"
+                    },
+                    "retry_after_seconds": {
+                      "type": "number",
+                      "example": 30
+                    },
+                    "probe_status": {
+                      "type": "string",
+                      "description": "Result of an HTTPS request for the host through our edge. \u0060ok\u0060 means it serves tracking links.",
+                      "enum": [
+                        "ok",
+                        "pending-attach",
+                        "wait-cert",
+                        "fix-not-ours",
+                        "retry-network"
+                      ],
+                      "example": "ok"
                     }
                   }
                 }
@@ -20413,6 +21502,116 @@
                     "host": {
                       "type": "string",
                       "example": "example.com"
+                    },
+                    "dns_status": {
+                      "type": "string",
+                      "description": "Result of the DNS check of the tracking host. \u0060ok\u0060 passes; \u0060fix-*\u0060 needs a DNS change; \u0060wait-no-record\u0060 means no record is visible yet; \u0060retry-*\u0060 is temporary, retry after \u0060Retry-After\u0060; \u0060skipped\u0060 when \u0060skip_cname_check\u0060 was sent.",
+                      "enum": [
+                        "ok",
+                        "fix-wrong-target",
+                        "fix-caa",
+                        "fix-invalid-host",
+                        "fix-blocked",
+                        "wait-no-record",
+                        "retry-dns-transient",
+                        "retry-unavailable",
+                        "skipped"
+                      ],
+                      "example": "ok"
+                    },
+                    "via": {
+                      "type": "string",
+                      "enum": [
+                        "cname",
+                        "a",
+                        "http"
+                      ],
+                      "example": "cname"
+                    },
+                    "target_kind": {
+                      "type": "string",
+                      "enum": [
+                        "vercel-direct",
+                        "legacy-itrackly",
+                        "vercel-project",
+                        "vercel-ip",
+                        "proxied"
+                      ],
+                      "example": "vercel-direct"
+                    },
+                    "warnings": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "example": "caa-unchecked"
+                      },
+                      "example": [
+                        "caa-unchecked"
+                      ]
+                    },
+                    "observed": {
+                      "type": "object",
+                      "description": "What DNS returned for the host",
+                      "properties": {
+                        "chain": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "example": "ghs.googlehosted.com"
+                          },
+                          "example": [
+                            "ghs.googlehosted.com"
+                          ]
+                        },
+                        "addresses": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "example": "142.250.0.1"
+                          },
+                          "example": [
+                            "142.250.0.1"
+                          ]
+                        }
+                      }
+                    },
+                    "expected_targets": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "example": "cname.vercel-dns.com"
+                      },
+                      "example": [
+                        "cname.vercel-dns.com",
+                        "76.76.21.21"
+                      ]
+                    },
+                    "hint": {
+                      "type": "string",
+                      "enum": [
+                        "cloudflare-proxied",
+                        "per-project-target",
+                        "mixed-addresses"
+                      ],
+                      "example": "cloudflare-proxied"
+                    },
+                    "caa": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "example": "0 issue \u0022digicert.com\u0022"
+                      },
+                      "example": [
+                        "0 issue \u0022digicert.com\u0022"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string",
+                      "example": "restricted"
+                    },
+                    "retry_after_seconds": {
+                      "type": "number",
+                      "example": 30
                     }
                   }
                 }
@@ -20591,6 +21790,141 @@
                     "error",
                     "message"
                   ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The check could not complete (DNS servers unreachable). Retry after \u0060Retry-After\u0060 seconds.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "description": "The check could not complete (DNS servers unreachable). Retry after \u0060Retry-After\u0060 seconds.",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "error"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "DNS lookup timed out, please retry"
+                    },
+                    "host": {
+                      "type": "string",
+                      "example": "example.com"
+                    },
+                    "dns_status": {
+                      "type": "string",
+                      "description": "Result of the DNS check of the tracking host. \u0060ok\u0060 passes; \u0060fix-*\u0060 needs a DNS change; \u0060wait-no-record\u0060 means no record is visible yet; \u0060retry-*\u0060 is temporary, retry after \u0060Retry-After\u0060; \u0060skipped\u0060 when \u0060skip_cname_check\u0060 was sent.",
+                      "enum": [
+                        "ok",
+                        "fix-wrong-target",
+                        "fix-caa",
+                        "fix-invalid-host",
+                        "fix-blocked",
+                        "wait-no-record",
+                        "retry-dns-transient",
+                        "retry-unavailable",
+                        "skipped"
+                      ],
+                      "example": "ok"
+                    },
+                    "via": {
+                      "type": "string",
+                      "enum": [
+                        "cname",
+                        "a",
+                        "http"
+                      ],
+                      "example": "cname"
+                    },
+                    "target_kind": {
+                      "type": "string",
+                      "enum": [
+                        "vercel-direct",
+                        "legacy-itrackly",
+                        "vercel-project",
+                        "vercel-ip",
+                        "proxied"
+                      ],
+                      "example": "vercel-direct"
+                    },
+                    "warnings": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "example": "caa-unchecked"
+                      },
+                      "example": [
+                        "caa-unchecked"
+                      ]
+                    },
+                    "observed": {
+                      "type": "object",
+                      "description": "What DNS returned for the host",
+                      "properties": {
+                        "chain": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "example": "ghs.googlehosted.com"
+                          },
+                          "example": [
+                            "ghs.googlehosted.com"
+                          ]
+                        },
+                        "addresses": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "example": "142.250.0.1"
+                          },
+                          "example": [
+                            "142.250.0.1"
+                          ]
+                        }
+                      }
+                    },
+                    "expected_targets": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "example": "cname.vercel-dns.com"
+                      },
+                      "example": [
+                        "cname.vercel-dns.com",
+                        "76.76.21.21"
+                      ]
+                    },
+                    "hint": {
+                      "type": "string",
+                      "enum": [
+                        "cloudflare-proxied",
+                        "per-project-target",
+                        "mixed-addresses"
+                      ],
+                      "example": "cloudflare-proxied"
+                    },
+                    "caa": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "example": "0 issue \u0022digicert.com\u0022"
+                      },
+                      "example": [
+                        "0 issue \u0022digicert.com\u0022"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string",
+                      "example": "restricted"
+                    },
+                    "retry_after_seconds": {
+                      "type": "number",
+                      "example": 30
+                    }
+                  }
                 }
               }
             }
@@ -23029,6 +24363,50 @@
                         "Workspace does not have an active paid plan"
                       ],
                       "example": "Workspace does not have an active paid plan"
+                    }
+                  },
+                  "required": [
+                    "statusCode",
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The user this session or OAuth token acts for has a workspace role that cannot view audit logs",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "number",
+                      "enum": [
+                        403
+                      ],
+                      "examples": [
+                        403
+                      ],
+                      "example": 403
+                    },
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "Forbidden"
+                      ],
+                      "examples": [
+                        "Forbidden"
+                      ],
+                      "example": "Forbidden"
+                    },
+                    "message": {
+                      "type": "string",
+                      "examples": [
+                        "You are not allowed to perform this action, please contact the workspace owner"
+                      ],
+                      "example": "You are not allowed to perform this action, please contact the workspace owner"
                     }
                   },
                   "required": [
@@ -36078,6 +37456,11 @@
                     "description": "The payment confirmation returned by a browser order simulation.",
                     "example": "0000000000000000000000000000000000000000000000000000000000000000"
                   },
+                  "replace_intent_id": {
+                    "type": "string",
+                    "description": "Previous hosted checkout to replace after confirmation. Browser orders only.",
+                    "example": "f9cc070d-8dba-4341-b847-f083c358e460"
+                  },
                   "use_stripe_checkout": {
                     "type": "boolean",
                     "description": "Pay through hosted checkout instead of charging a saved card. Browser orders only.",
@@ -36697,6 +38080,79 @@
                         "Resource not found"
                       ],
                       "example": "Resource not found"
+                    }
+                  },
+                  "required": [
+                    "statusCode",
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "number",
+                      "example": 409
+                    },
+                    "error": {
+                      "type": "string",
+                      "example": "Conflict"
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Checkout has already been paid"
+                    },
+                    "code": {
+                      "type": "string",
+                      "example": "intent_fulfilled"
+                    },
+                    "conflict": {
+                      "type": "object",
+                      "properties": {
+                        "cart_order_id": {
+                          "type": "string",
+                          "example": "f9cc070d-8dba-4341-b847-f083c358e460"
+                        },
+                        "status": {
+                          "type": "string",
+                          "enum": [
+                            "pending_payment",
+                            "manual_review"
+                          ],
+                          "example": "pending_payment"
+                        },
+                        "can_cancel": {
+                          "type": "boolean",
+                          "example": true
+                        },
+                        "can_supersede": {
+                          "type": "boolean",
+                          "example": true
+                        },
+                        "can_resume": {
+                          "type": "boolean",
+                          "example": true
+                        },
+                        "checkout_url": {
+                          "type": "string",
+                          "example": "https://checkout.stripe.com/c/pay/cs_example"
+                        }
+                      },
+                      "required": [
+                        "cart_order_id",
+                        "status",
+                        "can_cancel",
+                        "can_resume",
+                        "can_supersede"
+                      ]
                     }
                   },
                   "required": [
@@ -39671,6 +41127,22 @@
                             "ACC_AUTH_ERROR"
                           ],
                           "example": "ACC_AUTH_ERROR"
+                        },
+                        "display_message": {
+                          "type": "string",
+                          "examples": [
+                            "We could not confirm whether this email was sent."
+                          ],
+                          "description": "Why the email was not sent, worded for the user.",
+                          "example": "We could not confirm whether this email was sent."
+                        },
+                        "send_outcome_unknown": {
+                          "type": "boolean",
+                          "examples": [
+                            false
+                          ],
+                          "description": "True when the email may have been sent even though the send failed: check the mailbox\u0027s Sent folder before sending it again.",
+                          "example": false
                         }
                       },
                       "required": [
@@ -39868,7 +41340,7 @@
         "tags": [
           "Email"
         ],
-        "description": "Send a reply to an email. This endpoint can be used to send an email only as a reply to an existing email. In order to reply to an email, please specify the \u0060reyply_to_uuid\u0060 field, and your email will be sent as a reply to that email. The \u0060reyply_to_uuid\u0060 field represents the \u0060id\u0060 field of an existing email, which is being returned to you in all the \u0060/email\u0060 endpoints\n\n\nRequires one of the following scopes: \u0060emails:create\u0060, \u0060emails:all\u0060, \u0060all:create\u0060, \u0060all:all\u0060",
+        "description": "Send a reply to an email. This endpoint can be used to send an email only as a reply to an existing email. In order to reply to an email, please specify the \u0060reyply_to_uuid\u0060 field, and your email will be sent as a reply to that email. The \u0060reyply_to_uuid\u0060 field represents the \u0060id\u0060 field of an existing email, which is being returned to you in all the \u0060/email\u0060 endpoints. When the send fails, the 400 response also carries \u0060display_message\u0060 and \u0060send_outcome_unknown\u0060: True when the email may have been sent even though the send failed: check the mailbox\u0027s Sent folder before sending it again.\n\n\nRequires one of the following scopes: \u0060emails:create\u0060, \u0060emails:all\u0060, \u0060all:create\u0060, \u0060all:all\u0060",
         "requestBody": {
           "content": {
             "application/json": {
@@ -40606,7 +42078,7 @@
         "tags": [
           "Email"
         ],
-        "description": "**Rate Limit:** This endpoint has a rate limit of 20 requests per minute, unlike other API endpoints.\n\n\nRequires one of the following scopes: \u0060emails:read\u0060, \u0060emails:all\u0060, \u0060all:read\u0060, \u0060all:all\u0060",
+        "description": "**Rate Limit:** This endpoint has a rate limit of 20 requests per minute, unlike other API endpoints. When bulk read limits are enforced, new API keys can read up to 3000 email bodies per hour and 10000 per day, subject to workspace limits. A bulk read limit returns 429 with Retry-After in seconds.\n\n\nRequires one of the following scopes: \u0060emails:read\u0060, \u0060emails:all\u0060, \u0060all:read\u0060, \u0060all:all\u0060",
         "parameters": [
           {
             "schema": {
@@ -51226,7 +52698,7 @@
         "tags": [
           "Lead"
         ],
-        "description": "This endpoint is a POST endpoint, instead of GET - a deviation from the REST APIs standards we\u2019re following because of the complex arguments it accepts, which would be too hard to express through query parameters. Results are ordered by each lead\u0027s \u0060id\u0060 field in ascending order (or by \u0060contact\u0060 when distinct_contacts is true) so clients can paginate chronologically by reusing the cursor returned in \u0060next_starting_after\u0060. Leads created on or after October 15, 2025 respect this chronological ordering; older records may appear out of sequence when sorted by ID.\n\n\nRequires one of the following scopes: \u0060leads:read\u0060, \u0060leads:all\u0060, \u0060all:read\u0060, \u0060all:all\u0060",
+        "description": "This endpoint is a POST endpoint, instead of GET - a deviation from the REST APIs standards we\u2019re following because of the complex arguments it accepts, which would be too hard to express through query parameters. Results are ordered by each lead\u0027s \u0060id\u0060 field in ascending order (or by \u0060contact\u0060 when distinct_contacts is true) so clients can paginate chronologically by reusing the cursor returned in \u0060next_starting_after\u0060. Leads created on or after October 15, 2025 respect this chronological ordering; older records may appear out of sequence when sorted by ID. When bulk read limits are enforced, new API keys can read up to 15000 lead rows per hour and 50000 per day, subject to workspace limits. A bulk read limit returns 429 with Retry-After in seconds.\n\n\nRequires one of the following scopes: \u0060leads:read\u0060, \u0060leads:all\u0060, \u0060all:read\u0060, \u0060all:all\u0060",
         "requestBody": {
           "content": {
             "application/json": {

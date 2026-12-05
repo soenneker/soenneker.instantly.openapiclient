@@ -136,7 +136,7 @@
             }
           },
           "400": {
-            "description": "Invalid request body (e.g. missing required fields, or invalid field values)",
+            "description": "Invalid request, or the tracking domain needs a DNS fix (see \u0060dns_status\u0060)",
             "content": {
               "application/json": {
                 "schema": {
@@ -181,6 +181,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/CreateAccount429Response"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The tracking domain check could not complete. Retry after \u0060Retry-After\u0060 seconds.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateAccount503Response"
                 }
               }
             }
@@ -507,6 +517,16 @@
               }
             }
           },
+          "400": {
+            "description": "Invalid request, or the tracking domain needs a DNS fix (see \u0060dns_status\u0060)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatchAccount400Response"
+                }
+              }
+            }
+          },
           "401": {
             "description": "This request is unauthorized (either the Authorization header is missing or invalid, or the API key has been revoked)",
             "content": {
@@ -543,6 +563,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PatchAccount429Response"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The tracking domain check could not complete. Retry after \u0060Retry-After\u0060 seconds.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatchAccount503Response"
                 }
               }
             }
@@ -1392,6 +1422,16 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "The check could not complete (DNS servers unreachable). Retry after \u0060Retry-After\u0060 seconds.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetCtdStatus503Response"
+                }
+              }
+            }
           }
         }
       }
@@ -2098,6 +2138,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ListAuditLog402Response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The user this session or OAuth token acts for has a workspace role that cannot view audit logs",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListAuditLog403Response"
                 }
               }
             }
@@ -6008,6 +6058,16 @@
               }
             }
           },
+          "409": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateDfyEmailAccountOrder409Response"
+                }
+              }
+            }
+          },
           "429": {
             "description": "You have exceeded the rate limit. Please check the rate limit docs for more information.",
             "content": {
@@ -6911,7 +6971,7 @@
           "Email"
         ],
         "summary": "Reply to an email",
-        "description": "Send a reply to an email. This endpoint can be used to send an email only as a reply to an existing email. In order to reply to an email, please specify the \u0060reyply_to_uuid\u0060 field, and your email will be sent as a reply to that email. The \u0060reyply_to_uuid\u0060 field represents the \u0060id\u0060 field of an existing email, which is being returned to you in all the \u0060/email\u0060 endpoints\n\n\nRequires one of the following scopes: \u0060emails:create\u0060, \u0060emails:all\u0060, \u0060all:create\u0060, \u0060all:all\u0060",
+        "description": "Send a reply to an email. This endpoint can be used to send an email only as a reply to an existing email. In order to reply to an email, please specify the \u0060reyply_to_uuid\u0060 field, and your email will be sent as a reply to that email. The \u0060reyply_to_uuid\u0060 field represents the \u0060id\u0060 field of an existing email, which is being returned to you in all the \u0060/email\u0060 endpoints. When the send fails, the 400 response also carries \u0060display_message\u0060 and \u0060send_outcome_unknown\u0060: True when the email may have been sent even though the send failed: check the mailbox\u0027s Sent folder before sending it again.\n\n\nRequires one of the following scopes: \u0060emails:create\u0060, \u0060emails:all\u0060, \u0060all:create\u0060, \u0060all:all\u0060",
         "operationId": "ReplyToEmail",
         "requestBody": {
           "content": {
@@ -7075,7 +7135,7 @@
           "Email"
         ],
         "summary": "List email",
-        "description": "**Rate Limit:** This endpoint has a rate limit of 20 requests per minute, unlike other API endpoints.\n\n\nRequires one of the following scopes: \u0060emails:read\u0060, \u0060emails:all\u0060, \u0060all:read\u0060, \u0060all:all\u0060",
+        "description": "**Rate Limit:** This endpoint has a rate limit of 20 requests per minute, unlike other API endpoints. When bulk read limits are enforced, new API keys can read up to 3000 email bodies per hour and 10000 per day, subject to workspace limits. A bulk read limit returns 429 with Retry-After in seconds.\n\n\nRequires one of the following scopes: \u0060emails:read\u0060, \u0060emails:all\u0060, \u0060all:read\u0060, \u0060all:all\u0060",
         "operationId": "ListEmail",
         "parameters": [
           {
@@ -10212,7 +10272,7 @@
           "Lead"
         ],
         "summary": "List leads",
-        "description": "This endpoint is a POST endpoint, instead of GET - a deviation from the REST APIs standards we\u2019re following because of the complex arguments it accepts, which would be too hard to express through query parameters. Results are ordered by each lead\u0027s \u0060id\u0060 field in ascending order (or by \u0060contact\u0060 when distinct_contacts is true) so clients can paginate chronologically by reusing the cursor returned in \u0060next_starting_after\u0060. Leads created on or after October 15, 2025 respect this chronological ordering; older records may appear out of sequence when sorted by ID.\n\n\nRequires one of the following scopes: \u0060leads:read\u0060, \u0060leads:all\u0060, \u0060all:read\u0060, \u0060all:all\u0060",
+        "description": "This endpoint is a POST endpoint, instead of GET - a deviation from the REST APIs standards we\u2019re following because of the complex arguments it accepts, which would be too hard to express through query parameters. Results are ordered by each lead\u0027s \u0060id\u0060 field in ascending order (or by \u0060contact\u0060 when distinct_contacts is true) so clients can paginate chronologically by reusing the cursor returned in \u0060next_starting_after\u0060. Leads created on or after October 15, 2025 respect this chronological ordering; older records may appear out of sequence when sorted by ID. When bulk read limits are enforced, new API keys can read up to 15000 lead rows per hour and 50000 per day, subject to workspace limits. A bulk read limit returns 429 with Retry-After in seconds.\n\n\nRequires one of the following scopes: \u0060leads:read\u0060, \u0060leads:all\u0060, \u0060all:read\u0060, \u0060all:all\u0060",
         "operationId": "ListLeads",
         "requestBody": {
           "content": {
@@ -40021,7 +40081,16 @@
             "example": "f9cc070d-8dba-4341-b847-f083c358e460"
           },
           "audit_metadata": {
-            "$ref": "#/components/schemas/AuditLogAuditMetadataProperty"
+            "$ref": "#/components/schemas/AuditLogAuditMetadata"
+          },
+          "api_key_name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name of the API key that performed the activity, when the key still exists",
+            "readOnly": true,
+            "example": "Zapier key"
           },
           "user_name": {
             "type": [
@@ -44886,6 +44955,37 @@
           }
         },
         "description": "Automatically select the winning variant for each step using open, click, or reply rate. Set to \u0060null\u0060 to disable automatic selection."
+      },
+      "AuditLogAuditMetadata": {
+        "type": "object",
+        "properties": {
+          "export_id": {
+            "type": "string",
+            "example": "f9cc070d-8dba-4341-b847-f083c358e460"
+          },
+          "rows_written": {
+            "type": "number",
+            "example": 120
+          },
+          "has_search": {
+            "type": "boolean",
+            "example": true
+          },
+          "excluded_count": {
+            "type": "number",
+            "example": 5
+          },
+          "smart_view_id": {
+            "type": "string",
+            "example": "f9cc070d-8dba-4341-b847-f083c358e460"
+          },
+          "ip_source": {
+            "type": "string",
+            "example": "vercel_real_ip"
+          }
+        },
+        "description": "Sanitized metadata about the audit log",
+        "readOnly": true
       },
       "AiAgentGuidanceBasicGuidanceOptions": {
         "required": [
@@ -51453,15 +51553,110 @@
           "statusCode": {
             "$ref": "#/components/schemas/CreateAccount400ResponseStatusCode"
           },
+          "code": {
+            "examples": [
+              "FST_ERR_VALIDATION"
+            ],
+            "type": "string",
+            "example": "FST_ERR_VALIDATION"
+          },
           "error": {
             "$ref": "#/components/schemas/BadRequestError"
           },
           "message": {
             "examples": [
-              "body must have required property \u0027name\u0027"
+              "CNAME record not correctly set for host"
             ],
             "type": "string",
-            "example": "body must have required property \u0027name\u0027"
+            "example": "CNAME record not correctly set for host"
+          },
+          "dns_status": {
+            "$ref": "#/components/schemas/CreateAccount400ResponseDnsStatus"
+          },
+          "via": {
+            "$ref": "#/components/schemas/CreateAccount400ResponseVia"
+          },
+          "target_kind": {
+            "$ref": "#/components/schemas/CreateAccount400ResponseTargetKind"
+          },
+          "warnings": {
+            "examples": [
+              [
+                "caa-unchecked"
+              ]
+            ],
+            "type": "array",
+            "items": {
+              "examples": [
+                "caa-unchecked"
+              ],
+              "type": "string",
+              "example": "caa-unchecked"
+            },
+            "example": [
+              "caa-unchecked"
+            ]
+          },
+          "observed": {
+            "$ref": "#/components/schemas/CreateAccount400ResponseObserved"
+          },
+          "expected_targets": {
+            "examples": [
+              [
+                "cname.vercel-dns.com",
+                "76.76.21.21"
+              ]
+            ],
+            "type": "array",
+            "items": {
+              "examples": [
+                "cname.vercel-dns.com"
+              ],
+              "type": "string",
+              "example": "cname.vercel-dns.com"
+            },
+            "example": [
+              "cname.vercel-dns.com",
+              "76.76.21.21"
+            ]
+          },
+          "hint": {
+            "$ref": "#/components/schemas/CreateAccount400ResponseHint"
+          },
+          "caa": {
+            "examples": [
+              [
+                "0 issue \u0022digicert.com\u0022"
+              ]
+            ],
+            "type": "array",
+            "items": {
+              "examples": [
+                "0 issue \u0022digicert.com\u0022"
+              ],
+              "type": "string",
+              "example": "0 issue \u0022digicert.com\u0022"
+            },
+            "example": [
+              "0 issue \u0022digicert.com\u0022"
+            ]
+          },
+          "reason": {
+            "examples": [
+              "restricted"
+            ],
+            "type": "string",
+            "example": "restricted"
+          },
+          "retry_after_seconds": {
+            "examples": [
+              30
+            ],
+            "type": "number",
+            "example": 30
+          },
+          "ssl_status": {
+            "$ref": "#/components/schemas/CreateAccount400ResponseSslStatus"
           }
         }
       },
@@ -51554,6 +51749,124 @@
             ],
             "type": "string",
             "example": "Rate limit exceeded"
+          }
+        }
+      },
+      "CreateAccount503Response": {
+        "required": [
+          "statusCode",
+          "error",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "$ref": "#/components/schemas/CreateAccount503ResponseStatusCode"
+          },
+          "code": {
+            "examples": [
+              "FST_ERR_VALIDATION"
+            ],
+            "type": "string",
+            "example": "FST_ERR_VALIDATION"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ServiceUnavailableError"
+          },
+          "message": {
+            "examples": [
+              "DNS lookup timed out, please retry"
+            ],
+            "type": "string",
+            "example": "DNS lookup timed out, please retry"
+          },
+          "dns_status": {
+            "$ref": "#/components/schemas/CreateAccount503ResponseDnsStatus"
+          },
+          "via": {
+            "$ref": "#/components/schemas/CreateAccount503ResponseVia"
+          },
+          "target_kind": {
+            "$ref": "#/components/schemas/CreateAccount503ResponseTargetKind"
+          },
+          "warnings": {
+            "examples": [
+              [
+                "caa-unchecked"
+              ]
+            ],
+            "type": "array",
+            "items": {
+              "examples": [
+                "caa-unchecked"
+              ],
+              "type": "string",
+              "example": "caa-unchecked"
+            },
+            "example": [
+              "caa-unchecked"
+            ]
+          },
+          "observed": {
+            "$ref": "#/components/schemas/CreateAccount503ResponseObserved"
+          },
+          "expected_targets": {
+            "examples": [
+              [
+                "cname.vercel-dns.com",
+                "76.76.21.21"
+              ]
+            ],
+            "type": "array",
+            "items": {
+              "examples": [
+                "cname.vercel-dns.com"
+              ],
+              "type": "string",
+              "example": "cname.vercel-dns.com"
+            },
+            "example": [
+              "cname.vercel-dns.com",
+              "76.76.21.21"
+            ]
+          },
+          "hint": {
+            "$ref": "#/components/schemas/CreateAccount503ResponseHint"
+          },
+          "caa": {
+            "examples": [
+              [
+                "0 issue \u0022digicert.com\u0022"
+              ]
+            ],
+            "type": "array",
+            "items": {
+              "examples": [
+                "0 issue \u0022digicert.com\u0022"
+              ],
+              "type": "string",
+              "example": "0 issue \u0022digicert.com\u0022"
+            },
+            "example": [
+              "0 issue \u0022digicert.com\u0022"
+            ]
+          },
+          "reason": {
+            "examples": [
+              "restricted"
+            ],
+            "type": "string",
+            "example": "restricted"
+          },
+          "retry_after_seconds": {
+            "examples": [
+              30
+            ],
+            "type": "number",
+            "example": 30
+          },
+          "ssl_status": {
+            "$ref": "#/components/schemas/CreateAccount503ResponseSslStatus"
           }
         }
       },
@@ -51859,6 +52172,124 @@
         },
         "additionalProperties": false
       },
+      "PatchAccount400Response": {
+        "required": [
+          "statusCode",
+          "error",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "$ref": "#/components/schemas/PatchAccount400ResponseStatusCode"
+          },
+          "code": {
+            "examples": [
+              "FST_ERR_VALIDATION"
+            ],
+            "type": "string",
+            "example": "FST_ERR_VALIDATION"
+          },
+          "error": {
+            "$ref": "#/components/schemas/BadRequestError"
+          },
+          "message": {
+            "examples": [
+              "CNAME record not correctly set for host"
+            ],
+            "type": "string",
+            "example": "CNAME record not correctly set for host"
+          },
+          "dns_status": {
+            "$ref": "#/components/schemas/PatchAccount400ResponseDnsStatus"
+          },
+          "via": {
+            "$ref": "#/components/schemas/PatchAccount400ResponseVia"
+          },
+          "target_kind": {
+            "$ref": "#/components/schemas/PatchAccount400ResponseTargetKind"
+          },
+          "warnings": {
+            "examples": [
+              [
+                "caa-unchecked"
+              ]
+            ],
+            "type": "array",
+            "items": {
+              "examples": [
+                "caa-unchecked"
+              ],
+              "type": "string",
+              "example": "caa-unchecked"
+            },
+            "example": [
+              "caa-unchecked"
+            ]
+          },
+          "observed": {
+            "$ref": "#/components/schemas/PatchAccount400ResponseObserved"
+          },
+          "expected_targets": {
+            "examples": [
+              [
+                "cname.vercel-dns.com",
+                "76.76.21.21"
+              ]
+            ],
+            "type": "array",
+            "items": {
+              "examples": [
+                "cname.vercel-dns.com"
+              ],
+              "type": "string",
+              "example": "cname.vercel-dns.com"
+            },
+            "example": [
+              "cname.vercel-dns.com",
+              "76.76.21.21"
+            ]
+          },
+          "hint": {
+            "$ref": "#/components/schemas/PatchAccount400ResponseHint"
+          },
+          "caa": {
+            "examples": [
+              [
+                "0 issue \u0022digicert.com\u0022"
+              ]
+            ],
+            "type": "array",
+            "items": {
+              "examples": [
+                "0 issue \u0022digicert.com\u0022"
+              ],
+              "type": "string",
+              "example": "0 issue \u0022digicert.com\u0022"
+            },
+            "example": [
+              "0 issue \u0022digicert.com\u0022"
+            ]
+          },
+          "reason": {
+            "examples": [
+              "restricted"
+            ],
+            "type": "string",
+            "example": "restricted"
+          },
+          "retry_after_seconds": {
+            "examples": [
+              30
+            ],
+            "type": "number",
+            "example": 30
+          },
+          "ssl_status": {
+            "$ref": "#/components/schemas/PatchAccount400ResponseSslStatus"
+          }
+        }
+      },
       "PatchAccount401Response": {
         "required": [
           "statusCode",
@@ -51948,6 +52379,124 @@
             ],
             "type": "string",
             "example": "Rate limit exceeded"
+          }
+        }
+      },
+      "PatchAccount503Response": {
+        "required": [
+          "statusCode",
+          "error",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "$ref": "#/components/schemas/PatchAccount503ResponseStatusCode"
+          },
+          "code": {
+            "examples": [
+              "FST_ERR_VALIDATION"
+            ],
+            "type": "string",
+            "example": "FST_ERR_VALIDATION"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ServiceUnavailableError"
+          },
+          "message": {
+            "examples": [
+              "DNS lookup timed out, please retry"
+            ],
+            "type": "string",
+            "example": "DNS lookup timed out, please retry"
+          },
+          "dns_status": {
+            "$ref": "#/components/schemas/PatchAccount503ResponseDnsStatus"
+          },
+          "via": {
+            "$ref": "#/components/schemas/PatchAccount503ResponseVia"
+          },
+          "target_kind": {
+            "$ref": "#/components/schemas/PatchAccount503ResponseTargetKind"
+          },
+          "warnings": {
+            "examples": [
+              [
+                "caa-unchecked"
+              ]
+            ],
+            "type": "array",
+            "items": {
+              "examples": [
+                "caa-unchecked"
+              ],
+              "type": "string",
+              "example": "caa-unchecked"
+            },
+            "example": [
+              "caa-unchecked"
+            ]
+          },
+          "observed": {
+            "$ref": "#/components/schemas/PatchAccount503ResponseObserved"
+          },
+          "expected_targets": {
+            "examples": [
+              [
+                "cname.vercel-dns.com",
+                "76.76.21.21"
+              ]
+            ],
+            "type": "array",
+            "items": {
+              "examples": [
+                "cname.vercel-dns.com"
+              ],
+              "type": "string",
+              "example": "cname.vercel-dns.com"
+            },
+            "example": [
+              "cname.vercel-dns.com",
+              "76.76.21.21"
+            ]
+          },
+          "hint": {
+            "$ref": "#/components/schemas/PatchAccount503ResponseHint"
+          },
+          "caa": {
+            "examples": [
+              [
+                "0 issue \u0022digicert.com\u0022"
+              ]
+            ],
+            "type": "array",
+            "items": {
+              "examples": [
+                "0 issue \u0022digicert.com\u0022"
+              ],
+              "type": "string",
+              "example": "0 issue \u0022digicert.com\u0022"
+            },
+            "example": [
+              "0 issue \u0022digicert.com\u0022"
+            ]
+          },
+          "reason": {
+            "examples": [
+              "restricted"
+            ],
+            "type": "string",
+            "example": "restricted"
+          },
+          "retry_after_seconds": {
+            "examples": [
+              30
+            ],
+            "type": "number",
+            "example": 30
+          },
+          "ssl_status": {
+            "$ref": "#/components/schemas/PatchAccount503ResponseSslStatus"
           }
         }
       },
@@ -52964,6 +53513,7 @@
         "properties": {
           "success": {
             "type": "boolean",
+            "description": "DNS and SSL are both ok",
             "example": true
           },
           "ssl": {
@@ -52972,11 +53522,69 @@
           },
           "cname": {
             "type": "boolean",
+            "description": "DNS points to Instantly (\u0060dns_status\u0060 is \u0060ok\u0060)",
             "example": true
           },
           "host": {
             "type": "string",
             "example": "example.com"
+          },
+          "dns_status": {
+            "$ref": "#/components/schemas/GetCtdStatus200ResponseDnsStatus"
+          },
+          "via": {
+            "$ref": "#/components/schemas/GetCtdStatus200ResponseVia"
+          },
+          "target_kind": {
+            "$ref": "#/components/schemas/GetCtdStatus200ResponseTargetKind"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "caa-unchecked"
+            },
+            "example": [
+              "caa-unchecked"
+            ]
+          },
+          "observed": {
+            "$ref": "#/components/schemas/GetCtdStatus200ResponseObserved"
+          },
+          "expected_targets": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "cname.vercel-dns.com"
+            },
+            "example": [
+              "cname.vercel-dns.com",
+              "76.76.21.21"
+            ]
+          },
+          "hint": {
+            "$ref": "#/components/schemas/GetCtdStatus200ResponseHint"
+          },
+          "caa": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "0 issue \u0022digicert.com\u0022"
+            },
+            "example": [
+              "0 issue \u0022digicert.com\u0022"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "example": "restricted"
+          },
+          "retry_after_seconds": {
+            "type": "number",
+            "example": 30
+          },
+          "probe_status": {
+            "$ref": "#/components/schemas/GetCtdStatus200ResponseProbeStatus"
           }
         }
       },
@@ -52994,6 +53602,60 @@
           "host": {
             "type": "string",
             "example": "example.com"
+          },
+          "dns_status": {
+            "$ref": "#/components/schemas/GetCtdStatus400ResponseDnsStatus"
+          },
+          "via": {
+            "$ref": "#/components/schemas/GetCtdStatus400ResponseVia"
+          },
+          "target_kind": {
+            "$ref": "#/components/schemas/GetCtdStatus400ResponseTargetKind"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "caa-unchecked"
+            },
+            "example": [
+              "caa-unchecked"
+            ]
+          },
+          "observed": {
+            "$ref": "#/components/schemas/GetCtdStatus400ResponseObserved"
+          },
+          "expected_targets": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "cname.vercel-dns.com"
+            },
+            "example": [
+              "cname.vercel-dns.com",
+              "76.76.21.21"
+            ]
+          },
+          "hint": {
+            "$ref": "#/components/schemas/GetCtdStatus400ResponseHint"
+          },
+          "caa": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "0 issue \u0022digicert.com\u0022"
+            },
+            "example": [
+              "0 issue \u0022digicert.com\u0022"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "example": "restricted"
+          },
+          "retry_after_seconds": {
+            "type": "number",
+            "example": 30
           }
         }
       },
@@ -53088,6 +53750,78 @@
             "example": "Rate limit exceeded"
           }
         }
+      },
+      "GetCtdStatus503Response": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "example": "error"
+          },
+          "message": {
+            "type": "string",
+            "example": "DNS lookup timed out, please retry"
+          },
+          "host": {
+            "type": "string",
+            "example": "example.com"
+          },
+          "dns_status": {
+            "$ref": "#/components/schemas/GetCtdStatus503ResponseDnsStatus"
+          },
+          "via": {
+            "$ref": "#/components/schemas/GetCtdStatus503ResponseVia"
+          },
+          "target_kind": {
+            "$ref": "#/components/schemas/GetCtdStatus503ResponseTargetKind"
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "caa-unchecked"
+            },
+            "example": [
+              "caa-unchecked"
+            ]
+          },
+          "observed": {
+            "$ref": "#/components/schemas/GetCtdStatus503ResponseObserved"
+          },
+          "expected_targets": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "cname.vercel-dns.com"
+            },
+            "example": [
+              "cname.vercel-dns.com",
+              "76.76.21.21"
+            ]
+          },
+          "hint": {
+            "$ref": "#/components/schemas/GetCtdStatus503ResponseHint"
+          },
+          "caa": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "0 issue \u0022digicert.com\u0022"
+            },
+            "example": [
+              "0 issue \u0022digicert.com\u0022"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "example": "restricted"
+          },
+          "retry_after_seconds": {
+            "type": "number",
+            "example": 30
+          }
+        },
+        "description": "The check could not complete (DNS servers unreachable). Retry after \u0060Retry-After\u0060 seconds."
       },
       "TestAccountVitalsRequest": {
         "type": "object",
@@ -53993,6 +54727,29 @@
             ],
             "type": "string",
             "example": "Workspace does not have an active paid plan"
+          }
+        }
+      },
+      "ListAuditLog403Response": {
+        "required": [
+          "statusCode",
+          "error",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "$ref": "#/components/schemas/ListAuditLog403ResponseStatusCode"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ForbiddenError"
+          },
+          "message": {
+            "examples": [
+              "You are not allowed to perform this action, please contact the workspace owner"
+            ],
+            "type": "string",
+            "example": "You are not allowed to perform this action, please contact the workspace owner"
           }
         }
       },
@@ -59099,6 +59856,11 @@
             "description": "The payment confirmation returned by a browser order simulation.",
             "example": "0000000000000000000000000000000000000000000000000000000000000000"
           },
+          "replace_intent_id": {
+            "type": "string",
+            "description": "Previous hosted checkout to replace after confirmation. Browser orders only.",
+            "example": "f9cc070d-8dba-4341-b847-f083c358e460"
+          },
           "use_stripe_checkout": {
             "type": "boolean",
             "description": "Pay through hosted checkout instead of charging a saved card. Browser orders only.",
@@ -59461,6 +60223,35 @@
             ],
             "type": "string",
             "example": "Resource not found"
+          }
+        }
+      },
+      "CreateDfyEmailAccountOrder409Response": {
+        "required": [
+          "statusCode",
+          "error",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "type": "number",
+            "example": 409
+          },
+          "error": {
+            "type": "string",
+            "example": "Conflict"
+          },
+          "message": {
+            "type": "string",
+            "example": "Checkout has already been paid"
+          },
+          "code": {
+            "type": "string",
+            "example": "intent_fulfilled"
+          },
+          "conflict": {
+            "$ref": "#/components/schemas/CreateDfyEmailAccountOrder409ResponseConflict"
           }
         }
       },
@@ -109931,6 +110722,22 @@
         "properties": {
           "error": {
             "$ref": "#/components/schemas/SendTestEmail200ResponseOneOf2Error"
+          },
+          "display_message": {
+            "examples": [
+              "We could not confirm whether this email was sent."
+            ],
+            "type": "string",
+            "description": "Why the email was not sent, worded for the user.",
+            "example": "We could not confirm whether this email was sent."
+          },
+          "send_outcome_unknown": {
+            "examples": [
+              false
+            ],
+            "type": "boolean",
+            "description": "True when the email may have been sent even though the send failed: check the mailbox\u0027s Sent folder before sending it again.",
+            "example": false
           }
         }
       },
@@ -117141,11 +117948,6 @@
         "type": "object",
         "description": "Enrichment payload"
       },
-      "AuditLogAuditMetadataProperty": {
-        "type": "object",
-        "description": "Sanitized metadata about the audit log",
-        "readOnly": true
-      },
       "AiSalesAgentReplyUsageMetadataProperty": {
         "type": "object",
         "description": "JSON object with OpenAI usage, costs, and prompt data (nullable)",
@@ -117360,6 +118162,90 @@
         },
         "description": "Warmup configuration for the account"
       },
+      "CreateAccount400ResponseObserved": {
+        "type": "object",
+        "properties": {
+          "chain": {
+            "examples": [
+              [
+                "ghs.googlehosted.com"
+              ]
+            ],
+            "type": "array",
+            "items": {
+              "examples": [
+                "ghs.googlehosted.com"
+              ],
+              "type": "string",
+              "example": "ghs.googlehosted.com"
+            },
+            "example": [
+              "ghs.googlehosted.com"
+            ]
+          },
+          "addresses": {
+            "examples": [
+              [
+                "142.250.0.1"
+              ]
+            ],
+            "type": "array",
+            "items": {
+              "examples": [
+                "142.250.0.1"
+              ],
+              "type": "string",
+              "example": "142.250.0.1"
+            },
+            "example": [
+              "142.250.0.1"
+            ]
+          }
+        },
+        "description": "What DNS returned for the host"
+      },
+      "CreateAccount503ResponseObserved": {
+        "type": "object",
+        "properties": {
+          "chain": {
+            "examples": [
+              [
+                "ghs.googlehosted.com"
+              ]
+            ],
+            "type": "array",
+            "items": {
+              "examples": [
+                "ghs.googlehosted.com"
+              ],
+              "type": "string",
+              "example": "ghs.googlehosted.com"
+            },
+            "example": [
+              "ghs.googlehosted.com"
+            ]
+          },
+          "addresses": {
+            "examples": [
+              [
+                "142.250.0.1"
+              ]
+            ],
+            "type": "array",
+            "items": {
+              "examples": [
+                "142.250.0.1"
+              ],
+              "type": "string",
+              "example": "142.250.0.1"
+            },
+            "example": [
+              "142.250.0.1"
+            ]
+          }
+        },
+        "description": "What DNS returned for the host"
+      },
       "PatchAccountRequestWarmup": {
         "type": "object",
         "properties": {
@@ -117386,6 +118272,90 @@
           }
         },
         "description": "Warmup configuration for the account"
+      },
+      "PatchAccount400ResponseObserved": {
+        "type": "object",
+        "properties": {
+          "chain": {
+            "examples": [
+              [
+                "ghs.googlehosted.com"
+              ]
+            ],
+            "type": "array",
+            "items": {
+              "examples": [
+                "ghs.googlehosted.com"
+              ],
+              "type": "string",
+              "example": "ghs.googlehosted.com"
+            },
+            "example": [
+              "ghs.googlehosted.com"
+            ]
+          },
+          "addresses": {
+            "examples": [
+              [
+                "142.250.0.1"
+              ]
+            ],
+            "type": "array",
+            "items": {
+              "examples": [
+                "142.250.0.1"
+              ],
+              "type": "string",
+              "example": "142.250.0.1"
+            },
+            "example": [
+              "142.250.0.1"
+            ]
+          }
+        },
+        "description": "What DNS returned for the host"
+      },
+      "PatchAccount503ResponseObserved": {
+        "type": "object",
+        "properties": {
+          "chain": {
+            "examples": [
+              [
+                "ghs.googlehosted.com"
+              ]
+            ],
+            "type": "array",
+            "items": {
+              "examples": [
+                "ghs.googlehosted.com"
+              ],
+              "type": "string",
+              "example": "ghs.googlehosted.com"
+            },
+            "example": [
+              "ghs.googlehosted.com"
+            ]
+          },
+          "addresses": {
+            "examples": [
+              [
+                "142.250.0.1"
+              ]
+            ],
+            "type": "array",
+            "items": {
+              "examples": [
+                "142.250.0.1"
+              ],
+              "type": "string",
+              "example": "142.250.0.1"
+            },
+            "example": [
+              "142.250.0.1"
+            ]
+          }
+        },
+        "description": "What DNS returned for the host"
       },
       "EnableWarmupForAccountsRequestFilter": {
         "type": [
@@ -117438,6 +118408,84 @@
         "additionalProperties": {
           "$ref": "#/components/schemas/GetWarmupAnalytics200ResponseAggregateDataAdditionalProperties"
         }
+      },
+      "GetCtdStatus200ResponseObserved": {
+        "type": "object",
+        "properties": {
+          "chain": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "ghs.googlehosted.com"
+            },
+            "example": [
+              "ghs.googlehosted.com"
+            ]
+          },
+          "addresses": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "142.250.0.1"
+            },
+            "example": [
+              "142.250.0.1"
+            ]
+          }
+        },
+        "description": "What DNS returned for the host"
+      },
+      "GetCtdStatus400ResponseObserved": {
+        "type": "object",
+        "properties": {
+          "chain": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "ghs.googlehosted.com"
+            },
+            "example": [
+              "ghs.googlehosted.com"
+            ]
+          },
+          "addresses": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "142.250.0.1"
+            },
+            "example": [
+              "142.250.0.1"
+            ]
+          }
+        },
+        "description": "What DNS returned for the host"
+      },
+      "GetCtdStatus503ResponseObserved": {
+        "type": "object",
+        "properties": {
+          "chain": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "ghs.googlehosted.com"
+            },
+            "example": [
+              "ghs.googlehosted.com"
+            ]
+          },
+          "addresses": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "142.250.0.1"
+            },
+            "example": [
+              "142.250.0.1"
+            ]
+          }
+        },
+        "description": "What DNS returned for the host"
       },
       "TestAccountVitals200ResponseSuccessListItem": {
         "type": "object",
@@ -118052,6 +119100,41 @@
             "type": "number",
             "description": "The total discount for the item.",
             "example": 100
+          }
+        }
+      },
+      "CreateDfyEmailAccountOrder409ResponseConflict": {
+        "required": [
+          "cart_order_id",
+          "status",
+          "can_cancel",
+          "can_resume",
+          "can_supersede"
+        ],
+        "type": "object",
+        "properties": {
+          "cart_order_id": {
+            "type": "string",
+            "example": "f9cc070d-8dba-4341-b847-f083c358e460"
+          },
+          "status": {
+            "$ref": "#/components/schemas/CreateDfyEmailAccountOrder409ResponseConflictStatus"
+          },
+          "can_cancel": {
+            "type": "boolean",
+            "example": true
+          },
+          "can_supersede": {
+            "type": "boolean",
+            "example": true
+          },
+          "can_resume": {
+            "type": "boolean",
+            "example": true
+          },
+          "checkout_url": {
+            "type": "string",
+            "example": "https://checkout.stripe.com/c/pay/cs_example"
           }
         }
       },
@@ -148459,6 +149542,11 @@
           10,
           11,
           12,
+          13,
+          14,
+          15,
+          16,
+          17,
           18,
           19,
           20,
@@ -148476,10 +149564,13 @@
           32,
           33,
           34,
+          115,
+          125,
           35,
           36,
           37,
           38,
+          39,
           40,
           41,
           42,
@@ -148519,7 +149610,18 @@
           81,
           82,
           83,
-          84
+          84,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104
         ],
         "type": "number",
         "description": "Type of activity performed",
@@ -148538,6 +149640,11 @@
           "10": "Lead merged",
           "11": "Campaign update",
           "12": "Subsequence update",
+          "13": "Lead copied",
+          "14": "Password reset requested",
+          "15": "Password changed",
+          "16": "Instantly credits add-on confirmation code created",
+          "17": "Billing upgrade confirmation code created",
           "18": "Webhook created",
           "19": "Webhook updated",
           "20": "Webhook marked as error",
@@ -148559,6 +149666,7 @@
           "36": "Account update",
           "37": "API key created",
           "38": "API key deleted",
+          "39": "Workspace ownership transfer",
           "40": "Domain forwarding updated",
           "41": "Voice agent phone number added",
           "42": "Voice agent phone number updated",
@@ -148598,7 +149706,20 @@
           "81": "Workspace member removed",
           "82": "Workspace member left",
           "83": "Workspace member role changed",
-          "84": "API key kept after review"
+          "84": "API key kept after review",
+          "94": "Done-for-you email accounts cancelled in bulk",
+          "95": "Workspace member invited",
+          "96": "Workspace invitation accepted",
+          "97": "Integration connected",
+          "98": "Integration updated",
+          "99": "Integration disconnected",
+          "100": "OAuth app authorized",
+          "101": "OAuth app access revoked",
+          "102": "Webhook deleted",
+          "103": "Legacy API key created",
+          "104": "Legacy API key regenerated",
+          "115": "Lead export downloaded",
+          "125": "API key read received emails"
         }
       },
       "AiAgentGuidanceStatus": {
@@ -155392,6 +156513,203 @@
           ]
         }
       },
+      "CreateAccount400ResponseDnsStatus": {
+        "examples": [
+          "ok"
+        ],
+        "enum": [
+          "ok",
+          "fix-wrong-target",
+          "fix-caa",
+          "fix-invalid-host",
+          "fix-blocked",
+          "wait-no-record",
+          "retry-dns-transient",
+          "retry-unavailable",
+          "skipped"
+        ],
+        "type": "string",
+        "description": "Result of the DNS check of the tracking host. \u0060ok\u0060 passes; \u0060fix-*\u0060 needs a DNS change; \u0060wait-no-record\u0060 means no record is visible yet; \u0060retry-*\u0060 is temporary, retry after \u0060Retry-After\u0060; \u0060skipped\u0060 when \u0060skip_cname_check\u0060 was sent.",
+        "example": "ok",
+        "x-ms-enum": {
+          "name": "CreateAccount400ResponseDnsStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "ok",
+              "name": "Ok"
+            },
+            {
+              "value": "fix-wrong-target",
+              "name": "FixWrongTarget"
+            },
+            {
+              "value": "fix-caa",
+              "name": "FixCaa"
+            },
+            {
+              "value": "fix-invalid-host",
+              "name": "FixInvalidHost"
+            },
+            {
+              "value": "fix-blocked",
+              "name": "FixBlocked"
+            },
+            {
+              "value": "wait-no-record",
+              "name": "WaitNoRecord"
+            },
+            {
+              "value": "retry-dns-transient",
+              "name": "RetryDnsTransient"
+            },
+            {
+              "value": "retry-unavailable",
+              "name": "RetryUnavailable"
+            },
+            {
+              "value": "skipped",
+              "name": "Skipped"
+            }
+          ]
+        }
+      },
+      "CreateAccount400ResponseVia": {
+        "examples": [
+          "cname"
+        ],
+        "enum": [
+          "cname",
+          "a",
+          "http"
+        ],
+        "type": "string",
+        "example": "cname",
+        "x-ms-enum": {
+          "name": "CreateAccount400ResponseVia",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "cname",
+              "name": "Cname"
+            },
+            {
+              "value": "a",
+              "name": "A"
+            },
+            {
+              "value": "http",
+              "name": "Http"
+            }
+          ]
+        }
+      },
+      "CreateAccount400ResponseTargetKind": {
+        "examples": [
+          "vercel-direct"
+        ],
+        "enum": [
+          "vercel-direct",
+          "legacy-itrackly",
+          "vercel-project",
+          "vercel-ip",
+          "proxied"
+        ],
+        "type": "string",
+        "example": "vercel-direct",
+        "x-ms-enum": {
+          "name": "CreateAccount400ResponseTargetKind",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "vercel-direct",
+              "name": "VercelDirect"
+            },
+            {
+              "value": "legacy-itrackly",
+              "name": "LegacyItrackly"
+            },
+            {
+              "value": "vercel-project",
+              "name": "VercelProject"
+            },
+            {
+              "value": "vercel-ip",
+              "name": "VercelIp"
+            },
+            {
+              "value": "proxied",
+              "name": "Proxied"
+            }
+          ]
+        }
+      },
+      "CreateAccount400ResponseHint": {
+        "examples": [
+          "cloudflare-proxied"
+        ],
+        "enum": [
+          "cloudflare-proxied",
+          "per-project-target",
+          "mixed-addresses"
+        ],
+        "type": "string",
+        "example": "cloudflare-proxied",
+        "x-ms-enum": {
+          "name": "CreateAccount400ResponseHint",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "cloudflare-proxied",
+              "name": "CloudflareProxied"
+            },
+            {
+              "value": "per-project-target",
+              "name": "PerProjectTarget"
+            },
+            {
+              "value": "mixed-addresses",
+              "name": "MixedAddresses"
+            }
+          ]
+        }
+      },
+      "CreateAccount400ResponseSslStatus": {
+        "examples": [
+          "retry-upstream"
+        ],
+        "enum": [
+          "fix-needs-txt",
+          "fix-blocked",
+          "retry-upstream",
+          "fail-unexpected"
+        ],
+        "type": "string",
+        "description": "Why the SSL setup failed, when the DNS check passed",
+        "example": "retry-upstream",
+        "x-ms-enum": {
+          "name": "CreateAccount400ResponseSslStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "fix-needs-txt",
+              "name": "FixNeedsTxt"
+            },
+            {
+              "value": "fix-blocked",
+              "name": "FixBlocked"
+            },
+            {
+              "value": "retry-upstream",
+              "name": "RetryUpstream"
+            },
+            {
+              "value": "fail-unexpected",
+              "name": "FailUnexpected"
+            }
+          ]
+        }
+      },
       "CreateAccount401ResponseStatusCode": {
         "examples": [
           401
@@ -155431,6 +156749,233 @@
         ],
         "type": "number",
         "example": 429
+      },
+      "CreateAccount503ResponseStatusCode": {
+        "examples": [
+          503
+        ],
+        "enum": [
+          503
+        ],
+        "type": "number",
+        "example": 503
+      },
+      "ServiceUnavailableError": {
+        "examples": [
+          "Service Unavailable"
+        ],
+        "enum": [
+          "Service Unavailable"
+        ],
+        "type": "string",
+        "example": "Service Unavailable",
+        "x-ms-enum": {
+          "name": "ServiceUnavailableError",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "Service Unavailable",
+              "name": "ServiceUnavailable"
+            }
+          ]
+        }
+      },
+      "CreateAccount503ResponseDnsStatus": {
+        "examples": [
+          "ok"
+        ],
+        "enum": [
+          "ok",
+          "fix-wrong-target",
+          "fix-caa",
+          "fix-invalid-host",
+          "fix-blocked",
+          "wait-no-record",
+          "retry-dns-transient",
+          "retry-unavailable",
+          "skipped"
+        ],
+        "type": "string",
+        "description": "Result of the DNS check of the tracking host. \u0060ok\u0060 passes; \u0060fix-*\u0060 needs a DNS change; \u0060wait-no-record\u0060 means no record is visible yet; \u0060retry-*\u0060 is temporary, retry after \u0060Retry-After\u0060; \u0060skipped\u0060 when \u0060skip_cname_check\u0060 was sent.",
+        "example": "ok",
+        "x-ms-enum": {
+          "name": "CreateAccount503ResponseDnsStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "ok",
+              "name": "Ok"
+            },
+            {
+              "value": "fix-wrong-target",
+              "name": "FixWrongTarget"
+            },
+            {
+              "value": "fix-caa",
+              "name": "FixCaa"
+            },
+            {
+              "value": "fix-invalid-host",
+              "name": "FixInvalidHost"
+            },
+            {
+              "value": "fix-blocked",
+              "name": "FixBlocked"
+            },
+            {
+              "value": "wait-no-record",
+              "name": "WaitNoRecord"
+            },
+            {
+              "value": "retry-dns-transient",
+              "name": "RetryDnsTransient"
+            },
+            {
+              "value": "retry-unavailable",
+              "name": "RetryUnavailable"
+            },
+            {
+              "value": "skipped",
+              "name": "Skipped"
+            }
+          ]
+        }
+      },
+      "CreateAccount503ResponseVia": {
+        "examples": [
+          "cname"
+        ],
+        "enum": [
+          "cname",
+          "a",
+          "http"
+        ],
+        "type": "string",
+        "example": "cname",
+        "x-ms-enum": {
+          "name": "CreateAccount503ResponseVia",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "cname",
+              "name": "Cname"
+            },
+            {
+              "value": "a",
+              "name": "A"
+            },
+            {
+              "value": "http",
+              "name": "Http"
+            }
+          ]
+        }
+      },
+      "CreateAccount503ResponseTargetKind": {
+        "examples": [
+          "vercel-direct"
+        ],
+        "enum": [
+          "vercel-direct",
+          "legacy-itrackly",
+          "vercel-project",
+          "vercel-ip",
+          "proxied"
+        ],
+        "type": "string",
+        "example": "vercel-direct",
+        "x-ms-enum": {
+          "name": "CreateAccount503ResponseTargetKind",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "vercel-direct",
+              "name": "VercelDirect"
+            },
+            {
+              "value": "legacy-itrackly",
+              "name": "LegacyItrackly"
+            },
+            {
+              "value": "vercel-project",
+              "name": "VercelProject"
+            },
+            {
+              "value": "vercel-ip",
+              "name": "VercelIp"
+            },
+            {
+              "value": "proxied",
+              "name": "Proxied"
+            }
+          ]
+        }
+      },
+      "CreateAccount503ResponseHint": {
+        "examples": [
+          "cloudflare-proxied"
+        ],
+        "enum": [
+          "cloudflare-proxied",
+          "per-project-target",
+          "mixed-addresses"
+        ],
+        "type": "string",
+        "example": "cloudflare-proxied",
+        "x-ms-enum": {
+          "name": "CreateAccount503ResponseHint",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "cloudflare-proxied",
+              "name": "CloudflareProxied"
+            },
+            {
+              "value": "per-project-target",
+              "name": "PerProjectTarget"
+            },
+            {
+              "value": "mixed-addresses",
+              "name": "MixedAddresses"
+            }
+          ]
+        }
+      },
+      "CreateAccount503ResponseSslStatus": {
+        "examples": [
+          "retry-upstream"
+        ],
+        "enum": [
+          "fix-needs-txt",
+          "fix-blocked",
+          "retry-upstream",
+          "fail-unexpected"
+        ],
+        "type": "string",
+        "description": "Why the SSL setup failed, when the DNS check passed",
+        "example": "retry-upstream",
+        "x-ms-enum": {
+          "name": "CreateAccount503ResponseSslStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "fix-needs-txt",
+              "name": "FixNeedsTxt"
+            },
+            {
+              "value": "fix-blocked",
+              "name": "FixBlocked"
+            },
+            {
+              "value": "retry-upstream",
+              "name": "RetryUpstream"
+            },
+            {
+              "value": "fail-unexpected",
+              "name": "FailUnexpected"
+            }
+          ]
+        }
       },
       "ListAccount401ResponseStatusCode": {
         "examples": [
@@ -155512,6 +157057,213 @@
         "type": "number",
         "example": 429
       },
+      "PatchAccount400ResponseStatusCode": {
+        "examples": [
+          400
+        ],
+        "enum": [
+          400
+        ],
+        "type": "number",
+        "example": 400
+      },
+      "PatchAccount400ResponseDnsStatus": {
+        "examples": [
+          "ok"
+        ],
+        "enum": [
+          "ok",
+          "fix-wrong-target",
+          "fix-caa",
+          "fix-invalid-host",
+          "fix-blocked",
+          "wait-no-record",
+          "retry-dns-transient",
+          "retry-unavailable",
+          "skipped"
+        ],
+        "type": "string",
+        "description": "Result of the DNS check of the tracking host. \u0060ok\u0060 passes; \u0060fix-*\u0060 needs a DNS change; \u0060wait-no-record\u0060 means no record is visible yet; \u0060retry-*\u0060 is temporary, retry after \u0060Retry-After\u0060; \u0060skipped\u0060 when \u0060skip_cname_check\u0060 was sent.",
+        "example": "ok",
+        "x-ms-enum": {
+          "name": "PatchAccount400ResponseDnsStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "ok",
+              "name": "Ok"
+            },
+            {
+              "value": "fix-wrong-target",
+              "name": "FixWrongTarget"
+            },
+            {
+              "value": "fix-caa",
+              "name": "FixCaa"
+            },
+            {
+              "value": "fix-invalid-host",
+              "name": "FixInvalidHost"
+            },
+            {
+              "value": "fix-blocked",
+              "name": "FixBlocked"
+            },
+            {
+              "value": "wait-no-record",
+              "name": "WaitNoRecord"
+            },
+            {
+              "value": "retry-dns-transient",
+              "name": "RetryDnsTransient"
+            },
+            {
+              "value": "retry-unavailable",
+              "name": "RetryUnavailable"
+            },
+            {
+              "value": "skipped",
+              "name": "Skipped"
+            }
+          ]
+        }
+      },
+      "PatchAccount400ResponseVia": {
+        "examples": [
+          "cname"
+        ],
+        "enum": [
+          "cname",
+          "a",
+          "http"
+        ],
+        "type": "string",
+        "example": "cname",
+        "x-ms-enum": {
+          "name": "PatchAccount400ResponseVia",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "cname",
+              "name": "Cname"
+            },
+            {
+              "value": "a",
+              "name": "A"
+            },
+            {
+              "value": "http",
+              "name": "Http"
+            }
+          ]
+        }
+      },
+      "PatchAccount400ResponseTargetKind": {
+        "examples": [
+          "vercel-direct"
+        ],
+        "enum": [
+          "vercel-direct",
+          "legacy-itrackly",
+          "vercel-project",
+          "vercel-ip",
+          "proxied"
+        ],
+        "type": "string",
+        "example": "vercel-direct",
+        "x-ms-enum": {
+          "name": "PatchAccount400ResponseTargetKind",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "vercel-direct",
+              "name": "VercelDirect"
+            },
+            {
+              "value": "legacy-itrackly",
+              "name": "LegacyItrackly"
+            },
+            {
+              "value": "vercel-project",
+              "name": "VercelProject"
+            },
+            {
+              "value": "vercel-ip",
+              "name": "VercelIp"
+            },
+            {
+              "value": "proxied",
+              "name": "Proxied"
+            }
+          ]
+        }
+      },
+      "PatchAccount400ResponseHint": {
+        "examples": [
+          "cloudflare-proxied"
+        ],
+        "enum": [
+          "cloudflare-proxied",
+          "per-project-target",
+          "mixed-addresses"
+        ],
+        "type": "string",
+        "example": "cloudflare-proxied",
+        "x-ms-enum": {
+          "name": "PatchAccount400ResponseHint",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "cloudflare-proxied",
+              "name": "CloudflareProxied"
+            },
+            {
+              "value": "per-project-target",
+              "name": "PerProjectTarget"
+            },
+            {
+              "value": "mixed-addresses",
+              "name": "MixedAddresses"
+            }
+          ]
+        }
+      },
+      "PatchAccount400ResponseSslStatus": {
+        "examples": [
+          "retry-upstream"
+        ],
+        "enum": [
+          "fix-needs-txt",
+          "fix-blocked",
+          "retry-upstream",
+          "fail-unexpected"
+        ],
+        "type": "string",
+        "description": "Why the SSL setup failed, when the DNS check passed",
+        "example": "retry-upstream",
+        "x-ms-enum": {
+          "name": "PatchAccount400ResponseSslStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "fix-needs-txt",
+              "name": "FixNeedsTxt"
+            },
+            {
+              "value": "fix-blocked",
+              "name": "FixBlocked"
+            },
+            {
+              "value": "retry-upstream",
+              "name": "RetryUpstream"
+            },
+            {
+              "value": "fail-unexpected",
+              "name": "FailUnexpected"
+            }
+          ]
+        }
+      },
       "PatchAccount401ResponseStatusCode": {
         "examples": [
           401
@@ -155551,6 +157303,213 @@
         ],
         "type": "number",
         "example": 429
+      },
+      "PatchAccount503ResponseStatusCode": {
+        "examples": [
+          503
+        ],
+        "enum": [
+          503
+        ],
+        "type": "number",
+        "example": 503
+      },
+      "PatchAccount503ResponseDnsStatus": {
+        "examples": [
+          "ok"
+        ],
+        "enum": [
+          "ok",
+          "fix-wrong-target",
+          "fix-caa",
+          "fix-invalid-host",
+          "fix-blocked",
+          "wait-no-record",
+          "retry-dns-transient",
+          "retry-unavailable",
+          "skipped"
+        ],
+        "type": "string",
+        "description": "Result of the DNS check of the tracking host. \u0060ok\u0060 passes; \u0060fix-*\u0060 needs a DNS change; \u0060wait-no-record\u0060 means no record is visible yet; \u0060retry-*\u0060 is temporary, retry after \u0060Retry-After\u0060; \u0060skipped\u0060 when \u0060skip_cname_check\u0060 was sent.",
+        "example": "ok",
+        "x-ms-enum": {
+          "name": "PatchAccount503ResponseDnsStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "ok",
+              "name": "Ok"
+            },
+            {
+              "value": "fix-wrong-target",
+              "name": "FixWrongTarget"
+            },
+            {
+              "value": "fix-caa",
+              "name": "FixCaa"
+            },
+            {
+              "value": "fix-invalid-host",
+              "name": "FixInvalidHost"
+            },
+            {
+              "value": "fix-blocked",
+              "name": "FixBlocked"
+            },
+            {
+              "value": "wait-no-record",
+              "name": "WaitNoRecord"
+            },
+            {
+              "value": "retry-dns-transient",
+              "name": "RetryDnsTransient"
+            },
+            {
+              "value": "retry-unavailable",
+              "name": "RetryUnavailable"
+            },
+            {
+              "value": "skipped",
+              "name": "Skipped"
+            }
+          ]
+        }
+      },
+      "PatchAccount503ResponseVia": {
+        "examples": [
+          "cname"
+        ],
+        "enum": [
+          "cname",
+          "a",
+          "http"
+        ],
+        "type": "string",
+        "example": "cname",
+        "x-ms-enum": {
+          "name": "PatchAccount503ResponseVia",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "cname",
+              "name": "Cname"
+            },
+            {
+              "value": "a",
+              "name": "A"
+            },
+            {
+              "value": "http",
+              "name": "Http"
+            }
+          ]
+        }
+      },
+      "PatchAccount503ResponseTargetKind": {
+        "examples": [
+          "vercel-direct"
+        ],
+        "enum": [
+          "vercel-direct",
+          "legacy-itrackly",
+          "vercel-project",
+          "vercel-ip",
+          "proxied"
+        ],
+        "type": "string",
+        "example": "vercel-direct",
+        "x-ms-enum": {
+          "name": "PatchAccount503ResponseTargetKind",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "vercel-direct",
+              "name": "VercelDirect"
+            },
+            {
+              "value": "legacy-itrackly",
+              "name": "LegacyItrackly"
+            },
+            {
+              "value": "vercel-project",
+              "name": "VercelProject"
+            },
+            {
+              "value": "vercel-ip",
+              "name": "VercelIp"
+            },
+            {
+              "value": "proxied",
+              "name": "Proxied"
+            }
+          ]
+        }
+      },
+      "PatchAccount503ResponseHint": {
+        "examples": [
+          "cloudflare-proxied"
+        ],
+        "enum": [
+          "cloudflare-proxied",
+          "per-project-target",
+          "mixed-addresses"
+        ],
+        "type": "string",
+        "example": "cloudflare-proxied",
+        "x-ms-enum": {
+          "name": "PatchAccount503ResponseHint",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "cloudflare-proxied",
+              "name": "CloudflareProxied"
+            },
+            {
+              "value": "per-project-target",
+              "name": "PerProjectTarget"
+            },
+            {
+              "value": "mixed-addresses",
+              "name": "MixedAddresses"
+            }
+          ]
+        }
+      },
+      "PatchAccount503ResponseSslStatus": {
+        "examples": [
+          "retry-upstream"
+        ],
+        "enum": [
+          "fix-needs-txt",
+          "fix-blocked",
+          "retry-upstream",
+          "fail-unexpected"
+        ],
+        "type": "string",
+        "description": "Why the SSL setup failed, when the DNS check passed",
+        "example": "retry-upstream",
+        "x-ms-enum": {
+          "name": "PatchAccount503ResponseSslStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "fix-needs-txt",
+              "name": "FixNeedsTxt"
+            },
+            {
+              "value": "fix-blocked",
+              "name": "FixBlocked"
+            },
+            {
+              "value": "retry-upstream",
+              "name": "RetryUpstream"
+            },
+            {
+              "value": "fail-unexpected",
+              "name": "FailUnexpected"
+            }
+          ]
+        }
       },
       "DeleteAccount401ResponseStatusCode": {
         "examples": [
@@ -155942,6 +157901,342 @@
         "type": "number",
         "example": 429
       },
+      "GetCtdStatus200ResponseDnsStatus": {
+        "enum": [
+          "ok",
+          "fix-wrong-target",
+          "fix-caa",
+          "fix-invalid-host",
+          "fix-blocked",
+          "wait-no-record",
+          "retry-dns-transient",
+          "retry-unavailable",
+          "skipped"
+        ],
+        "type": "string",
+        "description": "Result of the DNS check of the tracking host. \u0060ok\u0060 passes; \u0060fix-*\u0060 needs a DNS change; \u0060wait-no-record\u0060 means no record is visible yet; \u0060retry-*\u0060 is temporary, retry after \u0060Retry-After\u0060; \u0060skipped\u0060 when \u0060skip_cname_check\u0060 was sent.",
+        "example": "ok",
+        "x-ms-enum": {
+          "name": "GetCtdStatus200ResponseDnsStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "ok",
+              "name": "Ok"
+            },
+            {
+              "value": "fix-wrong-target",
+              "name": "FixWrongTarget"
+            },
+            {
+              "value": "fix-caa",
+              "name": "FixCaa"
+            },
+            {
+              "value": "fix-invalid-host",
+              "name": "FixInvalidHost"
+            },
+            {
+              "value": "fix-blocked",
+              "name": "FixBlocked"
+            },
+            {
+              "value": "wait-no-record",
+              "name": "WaitNoRecord"
+            },
+            {
+              "value": "retry-dns-transient",
+              "name": "RetryDnsTransient"
+            },
+            {
+              "value": "retry-unavailable",
+              "name": "RetryUnavailable"
+            },
+            {
+              "value": "skipped",
+              "name": "Skipped"
+            }
+          ]
+        }
+      },
+      "GetCtdStatus200ResponseVia": {
+        "enum": [
+          "cname",
+          "a",
+          "http"
+        ],
+        "type": "string",
+        "example": "cname",
+        "x-ms-enum": {
+          "name": "GetCtdStatus200ResponseVia",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "cname",
+              "name": "Cname"
+            },
+            {
+              "value": "a",
+              "name": "A"
+            },
+            {
+              "value": "http",
+              "name": "Http"
+            }
+          ]
+        }
+      },
+      "GetCtdStatus200ResponseTargetKind": {
+        "enum": [
+          "vercel-direct",
+          "legacy-itrackly",
+          "vercel-project",
+          "vercel-ip",
+          "proxied"
+        ],
+        "type": "string",
+        "example": "vercel-direct",
+        "x-ms-enum": {
+          "name": "GetCtdStatus200ResponseTargetKind",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "vercel-direct",
+              "name": "VercelDirect"
+            },
+            {
+              "value": "legacy-itrackly",
+              "name": "LegacyItrackly"
+            },
+            {
+              "value": "vercel-project",
+              "name": "VercelProject"
+            },
+            {
+              "value": "vercel-ip",
+              "name": "VercelIp"
+            },
+            {
+              "value": "proxied",
+              "name": "Proxied"
+            }
+          ]
+        }
+      },
+      "GetCtdStatus200ResponseHint": {
+        "enum": [
+          "cloudflare-proxied",
+          "per-project-target",
+          "mixed-addresses"
+        ],
+        "type": "string",
+        "example": "cloudflare-proxied",
+        "x-ms-enum": {
+          "name": "GetCtdStatus200ResponseHint",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "cloudflare-proxied",
+              "name": "CloudflareProxied"
+            },
+            {
+              "value": "per-project-target",
+              "name": "PerProjectTarget"
+            },
+            {
+              "value": "mixed-addresses",
+              "name": "MixedAddresses"
+            }
+          ]
+        }
+      },
+      "GetCtdStatus200ResponseProbeStatus": {
+        "enum": [
+          "ok",
+          "pending-attach",
+          "wait-cert",
+          "fix-not-ours",
+          "retry-network"
+        ],
+        "type": "string",
+        "description": "Result of an HTTPS request for the host through our edge. \u0060ok\u0060 means it serves tracking links.",
+        "example": "ok",
+        "x-ms-enum": {
+          "name": "GetCtdStatus200ResponseProbeStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "ok",
+              "name": "Ok"
+            },
+            {
+              "value": "pending-attach",
+              "name": "PendingAttach"
+            },
+            {
+              "value": "wait-cert",
+              "name": "WaitCert"
+            },
+            {
+              "value": "fix-not-ours",
+              "name": "FixNotOurs"
+            },
+            {
+              "value": "retry-network",
+              "name": "RetryNetwork"
+            }
+          ]
+        }
+      },
+      "GetCtdStatus400ResponseDnsStatus": {
+        "enum": [
+          "ok",
+          "fix-wrong-target",
+          "fix-caa",
+          "fix-invalid-host",
+          "fix-blocked",
+          "wait-no-record",
+          "retry-dns-transient",
+          "retry-unavailable",
+          "skipped"
+        ],
+        "type": "string",
+        "description": "Result of the DNS check of the tracking host. \u0060ok\u0060 passes; \u0060fix-*\u0060 needs a DNS change; \u0060wait-no-record\u0060 means no record is visible yet; \u0060retry-*\u0060 is temporary, retry after \u0060Retry-After\u0060; \u0060skipped\u0060 when \u0060skip_cname_check\u0060 was sent.",
+        "example": "ok",
+        "x-ms-enum": {
+          "name": "GetCtdStatus400ResponseDnsStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "ok",
+              "name": "Ok"
+            },
+            {
+              "value": "fix-wrong-target",
+              "name": "FixWrongTarget"
+            },
+            {
+              "value": "fix-caa",
+              "name": "FixCaa"
+            },
+            {
+              "value": "fix-invalid-host",
+              "name": "FixInvalidHost"
+            },
+            {
+              "value": "fix-blocked",
+              "name": "FixBlocked"
+            },
+            {
+              "value": "wait-no-record",
+              "name": "WaitNoRecord"
+            },
+            {
+              "value": "retry-dns-transient",
+              "name": "RetryDnsTransient"
+            },
+            {
+              "value": "retry-unavailable",
+              "name": "RetryUnavailable"
+            },
+            {
+              "value": "skipped",
+              "name": "Skipped"
+            }
+          ]
+        }
+      },
+      "GetCtdStatus400ResponseVia": {
+        "enum": [
+          "cname",
+          "a",
+          "http"
+        ],
+        "type": "string",
+        "example": "cname",
+        "x-ms-enum": {
+          "name": "GetCtdStatus400ResponseVia",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "cname",
+              "name": "Cname"
+            },
+            {
+              "value": "a",
+              "name": "A"
+            },
+            {
+              "value": "http",
+              "name": "Http"
+            }
+          ]
+        }
+      },
+      "GetCtdStatus400ResponseTargetKind": {
+        "enum": [
+          "vercel-direct",
+          "legacy-itrackly",
+          "vercel-project",
+          "vercel-ip",
+          "proxied"
+        ],
+        "type": "string",
+        "example": "vercel-direct",
+        "x-ms-enum": {
+          "name": "GetCtdStatus400ResponseTargetKind",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "vercel-direct",
+              "name": "VercelDirect"
+            },
+            {
+              "value": "legacy-itrackly",
+              "name": "LegacyItrackly"
+            },
+            {
+              "value": "vercel-project",
+              "name": "VercelProject"
+            },
+            {
+              "value": "vercel-ip",
+              "name": "VercelIp"
+            },
+            {
+              "value": "proxied",
+              "name": "Proxied"
+            }
+          ]
+        }
+      },
+      "GetCtdStatus400ResponseHint": {
+        "enum": [
+          "cloudflare-proxied",
+          "per-project-target",
+          "mixed-addresses"
+        ],
+        "type": "string",
+        "example": "cloudflare-proxied",
+        "x-ms-enum": {
+          "name": "GetCtdStatus400ResponseHint",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "cloudflare-proxied",
+              "name": "CloudflareProxied"
+            },
+            {
+              "value": "per-project-target",
+              "name": "PerProjectTarget"
+            },
+            {
+              "value": "mixed-addresses",
+              "name": "MixedAddresses"
+            }
+          ]
+        }
+      },
       "GetCtdStatus401ResponseStatusCode": {
         "examples": [
           401
@@ -155981,6 +158276,155 @@
         ],
         "type": "number",
         "example": 429
+      },
+      "GetCtdStatus503ResponseDnsStatus": {
+        "enum": [
+          "ok",
+          "fix-wrong-target",
+          "fix-caa",
+          "fix-invalid-host",
+          "fix-blocked",
+          "wait-no-record",
+          "retry-dns-transient",
+          "retry-unavailable",
+          "skipped"
+        ],
+        "type": "string",
+        "description": "Result of the DNS check of the tracking host. \u0060ok\u0060 passes; \u0060fix-*\u0060 needs a DNS change; \u0060wait-no-record\u0060 means no record is visible yet; \u0060retry-*\u0060 is temporary, retry after \u0060Retry-After\u0060; \u0060skipped\u0060 when \u0060skip_cname_check\u0060 was sent.",
+        "example": "ok",
+        "x-ms-enum": {
+          "name": "GetCtdStatus503ResponseDnsStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "ok",
+              "name": "Ok"
+            },
+            {
+              "value": "fix-wrong-target",
+              "name": "FixWrongTarget"
+            },
+            {
+              "value": "fix-caa",
+              "name": "FixCaa"
+            },
+            {
+              "value": "fix-invalid-host",
+              "name": "FixInvalidHost"
+            },
+            {
+              "value": "fix-blocked",
+              "name": "FixBlocked"
+            },
+            {
+              "value": "wait-no-record",
+              "name": "WaitNoRecord"
+            },
+            {
+              "value": "retry-dns-transient",
+              "name": "RetryDnsTransient"
+            },
+            {
+              "value": "retry-unavailable",
+              "name": "RetryUnavailable"
+            },
+            {
+              "value": "skipped",
+              "name": "Skipped"
+            }
+          ]
+        }
+      },
+      "GetCtdStatus503ResponseVia": {
+        "enum": [
+          "cname",
+          "a",
+          "http"
+        ],
+        "type": "string",
+        "example": "cname",
+        "x-ms-enum": {
+          "name": "GetCtdStatus503ResponseVia",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "cname",
+              "name": "Cname"
+            },
+            {
+              "value": "a",
+              "name": "A"
+            },
+            {
+              "value": "http",
+              "name": "Http"
+            }
+          ]
+        }
+      },
+      "GetCtdStatus503ResponseTargetKind": {
+        "enum": [
+          "vercel-direct",
+          "legacy-itrackly",
+          "vercel-project",
+          "vercel-ip",
+          "proxied"
+        ],
+        "type": "string",
+        "example": "vercel-direct",
+        "x-ms-enum": {
+          "name": "GetCtdStatus503ResponseTargetKind",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "vercel-direct",
+              "name": "VercelDirect"
+            },
+            {
+              "value": "legacy-itrackly",
+              "name": "LegacyItrackly"
+            },
+            {
+              "value": "vercel-project",
+              "name": "VercelProject"
+            },
+            {
+              "value": "vercel-ip",
+              "name": "VercelIp"
+            },
+            {
+              "value": "proxied",
+              "name": "Proxied"
+            }
+          ]
+        }
+      },
+      "GetCtdStatus503ResponseHint": {
+        "enum": [
+          "cloudflare-proxied",
+          "per-project-target",
+          "mixed-addresses"
+        ],
+        "type": "string",
+        "example": "cloudflare-proxied",
+        "x-ms-enum": {
+          "name": "GetCtdStatus503ResponseHint",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "cloudflare-proxied",
+              "name": "CloudflareProxied"
+            },
+            {
+              "value": "per-project-target",
+              "name": "PerProjectTarget"
+            },
+            {
+              "value": "mixed-addresses",
+              "name": "MixedAddresses"
+            }
+          ]
+        }
       },
       "TestAccountVitals401ResponseStatusCode": {
         "examples": [
@@ -157623,6 +160067,16 @@
         ],
         "type": "number",
         "example": 402
+      },
+      "ListAuditLog403ResponseStatusCode": {
+        "examples": [
+          403
+        ],
+        "enum": [
+          403
+        ],
+        "type": "number",
+        "example": 403
       },
       "ListAuditLog404ResponseStatusCode": {
         "examples": [
@@ -160673,26 +163127,6 @@
         ],
         "type": "number",
         "example": 503
-      },
-      "ServiceUnavailableError": {
-        "examples": [
-          "Service Unavailable"
-        ],
-        "enum": [
-          "Service Unavailable"
-        ],
-        "type": "string",
-        "example": "Service Unavailable",
-        "x-ms-enum": {
-          "name": "ServiceUnavailableError",
-          "modelAsString": false,
-          "values": [
-            {
-              "value": "Service Unavailable",
-              "name": "ServiceUnavailable"
-            }
-          ]
-        }
       },
       "ListInboxPlacementAnalytics401ResponseStatusCode": {
         "examples": [
@@ -183003,6 +185437,28 @@
           "1": "Google",
           "2": "AirMail",
           "3": "Microsoft/Outlook"
+        }
+      },
+      "CreateDfyEmailAccountOrder409ResponseConflictStatus": {
+        "enum": [
+          "pending_payment",
+          "manual_review"
+        ],
+        "type": "string",
+        "example": "pending_payment",
+        "x-ms-enum": {
+          "name": "CreateDfyEmailAccountOrder409ResponseConflictStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "pending_payment",
+              "name": "PendingPayment"
+            },
+            {
+              "value": "manual_review",
+              "name": "ManualReview"
+            }
+          ]
         }
       },
       "RestrictedUnavailableReason": {
@@ -222422,11 +224878,6 @@
     "SuperSearchEnrichmentEnrichmentPayload": {
       "type": "object",
       "description": "Enrichment payload"
-    },
-    "AuditLogAuditMetadata": {
-      "type": "object",
-      "description": "Sanitized metadata about the audit log",
-      "readOnly": true
     },
     "AiSalesAgentReplyUsageMetadata": {
       "type": "object",
