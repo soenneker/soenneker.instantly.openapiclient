@@ -37368,7 +37368,8 @@
                 "properties": {
                   "items": {
                     "type": "array",
-                    "description": "List of domains and accounts to order",
+                    "description": "List of domains and accounts to order. At least one item is required. An empty list is rejected before an order is placed.",
+                    "minItems": 1,
                     "items": {
                       "type": "object",
                       "properties": {

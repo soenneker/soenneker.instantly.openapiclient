@@ -59841,11 +59841,12 @@
         "type": "object",
         "properties": {
           "items": {
+            "minItems": 1,
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/CreateDfyEmailAccountOrderRequestItemsItem"
             },
-            "description": "List of domains and accounts to order"
+            "description": "List of domains and accounts to order. At least one item is required. An empty list is rejected before an order is placed."
           },
           "order_type": {
             "$ref": "#/components/schemas/CreateDfyEmailAccountOrderRequestOrderType"
