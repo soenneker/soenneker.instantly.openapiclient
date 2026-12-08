@@ -91255,7 +91255,7 @@
             "minLength": 1,
             "pattern": "^[A-Za-z0-9._:-]\u002B$",
             "type": "string",
-            "description": "Your own stable ID for the person, such as the user ID in your app: 1 to 128 letters, digits, \u0060.\u0060, \u0060_\u0060, \u0060:\u0060 or \u0060-\u0060, compared exactly. The first event that sends it together with \u0060email\u0060 links it to that contact for good; later events can send \u0060external_id\u0060 alone. Alone before it is linked, the request gives 404 \u0060PERSON_NOT_LINKED\u0060: send it again with \u0060email\u0060. In-app messages find the contact by the same ID passed to \u0060identify\u0060.",
+            "description": "Your own stable ID for the person, such as the user ID in your app: 1 to 128 letters, digits, \u0060.\u0060, \u0060_\u0060, \u0060:\u0060 or \u0060-\u0060, compared exactly. The first event that sends it together with \u0060email\u0060 links it to that contact for good; later events can send \u0060external_id\u0060 alone. Alone before it is linked, the request gives 404 \u0060PERSON_NOT_LINKED\u0060: send it again with \u0060email\u0060. In-app messages find the contact by the same ID passed to \u0060identify\u0060, else by the email passed to it; recommended, because the ID keeps matching when the person changes their email.",
             "example": "usr_8f3a2c"
           },
           "subscriber_id": {
