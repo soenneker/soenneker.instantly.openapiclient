@@ -12424,6 +12424,175 @@
         }
       }
     },
+    "/api/v2/email-verification/lists": {
+      "post": {
+        "tags": [
+          "EmailVerification"
+        ],
+        "summary": "Verify a list of email addresses",
+        "description": "Saves the rows as leads in a lead list and verifies every email address in the background. Each verification uses 0.25 credit. Sends up to 1000 rows per call: for a longer file, send the next rows with the \u0060list_id\u0060 the first call returned. Read the results with \u0060GET /email-verification/lists/{list_id}\u0060; the verified leads can then be moved to a campaign. Also needs the \u0060leads:create\u0060 scope, and \u0060lead_lists:create\u0060 without \u0060list_id\u0060.\n\n\nRequires one of the following scopes: \u0060email_verifications:create\u0060, \u0060email_verifications:all\u0060, \u0060all:create\u0060, \u0060all:all\u0060",
+        "operationId": "VerifyEmailList",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyEmailListRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerifyEmailList200Response"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "This request is unauthorized (either the Authorization header is missing or invalid, or the API key has been revoked)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerifyEmailList401Response"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "This request cannot be fulfilled because the workspace does not have an active paid plan",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerifyEmailList402Response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested resource was not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerifyEmailList404Response"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "You have exceeded the rate limit. Please check the rate limit docs for more information.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerifyEmailList429Response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/email-verification/lists/{id}": {
+      "get": {
+        "tags": [
+          "EmailVerification"
+        ],
+        "summary": "Get the verification results of a lead list",
+        "description": "Returns where the verification stands, the counts per result and one page of leads with their result and original columns. \u0060state\u0060 is \u0060completed\u0060 once no lead is pending; \u0060paused_out_of_credits\u0060 resumes after credits are added. Also needs the \u0060leads:read\u0060 scope.\n\n\nRequires one of the following scopes: \u0060email_verifications:read\u0060, \u0060email_verifications:all\u0060, \u0060all:read\u0060, \u0060all:all\u0060",
+        "operationId": "GetEmailVerificationListResults",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Leads per page",
+            "schema": {
+              "maximum": 1000,
+              "minimum": 1,
+              "type": "integer",
+              "default": 100,
+              "example": 100
+            },
+            "example": 100
+          },
+          {
+            "name": "starting_after",
+            "in": "query",
+            "description": "The \u0060next_starting_after\u0060 of the previous page",
+            "schema": {
+              "type": "string",
+              "example": "f9cc070d-8dba-4341-b847-f083c358e460"
+            },
+            "example": "f9cc070d-8dba-4341-b847-f083c358e460"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "f9cc070d-8dba-4341-b847-f083c358e460"
+            },
+            "example": "f9cc070d-8dba-4341-b847-f083c358e460"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetEmailVerificationListResults200Response"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "This request is unauthorized (either the Authorization header is missing or invalid, or the API key has been revoked)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetEmailVerificationListResults401Response"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "This request cannot be fulfilled because the workspace does not have an active paid plan",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetEmailVerificationListResults402Response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested resource was not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetEmailVerificationListResults404Response"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "You have exceeded the rate limit. Please check the rate limit docs for more information.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetEmailVerificationListResults429Response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v2/webhook-events": {
       "get": {
         "tags": [
@@ -30161,7 +30330,7 @@
           "TemplateAsset"
         ],
         "summary": "Get a URL to upload a template asset",
-        "description": "Returns a URL for uploading a template asset (an image, document or archive). Upload in two steps: (1) call this endpoint, (2) send a PUT request to \u0060upload_url\u0060 with the file as the body and \u0060content_type\u0060 as the Content-Type header, within 5 minutes. The asset appears in the list and under \u0060file_id\u0060 a few seconds after the upload is processed; until then a get returns 404. Every image is moderated, and the image type is detected from the file content, not the Content-Type header. For a GIF or WebP, a sample of up to 20 frames is checked. A GIF or WebP over 10 MiB, with a frame over 25 million pixels or too long to decode, an animated PNG, and an image that cannot be read are rejected unchecked: \u0060moderation.status\u0060 becomes \u0060rejected\u0060 with the label \u0060Image could not be checked\u0060, the file is deleted and \u0060url\u0060 becomes null.\n\n\nRequires one of the following scopes: \u0060lifecycle_template_assets:create\u0060, \u0060lifecycle_template_assets:all\u0060, \u0060all:create\u0060, \u0060all:all\u0060",
+        "description": "Returns a URL for uploading a template asset (an image, video, document or archive). Upload in two steps: (1) call this endpoint, (2) send a PUT request to \u0060upload_url\u0060 with the file as the body and \u0060content_type\u0060 as the Content-Type header, within 5 minutes. The asset appears in the list and under \u0060file_id\u0060 a few seconds after the upload is processed; until then a get returns 404. Every image is moderated, and the image type is detected from the file content, not the Content-Type header. For a GIF or WebP, a sample of up to 20 frames is checked. A GIF or WebP over 10 MiB, with a frame over 25 million pixels or too long to decode, an animated PNG, and an image that cannot be read are rejected unchecked: \u0060moderation.status\u0060 becomes \u0060rejected\u0060 with the label \u0060Image could not be checked\u0060, the file is deleted and \u0060url\u0060 becomes null. An \u0060mp4\u0060 video is for in-app popups, since email clients cannot play it; one over 10 MiB is rejected with the label \u0060Video over 10 MB\u0060 and deleted the same way.\n\n\nRequires one of the following scopes: \u0060lifecycle_template_assets:create\u0060, \u0060lifecycle_template_assets:all\u0060, \u0060all:create\u0060, \u0060all:all\u0060",
         "operationId": "GetTemplateAssetUploadUrl",
         "requestBody": {
           "content": {
@@ -69766,6 +69935,309 @@
           }
         }
       },
+      "VerifyEmailListRequest": {
+        "required": [
+          "leads"
+        ],
+        "type": "object",
+        "properties": {
+          "leads": {
+            "maxItems": 1000,
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VerifyEmailListRequestLeadsItem"
+            },
+            "description": "The rows to verify, one object per row with at least an \u0060email\u0060"
+          },
+          "list_id": {
+            "type": "string",
+            "description": "Add the rows to this lead list instead of creating one, e.g. the next rows of the same file",
+            "example": "f9cc070d-8dba-4341-b847-f083c358e460"
+          },
+          "list_name": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string",
+            "description": "Name of the lead list to create, e.g. the file name. Ignored with \u0060list_id\u0060.",
+            "example": "Webinar attendees"
+          },
+          "idempotency_key": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string",
+            "description": "Makes a retry of the same rows to the same list safe: the leads are not added twice",
+            "example": "webinar-attendees-rows-1-1000"
+          }
+        }
+      },
+      "VerifyEmailList200Response": {
+        "required": [
+          "list_id",
+          "leads_uploaded"
+        ],
+        "type": "object",
+        "properties": {
+          "list_id": {
+            "type": "string",
+            "description": "The lead list holding the rows",
+            "example": "f9cc070d-8dba-4341-b847-f083c358e460"
+          },
+          "list_name": {
+            "type": "string",
+            "example": "Webinar attendees"
+          },
+          "leads_uploaded": {
+            "type": "number",
+            "description": "Rows saved and queued for verification",
+            "example": 998
+          },
+          "invalid_email_count": {
+            "type": "number",
+            "description": "Rows skipped because the email is malformed",
+            "example": 1
+          },
+          "duplicate_email_count": {
+            "type": "number",
+            "description": "Rows skipped because the email repeats or is already in the list",
+            "example": 1
+          },
+          "in_blocklist": {
+            "type": "number",
+            "description": "Rows skipped because the email is in the blocklist",
+            "example": 0
+          },
+          "credits_per_email": {
+            "type": "number",
+            "example": 0.25
+          }
+        }
+      },
+      "VerifyEmailList401Response": {
+        "required": [
+          "statusCode",
+          "error",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "$ref": "#/components/schemas/VerifyEmailList401ResponseStatusCode"
+          },
+          "error": {
+            "$ref": "#/components/schemas/UnauthorizedError"
+          },
+          "message": {
+            "examples": [
+              "Missing Authorization header"
+            ],
+            "type": "string",
+            "example": "Missing Authorization header"
+          }
+        }
+      },
+      "VerifyEmailList402Response": {
+        "required": [
+          "statusCode",
+          "error",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "$ref": "#/components/schemas/VerifyEmailList402ResponseStatusCode"
+          },
+          "error": {
+            "$ref": "#/components/schemas/PaymentRequiredError"
+          },
+          "message": {
+            "examples": [
+              "Workspace does not have an active paid plan"
+            ],
+            "type": "string",
+            "example": "Workspace does not have an active paid plan"
+          }
+        }
+      },
+      "VerifyEmailList404Response": {
+        "required": [
+          "statusCode",
+          "error",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "$ref": "#/components/schemas/VerifyEmailList404ResponseStatusCode"
+          },
+          "error": {
+            "$ref": "#/components/schemas/NotFoundError"
+          },
+          "message": {
+            "examples": [
+              "Resource not found"
+            ],
+            "type": "string",
+            "example": "Resource not found"
+          }
+        }
+      },
+      "VerifyEmailList429Response": {
+        "required": [
+          "statusCode",
+          "error",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "$ref": "#/components/schemas/VerifyEmailList429ResponseStatusCode"
+          },
+          "error": {
+            "$ref": "#/components/schemas/TooManyRequestsError"
+          },
+          "message": {
+            "examples": [
+              "Rate limit exceeded"
+            ],
+            "type": "string",
+            "example": "Rate limit exceeded"
+          }
+        }
+      },
+      "GetEmailVerificationListResults200Response": {
+        "required": [
+          "list_id",
+          "state",
+          "total_leads",
+          "counts",
+          "items",
+          "next_starting_after"
+        ],
+        "type": "object",
+        "properties": {
+          "list_id": {
+            "type": "string",
+            "example": "f9cc070d-8dba-4341-b847-f083c358e460"
+          },
+          "state": {
+            "$ref": "#/components/schemas/GetEmailVerificationListResults200ResponseState"
+          },
+          "total_leads": {
+            "type": "number",
+            "example": 1000
+          },
+          "counts": {
+            "$ref": "#/components/schemas/GetEmailVerificationListResults200ResponseCounts"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GetEmailVerificationListResults200ResponseItemsItem"
+            }
+          },
+          "next_starting_after": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Pass as \u0060starting_after\u0060 for the next page; null on the last page",
+            "example": "f9cc070d-8dba-4341-b847-f083c358e460"
+          }
+        }
+      },
+      "GetEmailVerificationListResults401Response": {
+        "required": [
+          "statusCode",
+          "error",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "$ref": "#/components/schemas/GetEmailVerificationListResults401ResponseStatusCode"
+          },
+          "error": {
+            "$ref": "#/components/schemas/UnauthorizedError"
+          },
+          "message": {
+            "examples": [
+              "Missing Authorization header"
+            ],
+            "type": "string",
+            "example": "Missing Authorization header"
+          }
+        }
+      },
+      "GetEmailVerificationListResults402Response": {
+        "required": [
+          "statusCode",
+          "error",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "$ref": "#/components/schemas/GetEmailVerificationListResults402ResponseStatusCode"
+          },
+          "error": {
+            "$ref": "#/components/schemas/PaymentRequiredError"
+          },
+          "message": {
+            "examples": [
+              "Workspace does not have an active paid plan"
+            ],
+            "type": "string",
+            "example": "Workspace does not have an active paid plan"
+          }
+        }
+      },
+      "GetEmailVerificationListResults404Response": {
+        "required": [
+          "statusCode",
+          "error",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "$ref": "#/components/schemas/GetEmailVerificationListResults404ResponseStatusCode"
+          },
+          "error": {
+            "$ref": "#/components/schemas/NotFoundError"
+          },
+          "message": {
+            "examples": [
+              "Resource not found"
+            ],
+            "type": "string",
+            "example": "Resource not found"
+          }
+        }
+      },
+      "GetEmailVerificationListResults429Response": {
+        "required": [
+          "statusCode",
+          "error",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "$ref": "#/components/schemas/GetEmailVerificationListResults429ResponseStatusCode"
+          },
+          "error": {
+            "$ref": "#/components/schemas/TooManyRequestsError"
+          },
+          "message": {
+            "examples": [
+              "Rate limit exceeded"
+            ],
+            "type": "string",
+            "example": "Rate limit exceeded"
+          }
+        }
+      },
       "ListWebhookEvent401Response": {
         "required": [
           "statusCode",
@@ -104942,7 +105414,7 @@
               "o3": "o3 is a well-rounded and powerful model across domains. It sets a new standard for math, science, coding, and visual reasoning tasks.",
               "gpt-4.1": "GPT-4.1 is a flagship large language model optimized for advanced instruction following, real-world software engineering, and long-context reasoning.",
               "gpt-4.1-mini": "GPT-4.1 Mini is a mid-sized model delivering performance competitive with GPT-4o at substantially lower latency and cost.",
-              "claude-4.5-sonnet": "Claude Sonnet 4.5 is Anthropic\u0027s most advanced Sonnet model to date, optimized for real-world agents and coding workflows.",
+              "claude-4.5-sonnet": "Claude Sonnet 4.5 (retired) - Anthropic retired this model; requests now run on Claude Sonnet 4.6 at the same credit cost. Use claude-4.6-sonnet or claude-5-sonnet for new enrichments.",
               "claude-4.6-sonnet": "Claude Sonnet 4.6 is Anthropic\u0027s previous-generation Sonnet model, optimized for real-world agents and coding workflows.",
               "claude-5-sonnet": "Claude Sonnet 5 is Anthropic\u0027s most capable Sonnet-class model, with frontier performance across agents and professional work.",
               "r1": "R1 - Deepseek\u0027s advanced chat model",
@@ -120267,6 +120739,270 @@
         },
         "description": "Human-readable summary of the sending status"
       },
+      "VerifyEmailListRequestLeadsItem": {
+        "required": [
+          "email"
+        ],
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "The email address to verify",
+            "example": "jane@example.com"
+          },
+          "first_name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "example": "Jane"
+          },
+          "last_name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "example": "Jane"
+          },
+          "company_name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "example": "Jane"
+          },
+          "job_title": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "example": "Jane"
+          },
+          "phone": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "example": "Jane"
+          },
+          "website": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "example": "Jane"
+          },
+          "personalization": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "example": "Jane"
+          },
+          "custom_variables": {
+            "$ref": "#/components/schemas/VerifyEmailListRequestLeadsItemCustomVariables"
+          }
+        },
+        "additionalProperties": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "description": "One row of the file. Columns other than the lead fields are kept as custom variables."
+      },
+      "GetEmailVerificationListResults200ResponseCounts": {
+        "type": "object",
+        "properties": {
+          "verified": {
+            "type": "number",
+            "example": 0
+          },
+          "invalid": {
+            "type": "number",
+            "example": 0
+          },
+          "risky": {
+            "type": "number",
+            "example": 0
+          },
+          "catch_all": {
+            "type": "number",
+            "example": 0
+          },
+          "job_change": {
+            "type": "number",
+            "example": 0
+          },
+          "pending": {
+            "type": "number",
+            "example": 0
+          },
+          "not_verified": {
+            "type": "number",
+            "example": 0
+          }
+        },
+        "description": "Leads in the list by verification result"
+      },
+      "GetEmailVerificationListResults200ResponseItemsItem": {
+        "required": [
+          "id",
+          "email",
+          "verification_status",
+          "custom_variables"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The lead ID",
+            "example": "f9cc070d-8dba-4341-b847-f083c358e460"
+          },
+          "email": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "example": "jane@example.com"
+          },
+          "verification_status": {
+            "$ref": "#/components/schemas/GetEmailVerificationListResults200ResponseItemsItemVerificationStatus"
+          },
+          "first_name": {
+            "example": "Jane",
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "last_name": {
+            "example": "Jane",
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "company_name": {
+            "example": "Jane",
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "job_title": {
+            "example": "Jane",
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "phone": {
+            "example": "Jane",
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "website": {
+            "example": "Jane",
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "personalization": {
+            "example": "Jane",
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          },
+          "custom_variables": {
+            "$ref": "#/components/schemas/GetEmailVerificationListResults200ResponseItemsItemCustomVariables"
+          }
+        }
+      },
       "GetWebhookEventsSummaryByDate200ResponseItemsItem": {
         "required": [
           "date",
@@ -133986,6 +134722,36 @@
           }
         },
         "description": "Lead availability status. May be missing when campaign is out of schedule."
+      },
+      "VerifyEmailListRequestLeadsItemCustomVariables": {
+        "type": "object",
+        "additionalProperties": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "description": "Columns of the row to keep with the lead. Other top-level fields land here too.",
+        "example": {
+          "source": "webinar",
+          "country": "US"
+        }
+      },
+      "GetEmailVerificationListResults200ResponseItemsItemCustomVariables": {
+        "type": "object",
+        "example": {
+          "source": "webinar"
+        }
       },
       "GetWorkspacePlanDetails200ResponseSubscriptionsOutreach": {
         "type": "object",
@@ -166233,6 +166999,114 @@
         "type": "number",
         "example": 429
       },
+      "VerifyEmailList401ResponseStatusCode": {
+        "examples": [
+          401
+        ],
+        "enum": [
+          401
+        ],
+        "type": "number",
+        "example": 401
+      },
+      "VerifyEmailList402ResponseStatusCode": {
+        "examples": [
+          402
+        ],
+        "enum": [
+          402
+        ],
+        "type": "number",
+        "example": 402
+      },
+      "VerifyEmailList404ResponseStatusCode": {
+        "examples": [
+          404
+        ],
+        "enum": [
+          404
+        ],
+        "type": "number",
+        "example": 404
+      },
+      "VerifyEmailList429ResponseStatusCode": {
+        "examples": [
+          429
+        ],
+        "enum": [
+          429
+        ],
+        "type": "number",
+        "example": 429
+      },
+      "GetEmailVerificationListResults200ResponseState": {
+        "enum": [
+          "in_progress",
+          "paused_out_of_credits",
+          "completed"
+        ],
+        "type": "string",
+        "description": "Results are final once \u0060completed\u0060",
+        "example": "completed",
+        "x-ms-enum": {
+          "name": "GetEmailVerificationListResults200ResponseState",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "in_progress",
+              "name": "InProgress"
+            },
+            {
+              "value": "paused_out_of_credits",
+              "name": "PausedOutOfCredits"
+            },
+            {
+              "value": "completed",
+              "name": "Completed"
+            }
+          ]
+        }
+      },
+      "GetEmailVerificationListResults401ResponseStatusCode": {
+        "examples": [
+          401
+        ],
+        "enum": [
+          401
+        ],
+        "type": "number",
+        "example": 401
+      },
+      "GetEmailVerificationListResults402ResponseStatusCode": {
+        "examples": [
+          402
+        ],
+        "enum": [
+          402
+        ],
+        "type": "number",
+        "example": 402
+      },
+      "GetEmailVerificationListResults404ResponseStatusCode": {
+        "examples": [
+          404
+        ],
+        "enum": [
+          404
+        ],
+        "type": "number",
+        "example": 404
+      },
+      "GetEmailVerificationListResults429ResponseStatusCode": {
+        "examples": [
+          429
+        ],
+        "enum": [
+          429
+        ],
+        "type": "number",
+        "example": 429
+      },
       "ListWebhookEvent401ResponseStatusCode": {
         "examples": [
           401
@@ -174947,6 +175821,7 @@
           "jpeg",
           "gif",
           "webp",
+          "mp4",
           "pdf",
           "doc",
           "docx",
@@ -174985,6 +175860,10 @@
             {
               "value": "webp",
               "name": "Webp"
+            },
+            {
+              "value": "mp4",
+              "name": "Mp4"
             },
             {
               "value": "pdf",
@@ -187505,6 +188384,54 @@
             {
               "value": "healthy",
               "name": "Healthy"
+            }
+          ]
+        }
+      },
+      "GetEmailVerificationListResults200ResponseItemsItemVerificationStatus": {
+        "enum": [
+          "verified",
+          "invalid",
+          "risky",
+          "catch_all",
+          "job_change",
+          "pending",
+          "not_verified"
+        ],
+        "type": "string",
+        "description": "\u0060pending\u0060 until checked. \u0060not_verified\u0060 is a lead that was in the list without a verification.",
+        "example": "verified",
+        "x-ms-enum": {
+          "name": "GetEmailVerificationListResults200ResponseItemsItemVerificationStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "verified",
+              "name": "Verified"
+            },
+            {
+              "value": "invalid",
+              "name": "Invalid"
+            },
+            {
+              "value": "risky",
+              "name": "Risky"
+            },
+            {
+              "value": "catch_all",
+              "name": "CatchAll"
+            },
+            {
+              "value": "job_change",
+              "name": "JobChange"
+            },
+            {
+              "value": "pending",
+              "name": "Pending"
+            },
+            {
+              "value": "not_verified",
+              "name": "NotVerified"
             }
           ]
         }
@@ -224463,7 +225390,7 @@
             "o3": "O3",
             "gpt-4.1": "GPT-4.1",
             "gpt-4.1-mini": "GPT-4.1 Mini",
-            "claude-4.5-sonnet": "Claude 4.5 Sonnet",
+            "claude-4.5-sonnet": "Claude 4.5 Sonnet (retired, runs on Claude Sonnet 4.6)",
             "claude-4.6-sonnet": "Claude 4.6 Sonnet",
             "claude-5-sonnet": "Claude Sonnet 5",
             "r1": "R1",

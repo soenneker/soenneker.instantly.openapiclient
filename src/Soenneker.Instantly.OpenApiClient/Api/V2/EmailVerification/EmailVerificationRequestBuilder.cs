@@ -4,6 +4,7 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Instantly.OpenApiClient.Api.V2.EmailVerification.Item;
+using Soenneker.Instantly.OpenApiClient.Api.V2.EmailVerification.Lists;
 using Soenneker.Instantly.OpenApiClient.Models;
 using System.Collections.Generic;
 using System.IO;
@@ -18,6 +19,11 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.EmailVerification
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class EmailVerificationRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The lists property</summary>
+        public global::Soenneker.Instantly.OpenApiClient.Api.V2.EmailVerification.Lists.ListsRequestBuilder Lists
+        {
+            get => new global::Soenneker.Instantly.OpenApiClient.Api.V2.EmailVerification.Lists.ListsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>Gets an item from the Soenneker.Instantly.OpenApiClient.api.v2.emailVerification.item collection</summary>
         /// <param name="position">The email address to verify</param>
         /// <returns>A <see cref="global::Soenneker.Instantly.OpenApiClient.Api.V2.EmailVerification.Item.WithEmailItemRequestBuilder"/></returns>

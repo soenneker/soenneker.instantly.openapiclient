@@ -27,6 +27,10 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         #pragma warning disable CS1591
         Webp,
         #pragma warning restore CS1591
+        [EnumMember(Value = "mp4")]
+        #pragma warning disable CS1591
+        Mp4,
+        #pragma warning restore CS1591
         [EnumMember(Value = "pdf")]
         #pragma warning disable CS1591
         Pdf,
