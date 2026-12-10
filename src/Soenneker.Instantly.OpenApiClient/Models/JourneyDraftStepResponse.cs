@@ -29,6 +29,8 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             else if (parseNode.GetChildNode("goal") is { } nullNodeGoal && nullNodeGoal.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Goal = null;
             if (parseNode.GetChildNode("id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("id"); }
             else if (parseNode.GetChildNode("id") is { } nullNodeId && nullNodeId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Id = null;
+            if (parseNode.GetChildNode("in_app") is null) { _explicitNullValueInApp = default!; _explicitNullProperties?.Remove("in_app"); }
+            else if (parseNode.GetChildNode("in_app") is { } nullNodeInApp && nullNodeInApp.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) InApp = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
             if (parseNode.GetChildNode("operand") is null) { _explicitNullValueOperand = default!; _explicitNullProperties?.Remove("operand"); }
@@ -112,6 +114,16 @@ namespace Soenneker.Instantly.OpenApiClient.Models
 #else
         public string Id { get => _explicitNullValueId; set { _explicitNullValueId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("id"); else _explicitNullProperties?.Remove("id"); } }
         private string _explicitNullValueId = default!;
+#endif
+        /// <summary>Popup or banner the step makes due for the person, shown by the in-app script on your site. In-app steps only. Content, page rules and style take the in-app message shapes. A draft may leave this incomplete; activation requires publishable content and `resolved_style`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Instantly.OpenApiClient.Models.JourneyDraftStepResponseInApp? InApp { get => _explicitNullValueInApp; set { _explicitNullValueInApp = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("in_app"); else _explicitNullProperties?.Remove("in_app"); } }
+        private global::Soenneker.Instantly.OpenApiClient.Models.JourneyDraftStepResponseInApp? _explicitNullValueInApp = default!;
+#nullable restore
+#else
+        public global::Soenneker.Instantly.OpenApiClient.Models.JourneyDraftStepResponseInApp InApp { get => _explicitNullValueInApp; set { _explicitNullValueInApp = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("in_app"); else _explicitNullProperties?.Remove("in_app"); } }
+        private global::Soenneker.Instantly.OpenApiClient.Models.JourneyDraftStepResponseInApp _explicitNullValueInApp = default!;
 #endif
         /// <summary>Optional display label for the builder and analytics, 1-100 characters after trimming. Omit it for no name; a blank or `null` name is rejected. Sending and routing ignore it. Not allowed on go-to steps, which are labelled from their target.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -211,7 +223,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(17)
+            return new Dictionary<string, Action<IParseNode>>(18)
             {
                 { "branches", n => { Branches = n.GetCollectionOfObjectValues<global::Soenneker.Instantly.OpenApiClient.Models.JourneyDraftStepResponseBranchesItem>(global::Soenneker.Instantly.OpenApiClient.Models.JourneyDraftStepResponseBranchesItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "conditions", n => { Conditions = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.JourneyDraftStepResponseConditions>(global::Soenneker.Instantly.OpenApiClient.Models.JourneyDraftStepResponseConditions.CreateFromDiscriminatorValue); } },
@@ -219,6 +231,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
                 { "email", n => { Email = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.JourneyDraftStepResponseEmail>(global::Soenneker.Instantly.OpenApiClient.Models.JourneyDraftStepResponseEmail.CreateFromDiscriminatorValue); } },
                 { "goal", n => { Goal = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.JourneyDraftStepResponseGoal>(global::Soenneker.Instantly.OpenApiClient.Models.JourneyDraftStepResponseGoal.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetStringValue(); } },
+                { "in_app", n => { InApp = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.JourneyDraftStepResponseInApp>(global::Soenneker.Instantly.OpenApiClient.Models.JourneyDraftStepResponseInApp.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "operand", n => { Operand = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.JourneyDraftStepResponseOperand>(global::Soenneker.Instantly.OpenApiClient.Models.JourneyDraftStepResponseOperand.CreateFromDiscriminatorValue); } },
                 { "priority", n => { Priority = n.GetEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.JourneyDraftStepResponsePriority>(); } },
@@ -245,6 +258,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.JourneyDraftStepResponseEmail>("email", Email);
             writer.WriteObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.JourneyDraftStepResponseGoal>("goal", Goal);
             writer.WriteStringValue("id", Id);
+            writer.WriteObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.JourneyDraftStepResponseInApp>("in_app", InApp);
             writer.WriteStringValue("name", Name);
             writer.WriteObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.JourneyDraftStepResponseOperand>("operand", Operand);
             writer.WriteEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.JourneyDraftStepResponsePriority>("priority", Priority);

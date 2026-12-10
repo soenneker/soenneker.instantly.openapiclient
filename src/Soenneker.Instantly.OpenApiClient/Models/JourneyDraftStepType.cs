@@ -27,6 +27,10 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         #pragma warning disable CS1591
         Slack,
         #pragma warning restore CS1591
+        [EnumMember(Value = "in_app")]
+        #pragma warning disable CS1591
+        InApp,
+        #pragma warning restore CS1591
         [EnumMember(Value = "go_to")]
         #pragma warning disable CS1591
         GoToValue,

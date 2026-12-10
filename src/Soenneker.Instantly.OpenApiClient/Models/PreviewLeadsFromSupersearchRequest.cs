@@ -21,6 +21,8 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             else if (parseNode.GetChildNode("search_filters") is { } nullNodeSearchFilters && nullNodeSearchFilters.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SearchFilters = null;
             if (parseNode.GetChildNode("show_one_lead_per_company") is null) { _explicitNullValueShowOneLeadPerCompany = default!; _explicitNullProperties?.Remove("show_one_lead_per_company"); }
             else if (parseNode.GetChildNode("show_one_lead_per_company") is { } nullNodeShowOneLeadPerCompany && nullNodeShowOneLeadPerCompany.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ShowOneLeadPerCompany = null;
+            if (parseNode.GetChildNode("skip_owned_companies") is null) { _explicitNullValueSkipOwnedCompanies = default!; _explicitNullProperties?.Remove("skip_owned_companies"); }
+            else if (parseNode.GetChildNode("skip_owned_companies") is { } nullNodeSkipOwnedCompanies && nullNodeSkipOwnedCompanies.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SkipOwnedCompanies = null;
             if (parseNode.GetChildNode("skip_owned_leads") is null) { _explicitNullValueSkipOwnedLeads = default!; _explicitNullProperties?.Remove("skip_owned_leads"); }
             else if (parseNode.GetChildNode("skip_owned_leads") is { } nullNodeSkipOwnedLeads && nullNodeSkipOwnedLeads.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SkipOwnedLeads = null;
         }
@@ -38,6 +40,9 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <summary>Return only one lead per company</summary>
         public bool? ShowOneLeadPerCompany { get => _explicitNullValueShowOneLeadPerCompany; set { _explicitNullValueShowOneLeadPerCompany = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("show_one_lead_per_company"); else _explicitNullProperties?.Remove("show_one_lead_per_company"); } }
         private bool? _explicitNullValueShowOneLeadPerCompany = default!;
+        /// <summary>Skip leads at companies where the current workspace already owns a lead</summary>
+        public bool? SkipOwnedCompanies { get => _explicitNullValueSkipOwnedCompanies; set { _explicitNullValueSkipOwnedCompanies = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("skip_owned_companies"); else _explicitNullProperties?.Remove("skip_owned_companies"); } }
+        private bool? _explicitNullValueSkipOwnedCompanies = default!;
         /// <summary>Skip leads that belong to the current workspace</summary>
         public bool? SkipOwnedLeads { get => _explicitNullValueSkipOwnedLeads; set { _explicitNullValueSkipOwnedLeads = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("skip_owned_leads"); else _explicitNullProperties?.Remove("skip_owned_leads"); } }
         private bool? _explicitNullValueSkipOwnedLeads = default!;
@@ -57,10 +62,11 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
                 { "search_filters", n => { SearchFilters = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.PreviewLeadsFromSupersearchRequestSearchFilters>(global::Soenneker.Instantly.OpenApiClient.Models.PreviewLeadsFromSupersearchRequestSearchFilters.CreateFromDiscriminatorValue); } },
                 { "show_one_lead_per_company", n => { ShowOneLeadPerCompany = n.GetBoolValue(); } },
+                { "skip_owned_companies", n => { SkipOwnedCompanies = n.GetBoolValue(); } },
                 { "skip_owned_leads", n => { SkipOwnedLeads = n.GetBoolValue(); } },
             };
         }
@@ -73,6 +79,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.PreviewLeadsFromSupersearchRequestSearchFilters>("search_filters", SearchFilters);
             writer.WriteBoolValue("show_one_lead_per_company", ShowOneLeadPerCompany);
+            writer.WriteBoolValue("skip_owned_companies", SkipOwnedCompanies);
             writer.WriteBoolValue("skip_owned_leads", SkipOwnedLeads);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }

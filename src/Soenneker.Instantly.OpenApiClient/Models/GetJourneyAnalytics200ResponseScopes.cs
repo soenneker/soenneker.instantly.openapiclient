@@ -22,6 +22,8 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             else if (parseNode.GetChildNode("delay") is { } nullNodeDelay && nullNodeDelay.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Delay = null;
             if (parseNode.GetChildNode("email") is null) { _explicitNullValueEmail = default!; _explicitNullProperties?.Remove("email"); }
             else if (parseNode.GetChildNode("email") is { } nullNodeEmail && nullNodeEmail.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Email = null;
+            if (parseNode.GetChildNode("in_app") is null) { _explicitNullValueInApp = default!; _explicitNullProperties?.Remove("in_app"); }
+            else if (parseNode.GetChildNode("in_app") is { } nullNodeInApp && nullNodeInApp.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) InApp = null;
             if (parseNode.GetChildNode("lifecycle") is null) { _explicitNullValueLifecycle = default!; _explicitNullProperties?.Remove("lifecycle"); }
             else if (parseNode.GetChildNode("lifecycle") is { } nullNodeLifecycle && nullNodeLifecycle.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Lifecycle = null;
             if (parseNode.GetChildNode("slack") is null) { _explicitNullValueSlack = default!; _explicitNullProperties?.Remove("slack"); }
@@ -38,6 +40,9 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <summary>Period of `totals`, `rates`, `daily` and email node metrics.</summary>
         public global::Soenneker.Instantly.OpenApiClient.Models.RequestedRangeEmail? Email { get => _explicitNullValueEmail; set { _explicitNullValueEmail = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("email"); else _explicitNullProperties?.Remove("email"); } }
         private global::Soenneker.Instantly.OpenApiClient.Models.RequestedRangeEmail? _explicitNullValueEmail = default!;
+        /// <summary>Period of in-app node metrics other than `due`, which is lifetime.</summary>
+        public global::Soenneker.Instantly.OpenApiClient.Models.RequestedRangeInApp? InApp { get => _explicitNullValueInApp; set { _explicitNullValueInApp = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("in_app"); else _explicitNullProperties?.Remove("in_app"); } }
+        private global::Soenneker.Instantly.OpenApiClient.Models.RequestedRangeInApp? _explicitNullValueInApp = default!;
         /// <summary>Period of `lifecycle`.</summary>
         public global::Soenneker.Instantly.OpenApiClient.Models.LifetimeLifecycle? Lifecycle { get => _explicitNullValueLifecycle; set { _explicitNullValueLifecycle = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("lifecycle"); else _explicitNullProperties?.Remove("lifecycle"); } }
         private global::Soenneker.Instantly.OpenApiClient.Models.LifetimeLifecycle? _explicitNullValueLifecycle = default!;
@@ -66,10 +71,11 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(6)
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
                 { "delay", n => { Delay = n.GetEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.LiveDelay>(); } },
                 { "email", n => { Email = n.GetEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.RequestedRangeEmail>(); } },
+                { "in_app", n => { InApp = n.GetEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.RequestedRangeInApp>(); } },
                 { "lifecycle", n => { Lifecycle = n.GetEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.LifetimeLifecycle>(); } },
                 { "slack", n => { Slack = n.GetEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.LifetimeSlack>(); } },
                 { "split", n => { Split = n.GetEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.LifetimeSplit>(); } },
@@ -85,6 +91,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.LiveDelay>("delay", Delay);
             writer.WriteEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.RequestedRangeEmail>("email", Email);
+            writer.WriteEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.RequestedRangeInApp>("in_app", InApp);
             writer.WriteEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.LifetimeLifecycle>("lifecycle", Lifecycle);
             writer.WriteEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.LifetimeSlack>("slack", Slack);
             writer.WriteEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.LifetimeSplit>("split", Split);

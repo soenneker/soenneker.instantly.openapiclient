@@ -23,6 +23,8 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             else if (parseNode.GetChildNode("created") is { } nullNodeCreated && nullNodeCreated.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Created = null;
             if (parseNode.GetChildNode("credits_spent") is null) { _explicitNullValueCreditsSpent = default!; _explicitNullProperties?.Remove("credits_spent"); }
             else if (parseNode.GetChildNode("credits_spent") is { } nullNodeCreditsSpent && nullNodeCreditsSpent.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CreditsSpent = null;
+            if (parseNode.GetChildNode("email_search_interrupted") is null) { _explicitNullValueEmailSearchInterrupted = default!; _explicitNullProperties?.Remove("email_search_interrupted"); }
+            else if (parseNode.GetChildNode("email_search_interrupted") is { } nullNodeEmailSearchInterrupted && nullNodeEmailSearchInterrupted.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EmailSearchInterrupted = null;
             if (parseNode.GetChildNode("error_code") is null) { _explicitNullValueErrorCode = default!; _explicitNullProperties?.Remove("error_code"); }
             else if (parseNode.GetChildNode("error_code") is { } nullNodeErrorCode && nullNodeErrorCode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ErrorCode = null;
             if (parseNode.GetChildNode("id") is null) { _explicitNullValueId = default!; _explicitNullProperties?.Remove("id"); }
@@ -63,6 +65,9 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <summary>The credits_spent property</summary>
         public double? CreditsSpent { get => _explicitNullValueCreditsSpent; set { _explicitNullValueCreditsSpent = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("credits_spent"); else _explicitNullProperties?.Remove("credits_spent"); } }
         private double? _explicitNullValueCreditsSpent = default!;
+        /// <summary>The email search stopped before the conversion ended: converting the same filters again goes on where this one stopped</summary>
+        public bool? EmailSearchInterrupted { get => _explicitNullValueEmailSearchInterrupted; set { _explicitNullValueEmailSearchInterrupted = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("email_search_interrupted"); else _explicitNullProperties?.Remove("email_search_interrupted"); } }
+        private bool? _explicitNullValueEmailSearchInterrupted = default!;
         /// <summary>The error_code property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -133,11 +138,12 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(14)
+            return new Dictionary<string, Action<IParseNode>>(15)
             {
                 { "campaign_id", n => { CampaignId = n.GetStringValue(); } },
                 { "created", n => { Created = n.GetIntValue(); } },
                 { "credits_spent", n => { CreditsSpent = n.GetDoubleValue(); } },
+                { "email_search_interrupted", n => { EmailSearchInterrupted = n.GetBoolValue(); } },
                 { "error_code", n => { ErrorCode = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "list_id", n => { ListId = n.GetStringValue(); } },
@@ -161,6 +167,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             writer.WriteStringValue("campaign_id", CampaignId);
             writer.WriteIntValue("created", Created);
             writer.WriteDoubleValue("credits_spent", CreditsSpent);
+            writer.WriteBoolValue("email_search_interrupted", EmailSearchInterrupted);
             writer.WriteStringValue("error_code", ErrorCode);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("list_id", ListId);

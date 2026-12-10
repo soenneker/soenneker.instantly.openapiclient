@@ -76,7 +76,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <summary>`none` means the node carries no metrics, and only a go-to node has it.</summary>
         public global::Soenneker.Instantly.OpenApiClient.Models.GetJourneyAnalytics200ResponseNodesItemMetricsScope? MetricsScope { get => _explicitNullValueMetricsScope; set { _explicitNullValueMetricsScope = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("metrics_scope"); else _explicitNullProperties?.Remove("metrics_scope"); } }
         private global::Soenneker.Instantly.OpenApiClient.Models.GetJourneyAnalytics200ResponseNodesItemMetricsScope? _explicitNullValueMetricsScope = default!;
-        /// <summary>Step name on the latest version. Absent when the step has none. Delay, email, split and tag nodes only.</summary>
+        /// <summary>Step name on the latest version. Absent when the step has none. Delay, email, split, tag and in-app nodes only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Name { get => _explicitNullValueName; set { _explicitNullValueName = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }

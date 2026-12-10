@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Instantly.OpenApiClient.Models
 {
     /// <summary>
-    /// Composed type wrapper for classes <see cref="global::Soenneker.Instantly.OpenApiClient.Models.CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"/>, <see cref="global::Soenneker.Instantly.OpenApiClient.Models.UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf1"/>
+    /// Composed type wrapper for classes <see cref="global::Soenneker.Instantly.OpenApiClient.Models.CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2"/>, <see cref="global::Soenneker.Instantly.OpenApiClient.Models.UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf1"/>, <see cref="global::Soenneker.Instantly.OpenApiClient.Models.UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf3"/>, <see cref="global::Soenneker.Instantly.OpenApiClient.Models.UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf4"/>
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItem : IComposedTypeWrapper, IParsable
@@ -34,6 +34,22 @@ namespace Soenneker.Instantly.OpenApiClient.Models
 #else
         public global::Soenneker.Instantly.OpenApiClient.Models.UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf1 UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf1 { get; set; }
 #endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Instantly.OpenApiClient.Models.UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf3"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Instantly.OpenApiClient.Models.UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf3? UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf3 { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Instantly.OpenApiClient.Models.UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf3 UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf3 { get; set; }
+#endif
+        /// <summary>Composed type representation for type <see cref="global::Soenneker.Instantly.OpenApiClient.Models.UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf4"/></summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Instantly.OpenApiClient.Models.UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf4? UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf4 { get; set; }
+#nullable restore
+#else
+        public global::Soenneker.Instantly.OpenApiClient.Models.UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf4 UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf4 { get; set; }
+#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -48,18 +64,32 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             {
                 
             }
+            else if("UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf3".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else if("UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf4".Equals(mappingValue, StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
             
             var unionPayload = parseNode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue);
-            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema33076(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema3218(unionPayload) } : null;
+            var unionBranchMatches = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? new bool?[] { global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema33958(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema3232(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema33962(unionPayload), global::Soenneker.OpenApi.Generated.OpenApiUnionMatchers.MatchSchema33973(unionPayload) } : null;
             bool? matchesUnionBranch0 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![0] : (bool?)false;
             bool? matchesUnionBranch1 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![1] : (bool?)false;
+            bool? matchesUnionBranch2 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![2] : (bool?)false;
+            bool? matchesUnionBranch3 = unionPayload is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject ? unionBranchMatches![3] : (bool?)false;
             int matchingUnionBranches = 0;
             if (matchesUnionBranch0 != false) matchingUnionBranches++;
             if (matchesUnionBranch1 != false) matchingUnionBranches++;
-            bool noSelectedUnionBranch = result.CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2 == null && result.UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf1 == null;
+            if (matchesUnionBranch2 != false) matchingUnionBranches++;
+            if (matchesUnionBranch3 != false) matchingUnionBranches++;
+            bool noSelectedUnionBranch = result.CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2 == null && result.UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf1 == null && result.UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf3 == null && result.UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf4 == null;
             if (noSelectedUnionBranch && matchesUnionBranch0 == true && matchingUnionBranches == 1) result.UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf1 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Instantly.OpenApiClient.Models.UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf1(), parseNode);
             if (noSelectedUnionBranch && matchesUnionBranch1 == true && matchingUnionBranches == 1) result.CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Instantly.OpenApiClient.Models.CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2(), parseNode);
-            if (result.CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2 == null && result.UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf1 == null) result.UnrecognizedValue = unionPayload;
+            if (noSelectedUnionBranch && matchesUnionBranch2 == true && matchingUnionBranches == 1) result.UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf3 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Instantly.OpenApiClient.Models.UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf3(), parseNode);
+            if (noSelectedUnionBranch && matchesUnionBranch3 == true && matchingUnionBranches == 1) result.UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf4 = global::Soenneker.OpenApi.Generated.OpenApiNullTracking.Capture(new global::Soenneker.Instantly.OpenApiClient.Models.UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf4(), parseNode);
+            if (result.CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2 == null && result.UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf1 == null && result.UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf3 == null && result.UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf4 == null) result.UnrecognizedValue = unionPayload;
 return result;
         }
         /// <summary>
@@ -78,6 +108,14 @@ return result;
             {
                 return UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf1.GetFieldDeserializers();
             }
+            else if(UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf3 != null)
+            {
+                return UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf3.GetFieldDeserializers();
+            }
+            else if(UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf4 != null)
+            {
+                return UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf4.GetFieldDeserializers();
+            }
             return new Dictionary<string, Action<IParseNode>>();
         }
         /// <summary>
@@ -87,11 +125,15 @@ return result;
         public virtual void Serialize(ISerializationWriter writer)
         {
             if (global::System.Object.ReferenceEquals(writer, null)) throw new global::System.ArgumentNullException(nameof(writer));
-            if (CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2 == null && UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf1 == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
+            if (CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2 == null && UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf1 == null && UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf3 == null && UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf4 == null) { if (UnrecognizedValue is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject rawObject) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData, rawObject)); else if (UnrecognizedValue != null) writer.WriteObjectValue(null, UnrecognizedValue); else if (AdditionalData.Count > 0) writer.WriteObjectValue(null, new global::Soenneker.OpenApi.Generated.OpenApiUnionAdditionalData(AdditionalData)); else writer.WriteNullValue(null); return; }
             int selectedUnionBranches = 0;
             if (CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2 != null) selectedUnionBranches++;
             if (UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf1 != null) selectedUnionBranches++;
+            if (UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf3 != null) selectedUnionBranches++;
+            if (UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf4 != null) selectedUnionBranches++;
             if (UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf1 != null && selectedUnionBranches == 1) { if (UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf1 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf1); return; }
+            if (UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf3 != null && selectedUnionBranches == 1) { if (UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf3 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf3); return; }
+            if (UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf4 != null && selectedUnionBranches == 1) { if (UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf4 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder selectedData) foreach (var entry in AdditionalData) selectedData.AdditionalData[entry.Key] = entry.Value; writer.WriteObjectValue(null, UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf4); return; }
 
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             if(CountLeadsFromSupersearchRequestSearchFiltersCompanyLocationsExcludeItemOneOf2 != null)
@@ -103,6 +145,16 @@ return result;
             {
                 if (UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf1 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
                 writer.WriteObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf1>(null, UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf1);
+            }
+            else if(UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf3 != null)
+            {
+                if (UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf3 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf3>(null, UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf3);
+            }
+            else if(UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf4 != null)
+            {
+                if (UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf4 is global::Microsoft.Kiota.Abstractions.Serialization.IAdditionalDataHolder unionData) foreach (var entry in AdditionalData) unionData.AdditionalData[entry.Key] = entry.Value;
+                writer.WriteObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf4>(null, UpdateLeadFinderAgentRequestFallbackSearchFiltersCompanyLocationsIncludeItemOneOf4);
             }
         }
     }

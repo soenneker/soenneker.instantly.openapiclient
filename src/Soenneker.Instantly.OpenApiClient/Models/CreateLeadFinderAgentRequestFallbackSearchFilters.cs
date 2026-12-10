@@ -70,6 +70,8 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             else if (parseNode.GetChildNode("show_one_lead_per_company") is { } nullNodeShowOneLeadPerCompany && nullNodeShowOneLeadPerCompany.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ShowOneLeadPerCompany = null;
             if (parseNode.GetChildNode("signals") is null) { _explicitNullValueSignals = default!; _explicitNullProperties?.Remove("signals"); }
             else if (parseNode.GetChildNode("signals") is { } nullNodeSignals && nullNodeSignals.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Signals = null;
+            if (parseNode.GetChildNode("skip_owned_companies") is null) { _explicitNullValueSkipOwnedCompanies = default!; _explicitNullProperties?.Remove("skip_owned_companies"); }
+            else if (parseNode.GetChildNode("skip_owned_companies") is { } nullNodeSkipOwnedCompanies && nullNodeSkipOwnedCompanies.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SkipOwnedCompanies = null;
             if (parseNode.GetChildNode("skip_owned_leads") is null) { _explicitNullValueSkipOwnedLeads = default!; _explicitNullProperties?.Remove("skip_owned_leads"); }
             else if (parseNode.GetChildNode("skip_owned_leads") is { } nullNodeSkipOwnedLeads && nullNodeSkipOwnedLeads.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SkipOwnedLeads = null;
             if (parseNode.GetChildNode("subIndustry") is null) { _explicitNullValueSubIndustry = default!; _explicitNullProperties?.Remove("subIndustry"); }
@@ -315,6 +317,9 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         public List<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode> Signals { get => _explicitNullValueSignals; set { _explicitNullValueSignals = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("signals"); else _explicitNullProperties?.Remove("signals"); } }
         private List<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode> _explicitNullValueSignals = default!;
 #endif
+        /// <summary>If set, the lead finder will skip every lead at a company where the workspace already owns a lead</summary>
+        public bool? SkipOwnedCompanies { get => _explicitNullValueSkipOwnedCompanies; set { _explicitNullValueSkipOwnedCompanies = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("skip_owned_companies"); else _explicitNullProperties?.Remove("skip_owned_companies"); } }
+        private bool? _explicitNullValueSkipOwnedCompanies = default!;
         /// <summary>If set, the lead finder will skip leads that are owned by the user</summary>
         public bool? SkipOwnedLeads { get => _explicitNullValueSkipOwnedLeads; set { _explicitNullValueSkipOwnedLeads = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("skip_owned_leads"); else _explicitNullProperties?.Remove("skip_owned_leads"); } }
         private bool? _explicitNullValueSkipOwnedLeads = default!;
@@ -367,7 +372,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(31)
+            return new Dictionary<string, Action<IParseNode>>(32)
             {
                 { "businessType", n => { BusinessType = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateLeadFinderAgentRequestFallbackSearchFiltersBusinessType>(global::Soenneker.Instantly.OpenApiClient.Models.CreateLeadFinderAgentRequestFallbackSearchFiltersBusinessType.CreateFromDiscriminatorValue); } },
                 { "company_list_id", n => { CompanyListId = n.GetStringValue(); } },
@@ -392,6 +397,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
                 { "revenue", n => { Revenue = n.GetCollectionOfEnumValues<global::Soenneker.Instantly.OpenApiClient.Models.CreateLeadFinderAgentRequestFallbackSearchFiltersRevenueItem>()?.AsList(); } },
                 { "show_one_lead_per_company", n => { ShowOneLeadPerCompany = n.GetBoolValue(); } },
                 { "signals", n => { Signals = n.GetCollectionOfObjectValues<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "skip_owned_companies", n => { SkipOwnedCompanies = n.GetBoolValue(); } },
                 { "skip_owned_leads", n => { SkipOwnedLeads = n.GetBoolValue(); } },
                 { "subIndustry", n => { SubIndustry = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateLeadFinderAgentRequestFallbackSearchFiltersSubIndustry>(global::Soenneker.Instantly.OpenApiClient.Models.CreateLeadFinderAgentRequestFallbackSearchFiltersSubIndustry.CreateFromDiscriminatorValue); } },
                 { "technologies", n => { Technologies = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -435,6 +441,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             writer.WriteCollectionOfEnumValues<global::Soenneker.Instantly.OpenApiClient.Models.CreateLeadFinderAgentRequestFallbackSearchFiltersRevenueItem>("revenue", Revenue);
             writer.WriteBoolValue("show_one_lead_per_company", ShowOneLeadPerCompany);
             writer.WriteCollectionOfObjectValues<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>("signals", Signals);
+            writer.WriteBoolValue("skip_owned_companies", SkipOwnedCompanies);
             writer.WriteBoolValue("skip_owned_leads", SkipOwnedLeads);
             writer.WriteObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateLeadFinderAgentRequestFallbackSearchFiltersSubIndustry>("subIndustry", SubIndustry);
             writer.WriteCollectionOfPrimitiveValues<string>("technologies", Technologies);

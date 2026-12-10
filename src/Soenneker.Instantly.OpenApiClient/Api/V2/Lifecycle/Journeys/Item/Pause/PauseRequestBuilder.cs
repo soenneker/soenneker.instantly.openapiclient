@@ -34,7 +34,7 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.Lifecycle.Journeys.Item.Pause
         {
         }
         /// <summary>
-        /// Stops new enrollments. Runs in progress wait until the journey is activated again.Requires one of the following scopes: `lifecycle_journeys:pause`, `lifecycle_journeys:all`, `all:all`
+        /// Stops new enrollments. Runs in progress wait until the journey is activated again. In-app messages not yet closed or clicked are withdrawn, and activating again does not bring them back.Requires one of the following scopes: `lifecycle_journeys:pause`, `lifecycle_journeys:all`, `all:all`
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Instantly.OpenApiClient.Models.Journey"/></returns>
         /// <param name="body">The request body</param>
@@ -77,7 +77,7 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.Lifecycle.Journeys.Item.Pause
             return await RequestAdapter.SendAsync<global::Soenneker.Instantly.OpenApiClient.Models.Journey>(requestInfo, global::Soenneker.Instantly.OpenApiClient.Models.Journey.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Stops new enrollments. Runs in progress wait until the journey is activated again.Requires one of the following scopes: `lifecycle_journeys:pause`, `lifecycle_journeys:all`, `all:all`
+        /// Stops new enrollments. Runs in progress wait until the journey is activated again. In-app messages not yet closed or clicked are withdrawn, and activating again does not bring them back.Requires one of the following scopes: `lifecycle_journeys:pause`, `lifecycle_journeys:all`, `all:all`
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

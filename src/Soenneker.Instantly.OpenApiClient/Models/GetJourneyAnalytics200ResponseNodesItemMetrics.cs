@@ -30,6 +30,8 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             else if (parseNode.GetChildNode("click_rate") is { } nullNodeClickRate && nullNodeClickRate.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ClickRate = null;
             if (parseNode.GetChildNode("click_to_open_rate") is null) { _explicitNullValueClickToOpenRate = default!; _explicitNullProperties?.Remove("click_to_open_rate"); }
             else if (parseNode.GetChildNode("click_to_open_rate") is { } nullNodeClickToOpenRate && nullNodeClickToOpenRate.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ClickToOpenRate = null;
+            if (parseNode.GetChildNode("closed") is null) { _explicitNullValueClosed = default!; _explicitNullProperties?.Remove("closed"); }
+            else if (parseNode.GetChildNode("closed") is { } nullNodeClosed && nullNodeClosed.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Closed = null;
             if (parseNode.GetChildNode("complained") is null) { _explicitNullValueComplained = default!; _explicitNullProperties?.Remove("complained"); }
             else if (parseNode.GetChildNode("complained") is { } nullNodeComplained && nullNodeComplained.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Complained = null;
             if (parseNode.GetChildNode("complaint_rate") is null) { _explicitNullValueComplaintRate = default!; _explicitNullProperties?.Remove("complaint_rate"); }
@@ -40,10 +42,14 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             else if (parseNode.GetChildNode("delivered") is { } nullNodeDelivered && nullNodeDelivered.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Delivered = null;
             if (parseNode.GetChildNode("delivery_rate") is null) { _explicitNullValueDeliveryRate = default!; _explicitNullProperties?.Remove("delivery_rate"); }
             else if (parseNode.GetChildNode("delivery_rate") is { } nullNodeDeliveryRate && nullNodeDeliveryRate.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DeliveryRate = null;
+            if (parseNode.GetChildNode("due") is null) { _explicitNullValueDue = default!; _explicitNullProperties?.Remove("due"); }
+            else if (parseNode.GetChildNode("due") is { } nullNodeDue && nullNodeDue.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Due = null;
             if (parseNode.GetChildNode("entered") is null) { _explicitNullValueEntered = default!; _explicitNullProperties?.Remove("entered"); }
             else if (parseNode.GetChildNode("entered") is { } nullNodeEntered && nullNodeEntered.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Entered = null;
             if (parseNode.GetChildNode("exited_by_rule") is null) { _explicitNullValueExitedByRule = default!; _explicitNullProperties?.Remove("exited_by_rule"); }
             else if (parseNode.GetChildNode("exited_by_rule") is { } nullNodeExitedByRule && nullNodeExitedByRule.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExitedByRule = null;
+            if (parseNode.GetChildNode("expired") is null) { _explicitNullValueExpired = default!; _explicitNullProperties?.Remove("expired"); }
+            else if (parseNode.GetChildNode("expired") is { } nullNodeExpired && nullNodeExpired.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Expired = null;
             if (parseNode.GetChildNode("failed") is null) { _explicitNullValueFailed = default!; _explicitNullProperties?.Remove("failed"); }
             else if (parseNode.GetChildNode("failed") is { } nullNodeFailed && nullNodeFailed.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Failed = null;
             if (parseNode.GetChildNode("frequency_capped") is null) { _explicitNullValueFrequencyCapped = default!; _explicitNullProperties?.Remove("frequency_capped"); }
@@ -54,6 +60,8 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             else if (parseNode.GetChildNode("open_rate") is { } nullNodeOpenRate && nullNodeOpenRate.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OpenRate = null;
             if (parseNode.GetChildNode("rejected") is null) { _explicitNullValueRejected = default!; _explicitNullProperties?.Remove("rejected"); }
             else if (parseNode.GetChildNode("rejected") is { } nullNodeRejected && nullNodeRejected.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Rejected = null;
+            if (parseNode.GetChildNode("seen") is null) { _explicitNullValueSeen = default!; _explicitNullProperties?.Remove("seen"); }
+            else if (parseNode.GetChildNode("seen") is { } nullNodeSeen && nullNodeSeen.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Seen = null;
             if (parseNode.GetChildNode("sent") is null) { _explicitNullValueSent = default!; _explicitNullProperties?.Remove("sent"); }
             else if (parseNode.GetChildNode("sent") is { } nullNodeSent && nullNodeSent.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Sent = null;
             if (parseNode.GetChildNode("unique_clicked") is null) { _explicitNullValueUniqueClicked = default!; _explicitNullProperties?.Remove("unique_clicked"); }
@@ -86,6 +94,9 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <summary>`unique_clicked / opened` as a fraction.</summary>
         public double? ClickToOpenRate { get => _explicitNullValueClickToOpenRate; set { _explicitNullValueClickToOpenRate = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("click_to_open_rate"); else _explicitNullProperties?.Remove("click_to_open_rate"); } }
         private double? _explicitNullValueClickToOpenRate = default!;
+        /// <summary>People who closed the message. In-app nodes only.</summary>
+        public int? Closed { get => _explicitNullValueClosed; set { _explicitNullValueClosed = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("closed"); else _explicitNullProperties?.Remove("closed"); } }
+        private int? _explicitNullValueClosed = default!;
         /// <summary>Recipients who marked the email as spam.</summary>
         public int? Complained { get => _explicitNullValueComplained; set { _explicitNullValueComplained = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("complained"); else _explicitNullProperties?.Remove("complained"); } }
         private int? _explicitNullValueComplained = default!;
@@ -101,12 +112,18 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <summary>`delivered / sent` as a fraction.</summary>
         public double? DeliveryRate { get => _explicitNullValueDeliveryRate; set { _explicitNullValueDeliveryRate = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("delivery_rate"); else _explicitNullProperties?.Remove("delivery_rate"); } }
         private double? _explicitNullValueDeliveryRate = default!;
+        /// <summary>Lifetime, across versions: messages the step made due. In-app nodes only.</summary>
+        public int? Due { get => _explicitNullValueDue; set { _explicitNullValueDue = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("due"); else _explicitNullProperties?.Remove("due"); } }
+        private int? _explicitNullValueDue = default!;
         /// <summary>Runs that reached the node.</summary>
         public int? Entered { get => _explicitNullValueEntered; set { _explicitNullValueEntered = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("entered"); else _explicitNullProperties?.Remove("entered"); } }
         private int? _explicitNullValueEntered = default!;
         /// <summary>People an exit rule removed while this was the last email they were sent. Email nodes only.</summary>
         public int? ExitedByRule { get => _explicitNullValueExitedByRule; set { _explicitNullValueExitedByRule = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("exited_by_rule"); else _explicitNullProperties?.Remove("exited_by_rule"); } }
         private int? _explicitNullValueExitedByRule = default!;
+        /// <summary>Messages withdrawn unseen when their time limit passed. In-app nodes only.</summary>
+        public int? Expired { get => _explicitNullValueExpired; set { _explicitNullValueExpired = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("expired"); else _explicitNullProperties?.Remove("expired"); } }
+        private int? _explicitNullValueExpired = default!;
         /// <summary>Runs whose Slack post failed; they still continued. Slack nodes only, next to `sent`.</summary>
         public int? Failed { get => _explicitNullValueFailed; set { _explicitNullValueFailed = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("failed"); else _explicitNullProperties?.Remove("failed"); } }
         private int? _explicitNullValueFailed = default!;
@@ -122,6 +139,9 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <summary>Rejected emails.</summary>
         public int? Rejected { get => _explicitNullValueRejected; set { _explicitNullValueRejected = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("rejected"); else _explicitNullProperties?.Remove("rejected"); } }
         private int? _explicitNullValueRejected = default!;
+        /// <summary>People who saw the message. In-app nodes only.</summary>
+        public int? Seen { get => _explicitNullValueSeen; set { _explicitNullValueSeen = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("seen"); else _explicitNullProperties?.Remove("seen"); } }
+        private int? _explicitNullValueSeen = default!;
         /// <summary>Emails sent.</summary>
         public int? Sent { get => _explicitNullValueSent; set { _explicitNullValueSent = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sent"); else _explicitNullProperties?.Remove("sent"); } }
         private int? _explicitNullValueSent = default!;
@@ -156,7 +176,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(24)
+            return new Dictionary<string, Action<IParseNode>>(28)
             {
                 { "applied", n => { Applied = n.GetIntValue(); } },
                 { "bounce_rate", n => { BounceRate = n.GetDoubleValue(); } },
@@ -164,18 +184,22 @@ namespace Soenneker.Instantly.OpenApiClient.Models
                 { "click_rate", n => { ClickRate = n.GetDoubleValue(); } },
                 { "click_to_open_rate", n => { ClickToOpenRate = n.GetDoubleValue(); } },
                 { "clicked", n => { Clicked = n.GetIntValue(); } },
+                { "closed", n => { Closed = n.GetIntValue(); } },
                 { "complained", n => { Complained = n.GetIntValue(); } },
                 { "complaint_rate", n => { ComplaintRate = n.GetDoubleValue(); } },
                 { "completed", n => { Completed = n.GetIntValue(); } },
                 { "delivered", n => { Delivered = n.GetIntValue(); } },
                 { "delivery_rate", n => { DeliveryRate = n.GetDoubleValue(); } },
+                { "due", n => { Due = n.GetIntValue(); } },
                 { "entered", n => { Entered = n.GetIntValue(); } },
                 { "exited_by_rule", n => { ExitedByRule = n.GetIntValue(); } },
+                { "expired", n => { Expired = n.GetIntValue(); } },
                 { "failed", n => { Failed = n.GetIntValue(); } },
                 { "frequency_capped", n => { FrequencyCapped = n.GetIntValue(); } },
                 { "open_rate", n => { OpenRate = n.GetDoubleValue(); } },
                 { "opened", n => { Opened = n.GetIntValue(); } },
                 { "rejected", n => { Rejected = n.GetIntValue(); } },
+                { "seen", n => { Seen = n.GetIntValue(); } },
                 { "sent", n => { Sent = n.GetIntValue(); } },
                 { "unique_click_rate", n => { UniqueClickRate = n.GetDoubleValue(); } },
                 { "unique_clicked", n => { UniqueClicked = n.GetIntValue(); } },
@@ -197,18 +221,22 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             writer.WriteIntValue("clicked", Clicked);
             writer.WriteDoubleValue("click_rate", ClickRate);
             writer.WriteDoubleValue("click_to_open_rate", ClickToOpenRate);
+            writer.WriteIntValue("closed", Closed);
             writer.WriteIntValue("complained", Complained);
             writer.WriteDoubleValue("complaint_rate", ComplaintRate);
             writer.WriteIntValue("completed", Completed);
             writer.WriteIntValue("delivered", Delivered);
             writer.WriteDoubleValue("delivery_rate", DeliveryRate);
+            writer.WriteIntValue("due", Due);
             writer.WriteIntValue("entered", Entered);
             writer.WriteIntValue("exited_by_rule", ExitedByRule);
+            writer.WriteIntValue("expired", Expired);
             writer.WriteIntValue("failed", Failed);
             writer.WriteIntValue("frequency_capped", FrequencyCapped);
             writer.WriteIntValue("opened", Opened);
             writer.WriteDoubleValue("open_rate", OpenRate);
             writer.WriteIntValue("rejected", Rejected);
+            writer.WriteIntValue("seen", Seen);
             writer.WriteIntValue("sent", Sent);
             writer.WriteIntValue("unique_clicked", UniqueClicked);
             writer.WriteDoubleValue("unique_click_rate", UniqueClickRate);
