@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Soenneker.Instantly.OpenApiClient.Models
 {
-    /// <summary>`reply_already_sent`: This reply was already sent, or another request is sending it. `reply_already_scheduled`: This reply is already scheduled to be sent. `reply_not_pending`: This reply no longer waits for review: it was dismissed or handled by another send. `reply_not_sendable`: This reply has no draft that answers an email from the lead. `lead_replied_after_draft`: The lead wrote again after this draft, so it no longer answers their latest email. `reply_already_answered`: The thread already has a reply sent after the email this draft answers. `reply_needs_review`: This draft needs a person to check it before it goes out: an earlier action on this thread had an unknown outcome or needs a capability the agent lacks.</summary>
+    /// <summary>`reply_already_sent`: This reply was already sent, or another request is sending it. `reply_already_scheduled`: This reply is already scheduled to be sent. `reply_not_pending`: This reply no longer waits for review: it was dismissed or handled by another send. `reply_not_sendable`: This reply has no draft that answers an email from the lead. `lead_replied_after_draft`: The lead wrote again after this draft, so it no longer answers their latest email. `reply_already_answered`: The thread already has a reply sent after the email this draft answers. `reply_needs_review`: This draft needs a person to check it before it goes out: an earlier action on this thread had an unknown outcome or needs a capability the agent lacks. `preceding_email_in_flight`: An email sent ahead of this draft with `keep_pending_agent_reply_id` is still going out. Send the draft once that request has answered.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum SendInboxManagerReply409ResponseCode
     {
@@ -34,6 +34,10 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         [EnumMember(Value = "reply_needs_review")]
         #pragma warning disable CS1591
         ReplyNeedsReview,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "preceding_email_in_flight")]
+        #pragma warning disable CS1591
+        PrecedingEmailInFlight,
         #pragma warning restore CS1591
     }
 }

@@ -75,6 +75,10 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         #pragma warning disable CS1591
         WaitingForEspMatch,
         #pragma warning restore CS1591
+        [EnumMember(Value = "waiting_for_non_airmail_sender")]
+        #pragma warning disable CS1591
+        WaitingForNonAirmailSender,
+        #pragma warning restore CS1591
         [EnumMember(Value = "domain_limit_reached")]
         #pragma warning disable CS1591
         DomainLimitReached,

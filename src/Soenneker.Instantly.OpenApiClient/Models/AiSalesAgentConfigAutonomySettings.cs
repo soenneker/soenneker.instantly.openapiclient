@@ -28,7 +28,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
-        /// <summary>Enable autopilot mode for autonomous decision-making</summary>
+        /// <summary>Enable autopilot mode for autonomous decision-making. Only AI Sales Agents and AI Partnership Agents support it: other agent types are created with it off and cannot turn it on.</summary>
         public bool? AutopilotMode { get => _explicitNullValueAutopilotMode; set { _explicitNullValueAutopilotMode = value; AdditionalData?.Remove("autopilot_mode"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("autopilot_mode"); else _explicitNullProperties?.Remove("autopilot_mode"); } }
         private bool? _explicitNullValueAutopilotMode = default!;
         /// <summary>Automatically respond to prospect replies with contextual messages</summary>

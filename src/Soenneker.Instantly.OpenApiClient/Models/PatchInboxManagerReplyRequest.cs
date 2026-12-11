@@ -23,6 +23,8 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             else if (parseNode.GetChildNode("feedback_positive") is { } nullNodeFeedbackPositive && nullNodeFeedbackPositive.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FeedbackPositive = null;
             if (parseNode.GetChildNode("feedback_text") is null) { _explicitNullValueFeedbackText = default!; _explicitNullProperties?.Remove("feedback_text"); }
             else if (parseNode.GetChildNode("feedback_text") is { } nullNodeFeedbackText && nullNodeFeedbackText.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) FeedbackText = null;
+            if (parseNode.GetChildNode("html") is null) { _explicitNullValueHtml = default!; _explicitNullProperties?.Remove("html"); }
+            else if (parseNode.GetChildNode("html") is { } nullNodeHtml && nullNodeHtml.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Html = null;
         }
 
         /// <summary>Whether this reply still requires action from the user</summary>
@@ -41,6 +43,16 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         public string FeedbackText { get => _explicitNullValueFeedbackText; set { _explicitNullValueFeedbackText = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("feedback_text"); else _explicitNullProperties?.Remove("feedback_text"); } }
         private string _explicitNullValueFeedbackText = default!;
 #endif
+        /// <summary>The new HTML body of a draft held for review (`action_pending` is true). It replaces the whole draft; the files the agent attached stay on it, and sending the reply sends this text. Only a held draft can change: once it was sent, scheduled or handled, the request answers 409.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Html { get => _explicitNullValueHtml; set { _explicitNullValueHtml = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("html"); else _explicitNullProperties?.Remove("html"); } }
+        private string? _explicitNullValueHtml = default!;
+#nullable restore
+#else
+        public string Html { get => _explicitNullValueHtml; set { _explicitNullValueHtml = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("html"); else _explicitNullProperties?.Remove("html"); } }
+        private string _explicitNullValueHtml = default!;
+#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -57,11 +69,12 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
                 { "action_pending", n => { ActionPending = n.GetBoolValue(); } },
                 { "feedback_positive", n => { FeedbackPositive = n.GetBoolValue(); } },
                 { "feedback_text", n => { FeedbackText = n.GetStringValue(); } },
+                { "html", n => { Html = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -73,7 +86,8 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteBoolValue("action_pending", ActionPending);
             writer.WriteBoolValue("feedback_positive", FeedbackPositive);
-            writer.WriteStringValue("feedback_text", FeedbackText);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteStringValue("feedback_text", FeedbackText);
+            writer.WriteStringValue("html", Html);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
     }

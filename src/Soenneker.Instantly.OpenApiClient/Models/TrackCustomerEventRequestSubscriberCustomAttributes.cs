@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Instantly.OpenApiClient.Models
 {
     /// <summary>
-    /// Custom attributes to set on the contact, keyed by name. Attributes not named are kept, and a null value removes that attribute. Unlike `properties`, which stay on the event, these are saved on the contact, where segments and in-app message rules read them. At most 250 attributes. Attribute names are at most 128 bytes (UTF-8) and text values at most 4,096 bytes. The whole contact record is capped at about 300 KB, so a contact cannot hold the maximum number of attributes at the maximum size.
+    /// Custom attributes to set on the contact, keyed by name. Attributes not named are kept, and a null value removes that attribute. Unlike `properties`, which stay on the event, these are saved on the contact, where segments and in-app message rules read them. At most 250 attributes. Attribute names are at most 128 bytes (UTF-8) and text values at most 4,096 bytes. The whole contact record is capped at about 300 KB, so a contact cannot hold the maximum number of attributes at the maximum size. On one event, all attributes together may be at most 32 KB (32,768 bytes) as JSON; more gives 400.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class TrackCustomerEventRequestSubscriberCustomAttributes : IAdditionalDataHolder, IParsable

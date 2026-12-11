@@ -29,6 +29,8 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             else if (parseNode.GetChildNode("cc_address_email_list") is { } nullNodeCcAddressEmailList && nullNodeCcAddressEmailList.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CcAddressEmailList = null;
             if (parseNode.GetChildNode("eaccount") is null) { _explicitNullValueEaccount = default!; _explicitNullProperties?.Remove("eaccount"); }
             else if (parseNode.GetChildNode("eaccount") is { } nullNodeEaccount && nullNodeEaccount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Eaccount = null;
+            if (parseNode.GetChildNode("keep_pending_agent_reply_id") is null) { _explicitNullValueKeepPendingAgentReplyId = default!; _explicitNullProperties?.Remove("keep_pending_agent_reply_id"); }
+            else if (parseNode.GetChildNode("keep_pending_agent_reply_id") is { } nullNodeKeepPendingAgentReplyId && nullNodeKeepPendingAgentReplyId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) KeepPendingAgentReplyId = null;
             if (parseNode.GetChildNode("reminder_ts") is null) { _explicitNullValueReminderTs = default!; _explicitNullProperties?.Remove("reminder_ts"); }
             else if (parseNode.GetChildNode("reminder_ts") is { } nullNodeReminderTs && nullNodeReminderTs.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ReminderTs = null;
             if (parseNode.GetChildNode("reply_to_uuid") is null) { _explicitNullValueReplyToUuid = default!; _explicitNullProperties?.Remove("reply_to_uuid"); }
@@ -99,6 +101,16 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         public string Eaccount { get => _explicitNullValueEaccount; set { _explicitNullValueEaccount = value; AdditionalData?.Remove("eaccount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("eaccount"); else _explicitNullProperties?.Remove("eaccount"); } }
         private string _explicitNullValueEaccount = default!;
 #endif
+        /// <summary>The id of an AI Reply Agent reply held for review in this thread (`reply_id` in the `reply_agent_needs_action` webhook). This email goes out ahead of it and the reply stays held, so you can send it next with `POST /api/v2/ai-agents/inbox-manager/{id}/replies/{reply_id}/send`. Without it, a reply in the thread takes every held reply off the list. The agent&apos;s follow-ups start once the held reply is sent. The request is refused before anything is sent when the reply is not in this thread (400), cannot be found (404), or can no longer be sent (409, with the same `code` the send would answer). Until this request answers, sending the held reply answers 409 `preceding_email_in_flight`, so the reply cannot go out before this email. Requires the `ai_sdr_replies:update` scope as well, and a plan that allows sending from the Unibox.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? KeepPendingAgentReplyId { get => _explicitNullValueKeepPendingAgentReplyId; set { _explicitNullValueKeepPendingAgentReplyId = value; AdditionalData?.Remove("keep_pending_agent_reply_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("keep_pending_agent_reply_id"); else _explicitNullProperties?.Remove("keep_pending_agent_reply_id"); } }
+        private string? _explicitNullValueKeepPendingAgentReplyId = default!;
+#nullable restore
+#else
+        public string KeepPendingAgentReplyId { get => _explicitNullValueKeepPendingAgentReplyId; set { _explicitNullValueKeepPendingAgentReplyId = value; AdditionalData?.Remove("keep_pending_agent_reply_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("keep_pending_agent_reply_id"); else _explicitNullProperties?.Remove("keep_pending_agent_reply_id"); } }
+        private string _explicitNullValueKeepPendingAgentReplyId = default!;
+#endif
         /// <summary>If provided then a reminder will be attached to this email, you will see this reminder in the Unibox in the web app. Must be a UTC timestamp between 1970-01-01T00:00:01Z and 2038-01-19T03:14:07Z (inclusive).</summary>
         public DateTimeOffset? ReminderTs { get => _explicitNullValueReminderTs; set { _explicitNullValueReminderTs = value; AdditionalData?.Remove("reminder_ts"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("reminder_ts"); else _explicitNullProperties?.Remove("reminder_ts"); } }
         private DateTimeOffset? _explicitNullValueReminderTs = default!;
@@ -145,7 +157,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(9)
+            return new Dictionary<string, Action<IParseNode>>(10)
             {
                 { "additional_recipients", n => { AdditionalRecipients = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "assigned_to", n => { AssignedTo = n.GetStringValue(); } },
@@ -153,6 +165,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
                 { "body", n => { Body = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.ReplyToEmailRequestBody>(global::Soenneker.Instantly.OpenApiClient.Models.ReplyToEmailRequestBody.CreateFromDiscriminatorValue); } },
                 { "cc_address_email_list", n => { CcAddressEmailList = n.GetStringValue(); } },
                 { "eaccount", n => { Eaccount = n.GetStringValue(); } },
+                { "keep_pending_agent_reply_id", n => { KeepPendingAgentReplyId = n.GetStringValue(); } },
                 { "reminder_ts", n => { ReminderTs = n.GetDateTimeOffsetValue(); } },
                 { "reply_to_uuid", n => { ReplyToUuid = n.GetStringValue(); } },
                 { "subject", n => { Subject = n.GetStringValue(); } },
@@ -171,6 +184,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.ReplyToEmailRequestBody>("body", Body);
             writer.WriteStringValue("cc_address_email_list", CcAddressEmailList);
             writer.WriteStringValue("eaccount", Eaccount);
+            writer.WriteStringValue("keep_pending_agent_reply_id", KeepPendingAgentReplyId);
             writer.WriteDateTimeOffsetValue("reminder_ts", ReminderTs);
             writer.WriteStringValue("reply_to_uuid", ReplyToUuid);
             writer.WriteStringValue("subject", Subject);

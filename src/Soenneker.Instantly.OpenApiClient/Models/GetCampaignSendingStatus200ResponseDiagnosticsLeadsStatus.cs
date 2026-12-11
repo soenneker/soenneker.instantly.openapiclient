@@ -22,6 +22,8 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             else if (parseNode.GetChildNode("account_unavailable_skips") is { } nullNodeAccountUnavailableSkips && nullNodeAccountUnavailableSkips.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AccountUnavailableSkips = null;
             if (parseNode.GetChildNode("delay_not_met_skips") is null) { _explicitNullValueDelayNotMetSkips = default!; _explicitNullProperties?.Remove("delay_not_met_skips"); }
             else if (parseNode.GetChildNode("delay_not_met_skips") is { } nullNodeDelayNotMetSkips && nullNodeDelayNotMetSkips.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DelayNotMetSkips = null;
+            if (parseNode.GetChildNode("held_for_non_airmail_sender") is null) { _explicitNullValueHeldForNonAirmailSender = default!; _explicitNullProperties?.Remove("held_for_non_airmail_sender"); }
+            else if (parseNode.GetChildNode("held_for_non_airmail_sender") is { } nullNodeHeldForNonAirmailSender && nullNodeHeldForNonAirmailSender.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) HeldForNonAirmailSender = null;
             if (parseNode.GetChildNode("no_leads_ready") is null) { _explicitNullValueNoLeadsReady = default!; _explicitNullProperties?.Remove("no_leads_ready"); }
             else if (parseNode.GetChildNode("no_leads_ready") is { } nullNodeNoLeadsReady && nullNodeNoLeadsReady.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NoLeadsReady = null;
         }
@@ -34,6 +36,9 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <summary>Number of leads skipped due to delay requirements not met</summary>
         public double? DelayNotMetSkips { get => _explicitNullValueDelayNotMetSkips; set { _explicitNullValueDelayNotMetSkips = value; AdditionalData?.Remove("delay_not_met_skips"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("delay_not_met_skips"); else _explicitNullProperties?.Remove("delay_not_met_skips"); } }
         private double? _explicitNullValueDelayNotMetSkips = default!;
+        /// <summary>Personal-email leads held because every usable sender is an AirMail account; they are sent once a Google or Outlook account is added. Present only when leads were held.</summary>
+        public double? HeldForNonAirmailSender { get => _explicitNullValueHeldForNonAirmailSender; set { _explicitNullValueHeldForNonAirmailSender = value; AdditionalData?.Remove("held_for_non_airmail_sender"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("held_for_non_airmail_sender"); else _explicitNullProperties?.Remove("held_for_non_airmail_sender"); } }
+        private double? _explicitNullValueHeldForNonAirmailSender = default!;
         /// <summary>Whether there are no leads ready to receive emails</summary>
         public bool? NoLeadsReady { get => _explicitNullValueNoLeadsReady; set { _explicitNullValueNoLeadsReady = value; AdditionalData?.Remove("no_leads_ready"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("no_leads_ready"); else _explicitNullProperties?.Remove("no_leads_ready"); } }
         private bool? _explicitNullValueNoLeadsReady = default!;
@@ -60,10 +65,11 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
                 { "account_unavailable_skips", n => { AccountUnavailableSkips = n.GetDoubleValue(); } },
                 { "delay_not_met_skips", n => { DelayNotMetSkips = n.GetDoubleValue(); } },
+                { "held_for_non_airmail_sender", n => { HeldForNonAirmailSender = n.GetDoubleValue(); } },
                 { "no_leads_ready", n => { NoLeadsReady = n.GetBoolValue(); } },
             };
         }
@@ -76,6 +82,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDoubleValue("account_unavailable_skips", AccountUnavailableSkips);
             writer.WriteDoubleValue("delay_not_met_skips", DelayNotMetSkips);
+            writer.WriteDoubleValue("held_for_non_airmail_sender", HeldForNonAirmailSender);
             writer.WriteBoolValue("no_leads_ready", NoLeadsReady);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

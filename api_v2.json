@@ -8096,7 +8096,7 @@
                 "properties": {
                   "autopilot_mode": {
                     "type": "boolean",
-                    "description": "Enable autopilot mode for autonomous decision-making",
+                    "description": "Enable autopilot mode for autonomous decision-making. Only AI Sales Agents and AI Partnership Agents support it: other agent types are created with it off and cannot turn it on.",
                     "example": false
                   },
                   "auto_reply_to_responses": {
@@ -34237,6 +34237,7 @@
                             "new_lead_limit_met",
                             "all_accounts_unhealthy",
                             "waiting_for_esp_match",
+                            "waiting_for_non_airmail_sender",
                             "domain_limit_reached",
                             "follow_up_delay_not_met",
                             "no_accounts_available",
@@ -34575,6 +34576,14 @@
                                 0
                               ],
                               "example": 0
+                            },
+                            "held_for_non_airmail_sender": {
+                              "type": "number",
+                              "description": "Personal-email leads held because every usable sender is an AirMail account; they are sent once a Google or Outlook account is added. Present only when leads were held.",
+                              "examples": [
+                                12
+                              ],
+                              "example": 12
                             }
                           }
                         }
@@ -41669,6 +41678,11 @@
                   "assigned_to": {
                     "type": "string",
                     "description": "The user id assigned to the lead",
+                    "example": "f9cc070d-8dba-4341-b847-f083c358e460"
+                  },
+                  "keep_pending_agent_reply_id": {
+                    "type": "string",
+                    "description": "The id of an AI Reply Agent reply held for review in this thread (\u0060reply_id\u0060 in the \u0060reply_agent_needs_action\u0060 webhook). This email goes out ahead of it and the reply stays held, so you can send it next with \u0060POST /api/v2/ai-agents/inbox-manager/{id}/replies/{reply_id}/send\u0060. Without it, a reply in the thread takes every held reply off the list. The agent\u0027s follow-ups start once the held reply is sent. The request is refused before anything is sent when the reply is not in this thread (400), cannot be found (404), or can no longer be sent (409, with the same \u0060code\u0060 the send would answer). Until this request answers, sending the held reply answers 409 \u0060preceding_email_in_flight\u0060, so the reply cannot go out before this email. Requires the \u0060ai_sdr_replies:update\u0060 scope as well, and a plan that allows sending from the Unibox.",
                     "example": "f9cc070d-8dba-4341-b847-f083c358e460"
                   }
                 },
@@ -60628,6 +60642,7 @@
                             "new_lead_limit_met",
                             "all_accounts_unhealthy",
                             "waiting_for_esp_match",
+                            "waiting_for_non_airmail_sender",
                             "domain_limit_reached",
                             "follow_up_delay_not_met",
                             "no_accounts_available",
@@ -60966,6 +60981,14 @@
                                 0
                               ],
                               "example": 0
+                            },
+                            "held_for_non_airmail_sender": {
+                              "type": "number",
+                              "description": "Personal-email leads held because every usable sender is an AirMail account; they are sent once a Google or Outlook account is added. Present only when leads were held.",
+                              "examples": [
+                                12
+                              ],
+                              "example": 12
                             }
                           }
                         }
@@ -71563,7 +71586,7 @@
                         "properties": {
                           "autopilot_mode": {
                             "type": "boolean",
-                            "description": "Enable autopilot mode for autonomous decision-making",
+                            "description": "Enable autopilot mode for autonomous decision-making. Only AI Sales Agents and AI Partnership Agents support it: other agent types are created with it off and cannot turn it on.",
                             "example": false
                           },
                           "auto_reply_to_responses": {
@@ -72997,7 +73020,7 @@
                         "properties": {
                           "autopilot_mode": {
                             "type": "boolean",
-                            "description": "Enable autopilot mode for autonomous decision-making",
+                            "description": "Enable autopilot mode for autonomous decision-making. Only AI Sales Agents and AI Partnership Agents support it: other agent types are created with it off and cannot turn it on.",
                             "example": false
                           },
                           "auto_reply_to_responses": {
@@ -82482,7 +82505,7 @@
         "tags": [
           "AIInboxManager"
         ],
-        "description": "Update a reply generated by an AI Inbox Manager: leave feedback on the reply or mark its pending action as handled.\n\n\nRequires one of the following scopes: \u0060ai_sdr_replies:update\u0060, \u0060ai_agents:all\u0060, \u0060all:update\u0060, \u0060all:all\u0060",
+        "description": "Update a reply generated by an AI Inbox Manager: leave feedback on the reply, mark its pending action as handled, or change the text of a draft held for review.\n\n\nRequires one of the following scopes: \u0060ai_sdr_replies:update\u0060, \u0060ai_agents:all\u0060, \u0060all:update\u0060, \u0060all:all\u0060",
         "requestBody": {
           "content": {
             "application/json": {
@@ -82505,6 +82528,12 @@
                     "type": "boolean",
                     "description": "Whether this reply still requires action from the user",
                     "example": false
+                  },
+                  "html": {
+                    "type": "string",
+                    "pattern": "\\S",
+                    "description": "The new HTML body of a draft held for review (\u0060action_pending\u0060 is true). It replaces the whole draft; the files the agent attached stay on it, and sending the reply sends this text. Only a held draft can change: once it was sent, scheduled or handled, the request answers 409.",
+                    "example": "\u003Cp\u003EPlease register with a different email address first.\u003C/p\u003E\u003Cp\u003EHere is the job description.\u003C/p\u003E"
                   }
                 }
               }
@@ -82730,6 +82759,64 @@
               }
             }
           },
+          "409": {
+            "description": "The reply text cannot be changed: the reply no longer waits for review; \u0060code\u0060 says why",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "number",
+                      "enum": [
+                        409
+                      ],
+                      "examples": [
+                        409
+                      ],
+                      "example": 409
+                    },
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "Conflict"
+                      ],
+                      "examples": [
+                        "Conflict"
+                      ],
+                      "example": "Conflict"
+                    },
+                    "code": {
+                      "type": "string",
+                      "enum": [
+                        "reply_already_sent",
+                        "reply_already_scheduled",
+                        "reply_not_pending"
+                      ],
+                      "description": "\u0060reply_already_sent\u0060: This reply was already sent, or another request is sending it. \u0060reply_already_scheduled\u0060: This reply is already scheduled to be sent. \u0060reply_not_pending\u0060: This reply no longer waits for review: it was dismissed or handled by another send.",
+                      "examples": [
+                        "reply_already_sent"
+                      ],
+                      "example": "reply_already_sent"
+                    },
+                    "message": {
+                      "type": "string",
+                      "examples": [
+                        "This reply was already sent, or another request is sending it."
+                      ],
+                      "example": "This reply was already sent, or another request is sending it."
+                    }
+                  },
+                  "required": [
+                    "statusCode",
+                    "error",
+                    "code",
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
           "429": {
             "description": "You have exceeded the rate limit. Please check the rate limit docs for more information.",
             "content": {
@@ -82784,7 +82871,7 @@
         "tags": [
           "AIInboxManager"
         ],
-        "description": "Send a reply draft that an AI Inbox Manager holds for review (\u0060action_pending\u0060 is true). It goes out as the agent\u0027s own reply would: in the lead\u0027s thread, from the email account the lead wrote to, to the sender of the lead\u0027s email with everyone else on that email in copy, and with the files the agent attached to the draft. Once sent, the reply leaves the \u0060action_pending=true\u0060 list and the Unibox, and the agent\u0027s follow-ups continue as after a Unibox send.\n\nSending answers 409 with a \u0060code\u0060 when the reply was already sent or scheduled, no longer waits for review, has no draft, needs a person to check it first, was overtaken by a newer email from the lead, or answers an email that already got a reply. If a temporary error stops the draft before it goes out, the request answers 503: nothing was sent, and you can send it again. If the send outcome is unknown, the email may already have gone out: the request answers 500 and the draft is never sent again, so check the thread before sending anything else. Sending requires a plan that allows sending from the Unibox.\n\n\nRequires all of the following scope groups:\n- One of \u0060ai_sdr_replies:update\u0060, \u0060ai_sdr_replies:all\u0060, \u0060all:update\u0060, \u0060all:all\u0060\n- One of \u0060emails:create\u0060, \u0060emails:all\u0060, \u0060all:create\u0060, \u0060all:all\u0060",
+        "description": "Send a reply draft that an AI Inbox Manager holds for review (\u0060action_pending\u0060 is true). It goes out as the agent\u0027s own reply would: in the lead\u0027s thread, from the email account the lead wrote to, to the sender of the lead\u0027s email with everyone else on that email in copy, and with the files the agent attached to the draft. The text is the agent\u0027s draft, or yours if you changed it with \u0060PATCH\u0060. Once sent, the reply leaves the \u0060action_pending=true\u0060 list and the Unibox, and the agent\u0027s follow-ups continue as after a Unibox send.\n\nTo send your own email first, send it with \u0060POST /api/v2/emails/reply\u0060 and \u0060keep_pending_agent_reply_id\u0060 set to this reply: the reply stays held, and that email does not count as an answer here.\n\nSending answers 409 with a \u0060code\u0060 when the reply was already sent or scheduled, no longer waits for review, has no draft, needs a person to check it first, was overtaken by a newer email from the lead, or answers an email that already got a reply. If a temporary error stops the draft before it goes out, the request answers 503: nothing was sent, and you can send it again. If the send outcome is unknown, the email may already have gone out: the request answers 500 and the draft is never sent again, so check the thread before sending anything else. Sending requires a plan that allows sending from the Unibox.\n\n\nRequires all of the following scope groups:\n- One of \u0060ai_sdr_replies:update\u0060, \u0060ai_sdr_replies:all\u0060, \u0060all:update\u0060, \u0060all:all\u0060\n- One of \u0060emails:create\u0060, \u0060emails:all\u0060, \u0060all:create\u0060, \u0060all:all\u0060",
         "parameters": [
           {
             "schema": {
@@ -83084,9 +83171,10 @@
                         "reply_not_sendable",
                         "lead_replied_after_draft",
                         "reply_already_answered",
-                        "reply_needs_review"
+                        "reply_needs_review",
+                        "preceding_email_in_flight"
                       ],
-                      "description": "\u0060reply_already_sent\u0060: This reply was already sent, or another request is sending it. \u0060reply_already_scheduled\u0060: This reply is already scheduled to be sent. \u0060reply_not_pending\u0060: This reply no longer waits for review: it was dismissed or handled by another send. \u0060reply_not_sendable\u0060: This reply has no draft that answers an email from the lead. \u0060lead_replied_after_draft\u0060: The lead wrote again after this draft, so it no longer answers their latest email. \u0060reply_already_answered\u0060: The thread already has a reply sent after the email this draft answers. \u0060reply_needs_review\u0060: This draft needs a person to check it before it goes out: an earlier action on this thread had an unknown outcome or needs a capability the agent lacks.",
+                      "description": "\u0060reply_already_sent\u0060: This reply was already sent, or another request is sending it. \u0060reply_already_scheduled\u0060: This reply is already scheduled to be sent. \u0060reply_not_pending\u0060: This reply no longer waits for review: it was dismissed or handled by another send. \u0060reply_not_sendable\u0060: This reply has no draft that answers an email from the lead. \u0060lead_replied_after_draft\u0060: The lead wrote again after this draft, so it no longer answers their latest email. \u0060reply_already_answered\u0060: The thread already has a reply sent after the email this draft answers. \u0060reply_needs_review\u0060: This draft needs a person to check it before it goes out: an earlier action on this thread had an unknown outcome or needs a capability the agent lacks. \u0060preceding_email_in_flight\u0060: An email sent ahead of this draft with \u0060keep_pending_agent_reply_id\u0060 is still going out. Send the draft once that request has answered.",
                       "examples": [
                         "reply_already_sent"
                       ],
@@ -130845,7 +130933,7 @@
                           "description": "A string, a number, a boolean, or null to remove the attribute",
                           "example": "pro"
                         },
-                        "description": "Custom attributes to set on the contact, keyed by name. Attributes not named are kept, and a null value removes that attribute. Unlike \u0060properties\u0060, which stay on the event, these are saved on the contact, where segments and in-app message rules read them. At most 250 attributes. Attribute names are at most 128 bytes (UTF-8) and text values at most 4,096 bytes. The whole contact record is capped at about 300 KB, so a contact cannot hold the maximum number of attributes at the maximum size.",
+                        "description": "Custom attributes to set on the contact, keyed by name. Attributes not named are kept, and a null value removes that attribute. Unlike \u0060properties\u0060, which stay on the event, these are saved on the contact, where segments and in-app message rules read them. At most 250 attributes. Attribute names are at most 128 bytes (UTF-8) and text values at most 4,096 bytes. The whole contact record is capped at about 300 KB, so a contact cannot hold the maximum number of attributes at the maximum size. On one event, all attributes together may be at most 32 KB (32,768 bytes) as JSON; more gives 400.",
                         "example": {
                           "plan": "pro",
                           "seats": 12,
@@ -130914,6 +131002,11 @@
                   }
                 ],
                 "additionalProperties": false
+              },
+              "example": {
+                "event_name": "form.submitted",
+                "email": "jane@acme.com",
+                "external_id": "usr_8f3a2c"
               }
             }
           },
