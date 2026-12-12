@@ -9,6 +9,8 @@ using Soenneker.Instantly.OpenApiClient.Api.V2.Lifecycle.ConversionSettings;
 using Soenneker.Instantly.OpenApiClient.Api.V2.Lifecycle.Conversions;
 using Soenneker.Instantly.OpenApiClient.Api.V2.Lifecycle.Domains;
 using Soenneker.Instantly.OpenApiClient.Api.V2.Lifecycle.Events;
+using Soenneker.Instantly.OpenApiClient.Api.V2.Lifecycle.InAppMessages;
+using Soenneker.Instantly.OpenApiClient.Api.V2.Lifecycle.InAppSettings;
 using Soenneker.Instantly.OpenApiClient.Api.V2.Lifecycle.Journeys;
 using Soenneker.Instantly.OpenApiClient.Api.V2.Lifecycle.Metrics;
 using Soenneker.Instantly.OpenApiClient.Api.V2.Lifecycle.Segments;
@@ -60,6 +62,16 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.Lifecycle
         public global::Soenneker.Instantly.OpenApiClient.Api.V2.Lifecycle.Events.EventsRequestBuilder Events
         {
             get => new global::Soenneker.Instantly.OpenApiClient.Api.V2.Lifecycle.Events.EventsRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The inAppMessages property</summary>
+        public global::Soenneker.Instantly.OpenApiClient.Api.V2.Lifecycle.InAppMessages.InAppMessagesRequestBuilder InAppMessages
+        {
+            get => new global::Soenneker.Instantly.OpenApiClient.Api.V2.Lifecycle.InAppMessages.InAppMessagesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The inAppSettings property</summary>
+        public global::Soenneker.Instantly.OpenApiClient.Api.V2.Lifecycle.InAppSettings.InAppSettingsRequestBuilder InAppSettings
+        {
+            get => new global::Soenneker.Instantly.OpenApiClient.Api.V2.Lifecycle.InAppSettings.InAppSettingsRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>The journeys property</summary>
         public global::Soenneker.Instantly.OpenApiClient.Api.V2.Lifecycle.Journeys.JourneysRequestBuilder Journeys

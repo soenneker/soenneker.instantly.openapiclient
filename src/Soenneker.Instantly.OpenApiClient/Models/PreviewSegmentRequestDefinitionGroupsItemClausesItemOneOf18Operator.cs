@@ -7,17 +7,13 @@ namespace Soenneker.Instantly.OpenApiClient.Models
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum PreviewSegmentRequestDefinitionGroupsItemClausesItemOneOf18Operator
     {
-        [EnumMember(Value = "includes_any")]
+        [EnumMember(Value = "exists")]
         #pragma warning disable CS1591
-        IncludesAny,
+        Exists,
         #pragma warning restore CS1591
-        [EnumMember(Value = "includes_all")]
+        [EnumMember(Value = "not_exists")]
         #pragma warning disable CS1591
-        IncludesAll,
-        #pragma warning restore CS1591
-        [EnumMember(Value = "not_includes")]
-        #pragma warning disable CS1591
-        NotIncludes,
+        NotExists,
         #pragma warning restore CS1591
     }
 }

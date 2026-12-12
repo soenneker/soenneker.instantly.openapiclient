@@ -21,8 +21,6 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             else if (parseNode.GetChildNode("operand") is { } nullNodeOperand && nullNodeOperand.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Operand = null;
             if (parseNode.GetChildNode("operator") is null) { _explicitNullValueOperator = default!; _explicitNullProperties?.Remove("operator"); }
             else if (parseNode.GetChildNode("operator") is { } nullNodeOperator && nullNodeOperator.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Operator = null;
-            if (parseNode.GetChildNode("value") is null) { _explicitNullValueValue = default!; _explicitNullProperties?.Remove("value"); }
-            else if (parseNode.GetChildNode("value") is { } nullNodeValue && nullNodeValue.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Value = null;
         }
 
         /// <summary>What the clause tests</summary>
@@ -38,16 +36,6 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <summary>How the operand is compared</summary>
         public global::Soenneker.Instantly.OpenApiClient.Models.CreateSegmentRequestDefinitionGroupsItemClausesItemOneOf18Operator? Operator { get => _explicitNullValueOperator; set { _explicitNullValueOperator = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("operator"); else _explicitNullProperties?.Remove("operator"); } }
         private global::Soenneker.Instantly.OpenApiClient.Models.CreateSegmentRequestDefinitionGroupsItemClausesItemOneOf18Operator? _explicitNullValueOperator = default!;
-        /// <summary>Value the operand is compared with</summary>
-#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
-#nullable enable
-        public List<string>? Value { get => _explicitNullValueValue; set { _explicitNullValueValue = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("value"); else _explicitNullProperties?.Remove("value"); } }
-        private List<string>? _explicitNullValueValue = default!;
-#nullable restore
-#else
-        public List<string> Value { get => _explicitNullValueValue; set { _explicitNullValueValue = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("value"); else _explicitNullProperties?.Remove("value"); } }
-        private List<string> _explicitNullValueValue = default!;
-#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -68,7 +56,6 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             {
                 { "operand", n => { Operand = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateSegmentRequestDefinitionGroupsItemClausesItemOneOf18Operand>(global::Soenneker.Instantly.OpenApiClient.Models.CreateSegmentRequestDefinitionGroupsItemClausesItemOneOf18Operand.CreateFromDiscriminatorValue); } },
                 { "operator", n => { Operator = n.GetEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateSegmentRequestDefinitionGroupsItemClausesItemOneOf18Operator>(); } },
-                { "value", n => { Value = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
         }
         /// <summary>
@@ -79,8 +66,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateSegmentRequestDefinitionGroupsItemClausesItemOneOf18Operand>("operand", Operand);
-            writer.WriteEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateSegmentRequestDefinitionGroupsItemClausesItemOneOf18Operator>("operator", Operator);
-            writer.WriteCollectionOfPrimitiveValues<string>("value", Value);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateSegmentRequestDefinitionGroupsItemClausesItemOneOf18Operator>("operator", Operator);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
     }

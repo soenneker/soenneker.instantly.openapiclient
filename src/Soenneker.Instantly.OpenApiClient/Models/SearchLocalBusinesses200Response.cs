@@ -18,6 +18,8 @@ namespace Soenneker.Instantly.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("big_chain_branches") is null) { _explicitNullValueBigChainBranches = default!; _explicitNullProperties?.Remove("big_chain_branches"); }
+            else if (parseNode.GetChildNode("big_chain_branches") is { } nullNodeBigChainBranches && nullNodeBigChainBranches.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BigChainBranches = null;
             if (parseNode.GetChildNode("expected_leads") is null) { _explicitNullValueExpectedLeads = default!; _explicitNullProperties?.Remove("expected_leads"); }
             else if (parseNode.GetChildNode("expected_leads") is { } nullNodeExpectedLeads && nullNodeExpectedLeads.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExpectedLeads = null;
             if (parseNode.GetChildNode("filters") is null) { _explicitNullValueFilters = default!; _explicitNullProperties?.Remove("filters"); }
@@ -30,6 +32,9 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             else if (parseNode.GetChildNode("total") is { } nullNodeTotal && nullNodeTotal.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Total = null;
         }
 
+        /// <summary>Branches of chains with over 10 locations, left out of `total`: their emails are never looked up</summary>
+        public int? BigChainBranches { get => _explicitNullValueBigChainBranches; set { _explicitNullValueBigChainBranches = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("big_chain_branches"); else _explicitNullProperties?.Remove("big_chain_branches"); } }
+        private int? _explicitNullValueBigChainBranches = default!;
         /// <summary>About how many of the matching businesses convert into a lead with an email; may be null</summary>
         public int? ExpectedLeads { get => _explicitNullValueExpectedLeads; set { _explicitNullValueExpectedLeads = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("expected_leads"); else _explicitNullProperties?.Remove("expected_leads"); } }
         private int? _explicitNullValueExpectedLeads = default!;
@@ -63,7 +68,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         public List<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode> NextCursor { get => _explicitNullValueNextCursor; set { _explicitNullValueNextCursor = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("next_cursor"); else _explicitNullProperties?.Remove("next_cursor"); } }
         private List<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode> _explicitNullValueNextCursor = default!;
 #endif
-        /// <summary>How many businesses match; may be null</summary>
+        /// <summary>How many matching businesses can become a lead: a website, and 10 locations or fewer; may be null</summary>
         public int? Total { get => _explicitNullValueTotal; set { _explicitNullValueTotal = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("total"); else _explicitNullProperties?.Remove("total"); } }
         private int? _explicitNullValueTotal = default!;
         /// <summary>
@@ -82,8 +87,9 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(5)
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
+                { "big_chain_branches", n => { BigChainBranches = n.GetIntValue(); } },
                 { "expected_leads", n => { ExpectedLeads = n.GetIntValue(); } },
                 { "filters", n => { Filters = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.SearchLocalBusinesses200ResponseFilters>(global::Soenneker.Instantly.OpenApiClient.Models.SearchLocalBusinesses200ResponseFilters.CreateFromDiscriminatorValue); } },
                 { "items", n => { Items = n.GetCollectionOfObjectValues<global::Soenneker.Instantly.OpenApiClient.Models.SearchLocalBusinesses200ResponseItemsItem>(global::Soenneker.Instantly.OpenApiClient.Models.SearchLocalBusinesses200ResponseItemsItem.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -98,6 +104,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteIntValue("big_chain_branches", BigChainBranches);
             writer.WriteIntValue("expected_leads", ExpectedLeads);
             writer.WriteObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.SearchLocalBusinesses200ResponseFilters>("filters", Filters);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Instantly.OpenApiClient.Models.SearchLocalBusinesses200ResponseItemsItem>("items", Items);

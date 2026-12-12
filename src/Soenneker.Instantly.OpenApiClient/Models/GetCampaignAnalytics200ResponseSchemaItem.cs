@@ -157,7 +157,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <summary>The total value of opportunities created</summary>
         public double? TotalOpportunityValue { get => _explicitNullValueTotalOpportunityValue; set { _explicitNullValueTotalOpportunityValue = value; AdditionalData?.Remove("total_opportunity_value"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("total_opportunity_value"); else _explicitNullProperties?.Remove("total_opportunity_value"); } }
         private double? _explicitNullValueTotalOpportunityValue = default!;
-        /// <summary>The number of unsubscribed leads</summary>
+        /// <summary>The number of leads currently unsubscribed when no date range is provided. With a date range, or when `exclude_total_leads_count` is true, this is the number of unique leads with an unsubscribe event in the requested period.</summary>
         public int? UnsubscribedCount { get => _explicitNullValueUnsubscribedCount; set { _explicitNullValueUnsubscribedCount = value; AdditionalData?.Remove("unsubscribed_count"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("unsubscribed_count"); else _explicitNullProperties?.Remove("unsubscribed_count"); } }
         private int? _explicitNullValueUnsubscribedCount = default!;
         /// <summary>

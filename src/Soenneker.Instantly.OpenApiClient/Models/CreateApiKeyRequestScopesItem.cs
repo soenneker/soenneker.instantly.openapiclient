@@ -920,6 +920,46 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         #pragma warning disable CS1591
         LifecycleConversionsColonUpdate,
         #pragma warning restore CS1591
+        [EnumMember(Value = "lifecycle_in_app_messages:all")]
+        #pragma warning disable CS1591
+        LifecycleInAppMessagesColonAll,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "lifecycle_in_app_messages:create")]
+        #pragma warning disable CS1591
+        LifecycleInAppMessagesColonCreate,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "lifecycle_in_app_messages:read")]
+        #pragma warning disable CS1591
+        LifecycleInAppMessagesColonRead,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "lifecycle_in_app_messages:update")]
+        #pragma warning disable CS1591
+        LifecycleInAppMessagesColonUpdate,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "lifecycle_in_app_messages:delete")]
+        #pragma warning disable CS1591
+        LifecycleInAppMessagesColonDelete,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "lifecycle_in_app_messages:publish")]
+        #pragma warning disable CS1591
+        LifecycleInAppMessagesColonPublish,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "lifecycle_in_app_messages:stop")]
+        #pragma warning disable CS1591
+        LifecycleInAppMessagesColonStop,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "lifecycle_in_app_settings:all")]
+        #pragma warning disable CS1591
+        LifecycleInAppSettingsColonAll,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "lifecycle_in_app_settings:read")]
+        #pragma warning disable CS1591
+        LifecycleInAppSettingsColonRead,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "lifecycle_in_app_settings:update")]
+        #pragma warning disable CS1591
+        LifecycleInAppSettingsColonUpdate,
+        #pragma warning restore CS1591
         [EnumMember(Value = "security_tokens:all")]
         #pragma warning disable CS1591
         SecurityTokensColonAll,

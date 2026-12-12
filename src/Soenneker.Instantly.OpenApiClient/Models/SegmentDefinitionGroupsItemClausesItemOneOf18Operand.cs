@@ -18,13 +18,30 @@ namespace Soenneker.Instantly.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("event_name") is null) { _explicitNullValueEventName = default!; _explicitNullProperties?.Remove("event_name"); }
+            else if (parseNode.GetChildNode("event_name") is { } nullNodeEventName && nullNodeEventName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EventName = null;
             if (parseNode.GetChildNode("field") is null) { _explicitNullValueField = default!; _explicitNullProperties?.Remove("field"); }
             else if (parseNode.GetChildNode("field") is { } nullNodeField && nullNodeField.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Field = null;
+            if (parseNode.GetChildNode("source") is null) { _explicitNullValueSource = default!; _explicitNullProperties?.Remove("source"); }
+            else if (parseNode.GetChildNode("source") is { } nullNodeSource && nullNodeSource.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Source = null;
         }
 
+        /// <summary>Name of the event. `exists` matches contacts who have done it at least once, `not_exists` contacts who never have</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? EventName { get => _explicitNullValueEventName; set { _explicitNullValueEventName = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("event_name"); else _explicitNullProperties?.Remove("event_name"); } }
+        private string? _explicitNullValueEventName = default!;
+#nullable restore
+#else
+        public string EventName { get => _explicitNullValueEventName; set { _explicitNullValueEventName = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("event_name"); else _explicitNullProperties?.Remove("event_name"); } }
+        private string _explicitNullValueEventName = default!;
+#endif
         /// <summary>Contact field the clause tests</summary>
-        public global::Soenneker.Instantly.OpenApiClient.Models.SegmentDefinitionGroupsItemClausesItemOneOf18OperandField? Field { get => _explicitNullValueField; set { _explicitNullValueField = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("field"); else _explicitNullProperties?.Remove("field"); } }
-        private global::Soenneker.Instantly.OpenApiClient.Models.SegmentDefinitionGroupsItemClausesItemOneOf18OperandField? _explicitNullValueField = default!;
+        public global::Soenneker.Instantly.OpenApiClient.Models.EventHistoryField? Field { get => _explicitNullValueField; set { _explicitNullValueField = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("field"); else _explicitNullProperties?.Remove("field"); } }
+        private global::Soenneker.Instantly.OpenApiClient.Models.EventHistoryField? _explicitNullValueField = default!;
+        /// <summary>Where the event comes from: `instantly` for product events, `api` for events you send, or an integration</summary>
+        public global::Soenneker.Instantly.OpenApiClient.Models.SegmentDefinitionGroupsItemClausesItemOneOf18OperandSource? Source { get => _explicitNullValueSource; set { _explicitNullValueSource = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("source"); else _explicitNullProperties?.Remove("source"); } }
+        private global::Soenneker.Instantly.OpenApiClient.Models.SegmentDefinitionGroupsItemClausesItemOneOf18OperandSource? _explicitNullValueSource = default!;
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -43,7 +60,9 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "field", n => { Field = n.GetEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.SegmentDefinitionGroupsItemClausesItemOneOf18OperandField>(); } },
+                { "event_name", n => { EventName = n.GetStringValue(); } },
+                { "field", n => { Field = n.GetEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.EventHistoryField>(); } },
+                { "source", n => { Source = n.GetEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.SegmentDefinitionGroupsItemClausesItemOneOf18OperandSource>(); } },
             };
         }
         /// <summary>
@@ -53,7 +72,9 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.SegmentDefinitionGroupsItemClausesItemOneOf18OperandField>("field", Field);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteStringValue("event_name", EventName);
+            writer.WriteEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.EventHistoryField>("field", Field);
+            writer.WriteEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.SegmentDefinitionGroupsItemClausesItemOneOf18OperandSource>("source", Source);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
     }
