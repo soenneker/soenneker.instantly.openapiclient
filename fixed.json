@@ -21098,6 +21098,18 @@
             "example": "todo"
           },
           {
+            "name": "feed_code",
+            "in": "query",
+            "description": "Only feed items with this code.",
+            "schema": {
+              "maxLength": 100,
+              "minLength": 1,
+              "type": "string",
+              "example": "sender_health_pull_recommendation"
+            },
+            "example": "sender_health_pull_recommendation"
+          },
+          {
             "name": "id",
             "in": "path",
             "description": "AI Deliverability Agent ID. Call \u0060GET /api/v2/ai-agents/deliverability\u0060 and use the returned \u0060agent.id\u0060 value to retrieve the workspace default agent ID.",
@@ -22121,7 +22133,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/CreateAutomationWorkflowTemplate200Response"
+                  "$ref": "#/components/schemas/WorkflowTemplate"
                 }
               }
             }
@@ -44242,6 +44254,173 @@
           "EngageItem"
         ]
       },
+      "WorkflowTemplate": {
+        "title": "WorkflowTemplate",
+        "required": [
+          "id",
+          "name",
+          "category",
+          "is_active",
+          "timestamp_created",
+          "timestamp_updated"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier for the template (uuidv7).",
+            "readOnly": true,
+            "example": "f9cc070d-8dba-4341-b847-f083c358e460"
+          },
+          "name": {
+            "type": "string",
+            "description": "i18n slug for the template name. The frontend resolves the display label via locale key.",
+            "example": "website_visitor_linkedin_email_outreach"
+          },
+          "description": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "i18n slug for the template description. The frontend resolves the display text via locale key.",
+            "example": "website_visitor_linkedin_email_outreach_description"
+          },
+          "long_description": {
+            "maxLength": 20000,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Optional rich description shown in the template preview. Accepts a small HTML subset (headings, bold, italic, lists, links); anything else is stripped on write.",
+            "example": "\u003Ch2\u003EWhat it does\u003C/h2\u003E\u003Cp\u003EAdds every new \u003Cstrong\u003EHubSpot\u003C/strong\u003E contact to a campaign.\u003C/p\u003E"
+          },
+          "category": {
+            "type": "string",
+            "description": "Category of the template (e.g. onboarding, announcement).",
+            "example": "onboarding"
+          },
+          "preview_steps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WorkflowTemplatePreviewStepsItem"
+            },
+            "description": "Ordered list of apps shown as logos in the template card preview. app_id is either a real app UUID or a pseudo-app sentinel (\u0060__delay__\u0060, \u0060__condition__\u0060).",
+            "readOnly": true
+          },
+          "flow": {
+            "$ref": "#/components/schemas/WorkflowTemplateFlowProperty"
+          },
+          "is_active": {
+            "type": "boolean",
+            "description": "Whether the template is live (false = draft, or awaiting review while public). Derived from \u0060visibility\u0060 on write, never set directly: a public template is reviewed before it reaches the community catalog.",
+            "readOnly": true,
+            "example": true
+          },
+          "origin": {
+            "$ref": "#/components/schemas/WorkflowTemplateOrigin"
+          },
+          "visibility": {
+            "$ref": "#/components/schemas/WorkflowTemplateVisibility"
+          },
+          "organization_id": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Workspace that owns the template. Null for official templates.",
+            "readOnly": true,
+            "example": "f9cc070d-8dba-4341-b847-f083c358e460"
+          },
+          "created_by": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "User who created the template. Null for official templates.",
+            "readOnly": true,
+            "example": "f9cc070d-8dba-4341-b847-f083c358e460"
+          },
+          "install_count": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "How many workflows have been created from this template.",
+            "readOnly": true,
+            "example": 0
+          },
+          "author": {
+            "$ref": "#/components/schemas/WorkflowTemplateAuthor"
+          },
+          "timestamp_created": {
+            "type": "string",
+            "description": "Timestamp when the template was created.",
+            "readOnly": true,
+            "example": "1970-01-01T00:00:00.000Z"
+          },
+          "timestamp_updated": {
+            "type": "string",
+            "description": "Timestamp when the template was last updated.",
+            "readOnly": true,
+            "example": "1970-01-01T00:00:00.000Z"
+          }
+        },
+        "additionalProperties": false,
+        "description": "A reusable automation workflow template with pre-configured nodes and edges.",
+        "x-tags": [
+          "Schemas",
+          "WorkflowTemplate"
+        ]
+      },
+      "WorkflowTemplateCategory": {
+        "title": "WorkflowTemplateCategory",
+        "required": [
+          "slug",
+          "sort_order",
+          "is_active",
+          "timestamp_created",
+          "timestamp_updated"
+        ],
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "description": "Machine-readable category identifier. The frontend resolves its display label via i18n.",
+            "readOnly": true,
+            "example": "outreach"
+          },
+          "sort_order": {
+            "type": "number",
+            "description": "Controls the display order of the category in the sidebar.",
+            "readOnly": true,
+            "example": 1
+          },
+          "is_active": {
+            "type": "boolean",
+            "description": "Whether the category is active (true = active, false = hidden).",
+            "readOnly": true,
+            "example": true
+          },
+          "timestamp_created": {
+            "type": "string",
+            "description": "Timestamp when the category was created.",
+            "readOnly": true,
+            "example": "1970-01-01T00:00:00.000Z"
+          },
+          "timestamp_updated": {
+            "type": "string",
+            "description": "Timestamp when the category was last updated.",
+            "readOnly": true,
+            "example": "1970-01-01T00:00:00.000Z"
+          }
+        },
+        "additionalProperties": false,
+        "description": "A category that groups automation workflow templates.",
+        "x-tags": [
+          "Schemas",
+          "WorkflowTemplateCategory"
+        ]
+      },
       "JourneyDraftStep": {
         "propertyNames": {
           "enum": [
@@ -48334,6 +48513,59 @@
             "example": "Q3 outbound"
           }
         }
+      },
+      "WorkflowTemplatePreviewStepsItem": {
+        "required": [
+          "app_id"
+        ],
+        "type": "object",
+        "properties": {
+          "app_id": {
+            "type": "string",
+            "example": "f9cc070d-8dba-4341-b847-f083c358e460"
+          },
+          "app_name": {
+            "type": "string",
+            "example": "HubSpot"
+          }
+        },
+        "additionalProperties": false
+      },
+      "WorkflowTemplateAuthor": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "id": {
+            "examples": [
+              "f9cc070d-8dba-4341-b847-f083c358e460"
+            ],
+            "type": "string",
+            "example": "f9cc070d-8dba-4341-b847-f083c358e460"
+          },
+          "name": {
+            "examples": [
+              "Jane Doe"
+            ],
+            "type": "string",
+            "example": "Jane Doe"
+          },
+          "picture_url": {
+            "examples": [
+              "https://cdn.instantly.ai/avatars/jane.png"
+            ],
+            "type": "string",
+            "example": "https://cdn.instantly.ai/avatars/jane.png"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Creator profile for community templates, resolved at read time. Null for official templates and when the profile cannot be resolved.",
+        "readOnly": true
       },
       "JourneyDraftStepDelay": {
         "propertyNames": {
@@ -83758,7 +83990,8 @@
           "paused_account_count",
           "paused_provider_counts",
           "paused_managed_account_count",
-          "paused_self_managed_account_count"
+          "paused_self_managed_account_count",
+          "skipped_held_domains"
         ],
         "type": "object",
         "properties": {
@@ -83787,6 +84020,17 @@
           "paused_self_managed_account_count": {
             "type": "number",
             "example": 2
+          },
+          "skipped_held_domains": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "acme-mail.com"
+            },
+            "description": "Affected domains left unpaused because the agent is already holding them.",
+            "example": [
+              "acme-mail.com"
+            ]
           }
         }
       },
@@ -116596,9 +116840,6 @@
       "GetWorkflowTestRun200ResponseSchema": {
         "type": "object"
       },
-      "CreateAutomationWorkflowTemplate200Response": {
-        "type": "string"
-      },
       "ListWorkflowTemplateCategory200Response": {
         "required": [
           "items"
@@ -116608,7 +116849,7 @@
           "items": {
             "type": "array",
             "items": {
-              "type": "string"
+              "$ref": "#/components/schemas/WorkflowTemplateCategory"
             },
             "description": "The list of WorkflowTemplateCategory"
           },
@@ -127767,6 +128008,15 @@
         ],
         "description": "An event a person does after seeing the message, counted as \u0060goal_reached\u0060, or null"
       },
+      "WorkflowTemplateFlowProperty": {
+        "type": "object",
+        "description": "The workflow configuration storing nodes and edges.",
+        "readOnly": true,
+        "example": {
+          "nodes": [],
+          "edges": []
+        }
+      },
       "AiAgentPayloadAnyOf1SearchFiltersProperty": {
         "type": "object",
         "description": "Primary audience search filters"
@@ -130487,6 +130737,14 @@
             "type": "number",
             "description": "The price of the subscription in dollars",
             "example": 97
+          },
+          "discounted_price_in_dollars": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Net unit price in dollars for the current billing period, excluding tax; null when no subscription coupon applies.",
+            "example": 37.6
           },
           "price_id": {
             "type": "string",
@@ -146941,6 +147199,14 @@
             "description": "The outreach subscription price in dollars",
             "example": 97
           },
+          "discounted_price_in_dollars": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Net unit price in dollars for the current billing period, excluding tax; null when no subscription coupon applies.",
+            "example": 37.6
+          },
           "product_id": {
             "$ref": "#/components/schemas/GetWorkspacePlanDetails200ResponseSubscriptionsOutreachProductId"
           }
@@ -146990,6 +147256,14 @@
             ],
             "description": "The Instantly Credits subscription price in dollars",
             "example": 97
+          },
+          "discounted_price_in_dollars": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Net unit price in dollars for the current billing period, excluding tax; null when no subscription coupon applies.",
+            "example": 37.6
           },
           "product_id": {
             "$ref": "#/components/schemas/GetWorkspacePlanDetails200ResponseSubscriptionsCreditsProductId"
@@ -147053,6 +147327,14 @@
             ],
             "example": 265
           },
+          "discounted_price_in_dollars": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Net unit price in dollars for the current billing period, excluding tax; null when no subscription coupon applies.",
+            "example": 37.6
+          },
           "product_id": {
             "$ref": "#/components/schemas/GetWorkspacePlanDetails200ResponseSubscriptionsBundleProductId"
           }
@@ -147091,6 +147373,14 @@
               "number"
             ],
             "example": 47
+          },
+          "discounted_price_in_dollars": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Net unit price in dollars for the current billing period, excluding tax; null when no subscription coupon applies.",
+            "example": 37.6
           },
           "product_id": {
             "type": [
@@ -147149,6 +147439,14 @@
             ],
             "example": 97
           },
+          "discounted_price_in_dollars": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Net unit price in dollars for the current billing period, excluding tax; null when no subscription coupon applies.",
+            "example": 37.6
+          },
           "product_id": {
             "type": [
               "null",
@@ -147205,6 +147503,14 @@
               "number"
             ],
             "example": 47
+          },
+          "discounted_price_in_dollars": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Net unit price in dollars for the current billing period, excluding tax; null when no subscription coupon applies.",
+            "example": 37.6
           },
           "product_id": {
             "type": [
@@ -148369,7 +148675,9 @@
           "info_count",
           "failed_count",
           "checks",
-          "feed_items"
+          "feed_items",
+          "target_feed_item_count",
+          "sender_health_charge"
         ],
         "type": "object",
         "properties": {
@@ -148433,7 +148741,16 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/GetDeliverabilityAgentState200ResponseRunSummaryLatestFeedItemsItem"
-            }
+            },
+            "description": "Feed items of the latest run. Per-target sender health items are left out and counted in \u0060target_feed_item_count\u0060."
+          },
+          "target_feed_item_count": {
+            "type": "number",
+            "description": "How many per-target sender health items the latest run has. List them from the feed-items endpoint with \u0060feed_code\u0060.",
+            "example": 0
+          },
+          "sender_health_charge": {
+            "$ref": "#/components/schemas/GetDeliverabilityAgentState200ResponseRunSummaryLatestSenderHealthCharge"
           }
         }
       },
@@ -149038,7 +149355,9 @@
           "info_count",
           "failed_count",
           "checks",
-          "feed_items"
+          "feed_items",
+          "target_feed_item_count",
+          "sender_health_charge"
         ],
         "type": "object",
         "properties": {
@@ -149120,7 +149439,19 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/GetDeliverabilityAgentStateById200ResponseRunSummaryLatestFeedItemsItem"
-            }
+            },
+            "description": "Feed items of the latest run. Per-target sender health items are left out and counted in \u0060target_feed_item_count\u0060."
+          },
+          "target_feed_item_count": {
+            "examples": [
+              0
+            ],
+            "type": "number",
+            "description": "How many per-target sender health items the latest run has. List them from the feed-items endpoint with \u0060feed_code\u0060.",
+            "example": 0
+          },
+          "sender_health_charge": {
+            "$ref": "#/components/schemas/GetDeliverabilityAgentStateById200ResponseRunSummaryLatestSenderHealthCharge"
           }
         }
       },
@@ -156708,6 +157039,55 @@
           }
         }
       },
+      "GetDeliverabilityAgentState200ResponseRunSummaryLatestSenderHealthCharge": {
+        "required": [
+          "outcome",
+          "billable_day",
+          "billable_mailbox_count",
+          "credits_charged",
+          "free_runs_left"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "outcome": {
+            "$ref": "#/components/schemas/GetDeliverabilityAgentState200ResponseRunSummaryLatestSenderHealthChargeOutcome"
+          },
+          "billable_day": {
+            "examples": [
+              "1970-01-01T00:00:00.000Z"
+            ],
+            "type": "string",
+            "format": "date",
+            "example": "1970-01-01T00:00:00.000Z"
+          },
+          "billable_mailbox_count": {
+            "examples": [
+              122
+            ],
+            "type": "number",
+            "example": 122
+          },
+          "credits_charged": {
+            "examples": [
+              122
+            ],
+            "type": "number",
+            "example": 122
+          },
+          "free_runs_left": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Free runs left after a free run covered a day the balance was short; null otherwise.",
+            "example": 2
+          }
+        },
+        "description": "The latest run\u0027s sender health charge: the day it billed and for how many mailboxes. Null when the run made no daily charge."
+      },
       "GetDeliverabilityAgentState200ResponseActivityFeedItemsItemPayload": {
         "type": "object"
       },
@@ -157076,6 +157456,55 @@
             "example": "1970-01-01T00:00:00.000Z"
           }
         }
+      },
+      "GetDeliverabilityAgentStateById200ResponseRunSummaryLatestSenderHealthCharge": {
+        "required": [
+          "outcome",
+          "billable_day",
+          "billable_mailbox_count",
+          "credits_charged",
+          "free_runs_left"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "outcome": {
+            "$ref": "#/components/schemas/GetDeliverabilityAgentStateById200ResponseRunSummaryLatestSenderHealthChargeOutcome"
+          },
+          "billable_day": {
+            "examples": [
+              "1970-01-01T00:00:00.000Z"
+            ],
+            "type": "string",
+            "format": "date",
+            "example": "1970-01-01T00:00:00.000Z"
+          },
+          "billable_mailbox_count": {
+            "examples": [
+              122
+            ],
+            "type": "number",
+            "example": 122
+          },
+          "credits_charged": {
+            "examples": [
+              122
+            ],
+            "type": "number",
+            "example": 122
+          },
+          "free_runs_left": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Free runs left after a free run covered a day the balance was short; null otherwise.",
+            "example": 2
+          }
+        },
+        "description": "The latest run\u0027s sender health charge: the day it billed and for how many mailboxes. Null when the run made no daily charge."
       },
       "GetDeliverabilityAgentStateById200ResponseActivityFeedItemsItemPayload": {
         "type": "object"
@@ -165953,6 +166382,53 @@
             {
               "value": "stopped",
               "name": "Stopped"
+            }
+          ]
+        }
+      },
+      "WorkflowTemplateOrigin": {
+        "enum": [
+          "official",
+          "community"
+        ],
+        "type": "string",
+        "description": "Who authored the template: \u0022official\u0022 for the Instantly catalog, \u0022community\u0022 for a template saved by a workspace.",
+        "readOnly": true,
+        "example": "official",
+        "x-ms-enum": {
+          "name": "WorkflowTemplateOrigin",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "official",
+              "name": "Official"
+            },
+            {
+              "value": "community",
+              "name": "Community"
+            }
+          ]
+        }
+      },
+      "WorkflowTemplateVisibility": {
+        "enum": [
+          "private",
+          "public"
+        ],
+        "type": "string",
+        "description": "Who can see the template: \u0022private\u0022 limits it to the owning workspace, \u0022public\u0022 lists it in the community catalog.",
+        "example": "private",
+        "x-ms-enum": {
+          "name": "WorkflowTemplateVisibility",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "private",
+              "name": "PrivateValue"
+            },
+            {
+              "value": "public",
+              "name": "PublicValue"
             }
           ]
         }
@@ -235016,6 +235492,51 @@
           ]
         }
       },
+      "GetDeliverabilityAgentState200ResponseRunSummaryLatestSenderHealthChargeOutcome": {
+        "examples": [
+          "charged"
+        ],
+        "enum": [
+          "charged",
+          "already_charged",
+          "free_cap_reached",
+          "free_no_billable",
+          "free_managed",
+          "free_grace"
+        ],
+        "type": "string",
+        "example": "charged",
+        "x-ms-enum": {
+          "name": "GetDeliverabilityAgentState200ResponseRunSummaryLatestSenderHealthChargeOutcome",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "charged",
+              "name": "Charged"
+            },
+            {
+              "value": "already_charged",
+              "name": "AlreadyCharged"
+            },
+            {
+              "value": "free_cap_reached",
+              "name": "FreeCapReached"
+            },
+            {
+              "value": "free_no_billable",
+              "name": "FreeNoBillable"
+            },
+            {
+              "value": "free_managed",
+              "name": "FreeManaged"
+            },
+            {
+              "value": "free_grace",
+              "name": "FreeGrace"
+            }
+          ]
+        }
+      },
       "GetDeliverabilityAgentStateById200ResponseCurrentActivityActiveSubMessagesItemStatus": {
         "examples": [
           "in_progress"
@@ -235252,6 +235773,51 @@
             {
               "value": "critical",
               "name": "Critical"
+            }
+          ]
+        }
+      },
+      "GetDeliverabilityAgentStateById200ResponseRunSummaryLatestSenderHealthChargeOutcome": {
+        "examples": [
+          "charged"
+        ],
+        "enum": [
+          "charged",
+          "already_charged",
+          "free_cap_reached",
+          "free_no_billable",
+          "free_managed",
+          "free_grace"
+        ],
+        "type": "string",
+        "example": "charged",
+        "x-ms-enum": {
+          "name": "GetDeliverabilityAgentStateById200ResponseRunSummaryLatestSenderHealthChargeOutcome",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "charged",
+              "name": "Charged"
+            },
+            {
+              "value": "already_charged",
+              "name": "AlreadyCharged"
+            },
+            {
+              "value": "free_cap_reached",
+              "name": "FreeCapReached"
+            },
+            {
+              "value": "free_no_billable",
+              "name": "FreeNoBillable"
+            },
+            {
+              "value": "free_managed",
+              "name": "FreeManaged"
+            },
+            {
+              "value": "free_grace",
+              "name": "FreeGrace"
             }
           ]
         }
@@ -240634,6 +241200,16 @@
       "name": "EngageItem",
       "description": "A unified Engage item representing a campaign, AI agent, automation workflow, broadcast, journey, or in-app message.",
       "x-group": "Engage Item"
+    },
+    {
+      "name": "WorkflowTemplate",
+      "description": "A reusable automation workflow template with pre-configured nodes and edges.",
+      "x-group": "WorkflowTemplate"
+    },
+    {
+      "name": "WorkflowTemplateCategory",
+      "description": "A category that groups automation workflow templates.",
+      "x-group": "WorkflowTemplateCategory"
     }
   ],
   "x-client-unused-schemas": {
@@ -241533,6 +242109,15 @@
         "object"
       ],
       "description": "An event a person does after seeing the message, counted as \u0060goal_reached\u0060, or null"
+    },
+    "WorkflowTemplateFlow": {
+      "type": "object",
+      "description": "The workflow configuration storing nodes and edges.",
+      "readOnly": true,
+      "example": {
+        "nodes": [],
+        "edges": []
+      }
     },
     "AiAgentPayloadAnyOf1SearchFilters": {
       "type": "object",

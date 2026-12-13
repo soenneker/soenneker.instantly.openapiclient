@@ -35,10 +35,14 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             else if (parseNode.GetChildNode("info_count") is { } nullNodeInfoCount && nullNodeInfoCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) InfoCount = null;
             if (parseNode.GetChildNode("needs_attention_count") is null) { _explicitNullValueNeedsAttentionCount = default!; _explicitNullProperties?.Remove("needs_attention_count"); }
             else if (parseNode.GetChildNode("needs_attention_count") is { } nullNodeNeedsAttentionCount && nullNodeNeedsAttentionCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) NeedsAttentionCount = null;
+            if (parseNode.GetChildNode("sender_health_charge") is null) { _explicitNullValueSenderHealthCharge = default!; _explicitNullProperties?.Remove("sender_health_charge"); }
+            else if (parseNode.GetChildNode("sender_health_charge") is { } nullNodeSenderHealthCharge && nullNodeSenderHealthCharge.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SenderHealthCharge = null;
             if (parseNode.GetChildNode("started_at") is null) { _explicitNullValueStartedAt = default!; _explicitNullProperties?.Remove("started_at"); }
             else if (parseNode.GetChildNode("started_at") is { } nullNodeStartedAt && nullNodeStartedAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) StartedAt = null;
             if (parseNode.GetChildNode("status") is null) { _explicitNullValueStatus = default!; _explicitNullProperties?.Remove("status"); }
             else if (parseNode.GetChildNode("status") is { } nullNodeStatus && nullNodeStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Status = null;
+            if (parseNode.GetChildNode("target_feed_item_count") is null) { _explicitNullValueTargetFeedItemCount = default!; _explicitNullProperties?.Remove("target_feed_item_count"); }
+            else if (parseNode.GetChildNode("target_feed_item_count") is { } nullNodeTargetFeedItemCount && nullNodeTargetFeedItemCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TargetFeedItemCount = null;
             if (parseNode.GetChildNode("total_checks") is null) { _explicitNullValueTotalChecks = default!; _explicitNullProperties?.Remove("total_checks"); }
             else if (parseNode.GetChildNode("total_checks") is { } nullNodeTotalChecks && nullNodeTotalChecks.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TotalChecks = null;
         }
@@ -74,7 +78,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <summary>The failed_count property</summary>
         public double? FailedCount { get => _explicitNullValueFailedCount; set { _explicitNullValueFailedCount = value; AdditionalData?.Remove("failed_count"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("failed_count"); else _explicitNullProperties?.Remove("failed_count"); } }
         private double? _explicitNullValueFailedCount = default!;
-        /// <summary>The feed_items property</summary>
+        /// <summary>Feed items of the latest run. Per-target sender health items are left out and counted in `target_feed_item_count`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<global::Soenneker.Instantly.OpenApiClient.Models.GetDeliverabilityAgentState200ResponseRunSummaryLatestFeedItemsItem>? FeedItems { get => _explicitNullValueFeedItems; set { _explicitNullValueFeedItems = value; AdditionalData?.Remove("feed_items"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("feed_items"); else _explicitNullProperties?.Remove("feed_items"); } }
@@ -93,12 +97,25 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <summary>The needs_attention_count property</summary>
         public double? NeedsAttentionCount { get => _explicitNullValueNeedsAttentionCount; set { _explicitNullValueNeedsAttentionCount = value; AdditionalData?.Remove("needs_attention_count"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("needs_attention_count"); else _explicitNullProperties?.Remove("needs_attention_count"); } }
         private double? _explicitNullValueNeedsAttentionCount = default!;
+        /// <summary>The latest run&apos;s sender health charge: the day it billed and for how many mailboxes. Null when the run made no daily charge.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Instantly.OpenApiClient.Models.GetDeliverabilityAgentState200ResponseRunSummaryLatestSenderHealthCharge? SenderHealthCharge { get => _explicitNullValueSenderHealthCharge; set { _explicitNullValueSenderHealthCharge = value; AdditionalData?.Remove("sender_health_charge"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sender_health_charge"); else _explicitNullProperties?.Remove("sender_health_charge"); } }
+        private global::Soenneker.Instantly.OpenApiClient.Models.GetDeliverabilityAgentState200ResponseRunSummaryLatestSenderHealthCharge? _explicitNullValueSenderHealthCharge = default!;
+#nullable restore
+#else
+        public global::Soenneker.Instantly.OpenApiClient.Models.GetDeliverabilityAgentState200ResponseRunSummaryLatestSenderHealthCharge SenderHealthCharge { get => _explicitNullValueSenderHealthCharge; set { _explicitNullValueSenderHealthCharge = value; AdditionalData?.Remove("sender_health_charge"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sender_health_charge"); else _explicitNullProperties?.Remove("sender_health_charge"); } }
+        private global::Soenneker.Instantly.OpenApiClient.Models.GetDeliverabilityAgentState200ResponseRunSummaryLatestSenderHealthCharge _explicitNullValueSenderHealthCharge = default!;
+#endif
         /// <summary>The started_at property</summary>
         public DateTimeOffset? StartedAt { get => _explicitNullValueStartedAt; set { _explicitNullValueStartedAt = value; AdditionalData?.Remove("started_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("started_at"); else _explicitNullProperties?.Remove("started_at"); } }
         private DateTimeOffset? _explicitNullValueStartedAt = default!;
         /// <summary>The status property</summary>
         public global::Soenneker.Instantly.OpenApiClient.Models.GetDeliverabilityAgentState200ResponseRunSummaryLatestStatus? Status { get => _explicitNullValueStatus; set { _explicitNullValueStatus = value; AdditionalData?.Remove("status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("status"); else _explicitNullProperties?.Remove("status"); } }
         private global::Soenneker.Instantly.OpenApiClient.Models.GetDeliverabilityAgentState200ResponseRunSummaryLatestStatus? _explicitNullValueStatus = default!;
+        /// <summary>How many per-target sender health items the latest run has. List them from the feed-items endpoint with `feed_code`.</summary>
+        public double? TargetFeedItemCount { get => _explicitNullValueTargetFeedItemCount; set { _explicitNullValueTargetFeedItemCount = value; AdditionalData?.Remove("target_feed_item_count"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("target_feed_item_count"); else _explicitNullProperties?.Remove("target_feed_item_count"); } }
+        private double? _explicitNullValueTargetFeedItemCount = default!;
         /// <summary>The total_checks property</summary>
         public double? TotalChecks { get => _explicitNullValueTotalChecks; set { _explicitNullValueTotalChecks = value; AdditionalData?.Remove("total_checks"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("total_checks"); else _explicitNullProperties?.Remove("total_checks"); } }
         private double? _explicitNullValueTotalChecks = default!;
@@ -125,7 +142,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(12)
+            return new Dictionary<string, Action<IParseNode>>(14)
             {
                 { "checks", n => { Checks = n.GetCollectionOfObjectValues<global::Soenneker.Instantly.OpenApiClient.Models.GetDeliverabilityAgentState200ResponseRunSummaryLatestChecksItem>(global::Soenneker.Instantly.OpenApiClient.Models.GetDeliverabilityAgentState200ResponseRunSummaryLatestChecksItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "completed_at", n => { CompletedAt = n.GetDateTimeOffsetValue(); } },
@@ -136,8 +153,10 @@ namespace Soenneker.Instantly.OpenApiClient.Models
                 { "healthy_count", n => { HealthyCount = n.GetDoubleValue(); } },
                 { "info_count", n => { InfoCount = n.GetDoubleValue(); } },
                 { "needs_attention_count", n => { NeedsAttentionCount = n.GetDoubleValue(); } },
+                { "sender_health_charge", n => { SenderHealthCharge = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.GetDeliverabilityAgentState200ResponseRunSummaryLatestSenderHealthCharge>(global::Soenneker.Instantly.OpenApiClient.Models.GetDeliverabilityAgentState200ResponseRunSummaryLatestSenderHealthCharge.CreateFromDiscriminatorValue); } },
                 { "started_at", n => { StartedAt = n.GetDateTimeOffsetValue(); } },
                 { "status", n => { var parsed = n.GetEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.GetDeliverabilityAgentState200ResponseRunSummaryLatestStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueStatus = default; _explicitNullProperties?.Remove("status"); AdditionalData["status"] = unknown; } else { Status = parsed; AdditionalData.Remove("status"); } } },
+                { "target_feed_item_count", n => { TargetFeedItemCount = n.GetDoubleValue(); } },
                 { "total_checks", n => { TotalChecks = n.GetDoubleValue(); } },
             };
         }
@@ -157,8 +176,10 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             writer.WriteDoubleValue("healthy_count", HealthyCount);
             writer.WriteDoubleValue("info_count", InfoCount);
             writer.WriteDoubleValue("needs_attention_count", NeedsAttentionCount);
+            writer.WriteObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.GetDeliverabilityAgentState200ResponseRunSummaryLatestSenderHealthCharge>("sender_health_charge", SenderHealthCharge);
             writer.WriteDateTimeOffsetValue("started_at", StartedAt);
             writer.WriteEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.GetDeliverabilityAgentState200ResponseRunSummaryLatestStatus>("status", Status);
+            writer.WriteDoubleValue("target_feed_item_count", TargetFeedItemCount);
             writer.WriteDoubleValue("total_checks", TotalChecks);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

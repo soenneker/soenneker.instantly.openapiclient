@@ -31,6 +31,8 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             else if (parseNode.GetChildNode("paused_provider_counts") is { } nullNodePausedProviderCounts && nullNodePausedProviderCounts.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PausedProviderCounts = null;
             if (parseNode.GetChildNode("paused_self_managed_account_count") is null) { _explicitNullValuePausedSelfManagedAccountCount = default!; _explicitNullProperties?.Remove("paused_self_managed_account_count"); }
             else if (parseNode.GetChildNode("paused_self_managed_account_count") is { } nullNodePausedSelfManagedAccountCount && nullNodePausedSelfManagedAccountCount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PausedSelfManagedAccountCount = null;
+            if (parseNode.GetChildNode("skipped_held_domains") is null) { _explicitNullValueSkippedHeldDomains = default!; _explicitNullProperties?.Remove("skipped_held_domains"); }
+            else if (parseNode.GetChildNode("skipped_held_domains") is { } nullNodeSkippedHeldDomains && nullNodeSkippedHeldDomains.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SkippedHeldDomains = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -70,6 +72,16 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <summary>The paused_self_managed_account_count property</summary>
         public double? PausedSelfManagedAccountCount { get => _explicitNullValuePausedSelfManagedAccountCount; set { _explicitNullValuePausedSelfManagedAccountCount = value; AdditionalData?.Remove("paused_self_managed_account_count"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("paused_self_managed_account_count"); else _explicitNullProperties?.Remove("paused_self_managed_account_count"); } }
         private double? _explicitNullValuePausedSelfManagedAccountCount = default!;
+        /// <summary>Affected domains left unpaused because the agent is already holding them.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? SkippedHeldDomains { get => _explicitNullValueSkippedHeldDomains; set { _explicitNullValueSkippedHeldDomains = value; AdditionalData?.Remove("skipped_held_domains"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("skipped_held_domains"); else _explicitNullProperties?.Remove("skipped_held_domains"); } }
+        private List<string>? _explicitNullValueSkippedHeldDomains = default!;
+#nullable restore
+#else
+        public List<string> SkippedHeldDomains { get => _explicitNullValueSkippedHeldDomains; set { _explicitNullValueSkippedHeldDomains = value; AdditionalData?.Remove("skipped_held_domains"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("skipped_held_domains"); else _explicitNullProperties?.Remove("skipped_held_domains"); } }
+        private List<string> _explicitNullValueSkippedHeldDomains = default!;
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Instantly.OpenApiClient.Models.PauseDeliverabilityAffectedAccounts200Response"/> and sets the default values.
         /// </summary>
@@ -93,7 +105,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(7)
+            return new Dictionary<string, Action<IParseNode>>(8)
             {
                 { "affected_account_count", n => { AffectedAccountCount = n.GetDoubleValue(); } },
                 { "affected_domain_count", n => { AffectedDomainCount = n.GetDoubleValue(); } },
@@ -102,6 +114,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
                 { "paused_managed_account_count", n => { PausedManagedAccountCount = n.GetDoubleValue(); } },
                 { "paused_provider_counts", n => { PausedProviderCounts = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.PauseDeliverabilityAffectedAccounts200ResponsePausedProviderCounts>(global::Soenneker.Instantly.OpenApiClient.Models.PauseDeliverabilityAffectedAccounts200ResponsePausedProviderCounts.CreateFromDiscriminatorValue); } },
                 { "paused_self_managed_account_count", n => { PausedSelfManagedAccountCount = n.GetDoubleValue(); } },
+                { "skipped_held_domains", n => { SkippedHeldDomains = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
         }
         /// <summary>
@@ -118,6 +131,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             writer.WriteDoubleValue("paused_managed_account_count", PausedManagedAccountCount);
             writer.WriteObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.PauseDeliverabilityAffectedAccounts200ResponsePausedProviderCounts>("paused_provider_counts", PausedProviderCounts);
             writer.WriteDoubleValue("paused_self_managed_account_count", PausedSelfManagedAccountCount);
+            writer.WriteCollectionOfPrimitiveValues<string>("skipped_held_domains", SkippedHeldDomains);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

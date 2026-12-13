@@ -21,6 +21,8 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             else if (parseNode.GetChildNode("cancel_at_time") is { } nullNodeCancelAtTime && nullNodeCancelAtTime.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CancelAtTime = null;
             if (parseNode.GetChildNode("current_period_end") is null) { _explicitNullValueCurrentPeriodEnd = default!; _explicitNullProperties?.Remove("current_period_end"); }
             else if (parseNode.GetChildNode("current_period_end") is { } nullNodeCurrentPeriodEnd && nullNodeCurrentPeriodEnd.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CurrentPeriodEnd = null;
+            if (parseNode.GetChildNode("discounted_price_in_dollars") is null) { _explicitNullValueDiscountedPriceInDollars = default!; _explicitNullProperties?.Remove("discounted_price_in_dollars"); }
+            else if (parseNode.GetChildNode("discounted_price_in_dollars") is { } nullNodeDiscountedPriceInDollars && nullNodeDiscountedPriceInDollars.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DiscountedPriceInDollars = null;
             if (parseNode.GetChildNode("interval") is null) { _explicitNullValueInterval = default!; _explicitNullProperties?.Remove("interval"); }
             else if (parseNode.GetChildNode("interval") is { } nullNodeInterval && nullNodeInterval.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Interval = null;
             if (parseNode.GetChildNode("plan_type") is null) { _explicitNullValuePlanType = default!; _explicitNullProperties?.Remove("plan_type"); }
@@ -47,6 +49,9 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <summary>Unix timestamp when the current billing period ends</summary>
         public double? CurrentPeriodEnd { get => _explicitNullValueCurrentPeriodEnd; set { _explicitNullValueCurrentPeriodEnd = value; AdditionalData?.Remove("current_period_end"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("current_period_end"); else _explicitNullProperties?.Remove("current_period_end"); } }
         private double? _explicitNullValueCurrentPeriodEnd = default!;
+        /// <summary>Net unit price in dollars for the current billing period, excluding tax; null when no subscription coupon applies.</summary>
+        public double? DiscountedPriceInDollars { get => _explicitNullValueDiscountedPriceInDollars; set { _explicitNullValueDiscountedPriceInDollars = value; AdditionalData?.Remove("discounted_price_in_dollars"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("discounted_price_in_dollars"); else _explicitNullProperties?.Remove("discounted_price_in_dollars"); } }
+        private double? _explicitNullValueDiscountedPriceInDollars = default!;
         /// <summary>The billing interval of the subscription</summary>
         public global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspaceSubscriptionDetails200ResponseSubscriptionsItemInterval? Interval { get => _explicitNullValueInterval; set { _explicitNullValueInterval = value; AdditionalData?.Remove("interval"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("interval"); else _explicitNullProperties?.Remove("interval"); } }
         private global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspaceSubscriptionDetails200ResponseSubscriptionsItemInterval? _explicitNullValueInterval = default!;
@@ -108,10 +113,11 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(10)
+            return new Dictionary<string, Action<IParseNode>>(11)
             {
                 { "cancel_at_time", n => { CancelAtTime = n.GetDoubleValue(); } },
                 { "current_period_end", n => { CurrentPeriodEnd = n.GetDoubleValue(); } },
+                { "discounted_price_in_dollars", n => { DiscountedPriceInDollars = n.GetDoubleValue(); } },
                 { "interval", n => { var parsed = n.GetEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspaceSubscriptionDetails200ResponseSubscriptionsItemInterval>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueInterval = default; _explicitNullProperties?.Remove("interval"); AdditionalData["interval"] = unknown; } else { Interval = parsed; AdditionalData.Remove("interval"); } } },
                 { "plan_type", n => { var parsed = n.GetEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspaceSubscriptionDetails200ResponseSubscriptionsItemPlanType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValuePlanType = default; _explicitNullProperties?.Remove("plan_type"); AdditionalData["plan_type"] = unknown; } else { PlanType = parsed; AdditionalData.Remove("plan_type"); } } },
                 { "price_id", n => { PriceId = n.GetStringValue(); } },
@@ -131,6 +137,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDoubleValue("cancel_at_time", CancelAtTime);
             writer.WriteDoubleValue("current_period_end", CurrentPeriodEnd);
+            writer.WriteDoubleValue("discounted_price_in_dollars", DiscountedPriceInDollars);
             writer.WriteEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspaceSubscriptionDetails200ResponseSubscriptionsItemInterval>("interval", Interval);
             writer.WriteEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspaceSubscriptionDetails200ResponseSubscriptionsItemPlanType>("plan_type", PlanType);
             writer.WriteStringValue("price_id", PriceId);

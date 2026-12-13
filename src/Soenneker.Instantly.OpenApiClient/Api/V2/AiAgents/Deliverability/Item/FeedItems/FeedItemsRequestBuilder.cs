@@ -22,7 +22,7 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.AiAgents.Deliverability.Item.
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public FeedItemsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/v2/ai-agents/deliverability/{id}/feed-items{?feed_filter*,limit*,starting_after*}", pathParameters)
+        public FeedItemsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/v2/ai-agents/deliverability/{id}/feed-items{?feed_code*,feed_filter*,limit*,starting_after*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.AiAgents.Deliverability.Item.
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public FeedItemsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/v2/ai-agents/deliverability/{id}/feed-items{?feed_filter*,limit*,starting_after*}", rawUrl)
+        public FeedItemsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/v2/ai-agents/deliverability/{id}/feed-items{?feed_code*,feed_filter*,limit*,starting_after*}", rawUrl)
         {
         }
         /// <summary>
@@ -98,6 +98,16 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.AiAgents.Deliverability.Item.
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class FeedItemsRequestBuilderGetQueryParameters 
         {
+            /// <summary>Only feed items with this code.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("feed_code")]
+            public string? FeedCode { get; set; }
+#nullable restore
+#else
+            [QueryParameter("feed_code")]
+            public string FeedCode { get; set; }
+#endif
             /// <summary>Filter feed items by status.</summary>
             [QueryParameter("feed_filter")]
             public global::Soenneker.Instantly.OpenApiClient.Models.ListDeliverabilityAgentFeedItemsFeedFilterParameter? FeedFilter { get; set; }
