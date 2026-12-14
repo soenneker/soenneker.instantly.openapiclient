@@ -27,6 +27,8 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             else if (parseNode.GetChildNode("discounted_price_in_dollars") is { } nullNodeDiscountedPriceInDollars && nullNodeDiscountedPriceInDollars.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DiscountedPriceInDollars = null;
             if (parseNode.GetChildNode("interval") is null) { _explicitNullValueInterval = default!; _explicitNullProperties?.Remove("interval"); }
             else if (parseNode.GetChildNode("interval") is { } nullNodeInterval && nullNodeInterval.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Interval = null;
+            if (parseNode.GetChildNode("pause_starts_at") is null) { _explicitNullValuePauseStartsAt = default!; _explicitNullProperties?.Remove("pause_starts_at"); }
+            else if (parseNode.GetChildNode("pause_starts_at") is { } nullNodePauseStartsAt && nullNodePauseStartsAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PauseStartsAt = null;
             if (parseNode.GetChildNode("plan_name") is null) { _explicitNullValuePlanName = default!; _explicitNullProperties?.Remove("plan_name"); }
             else if (parseNode.GetChildNode("plan_name") is { } nullNodePlanName && nullNodePlanName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PlanName = null;
             if (parseNode.GetChildNode("price_in_dollars") is null) { _explicitNullValuePriceInDollars = default!; _explicitNullProperties?.Remove("price_in_dollars"); }
@@ -35,6 +37,8 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             else if (parseNode.GetChildNode("price_option_id") is { } nullNodePriceOptionId && nullNodePriceOptionId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PriceOptionId = null;
             if (parseNode.GetChildNode("product_id") is null) { _explicitNullValueProductId = default!; _explicitNullProperties?.Remove("product_id"); }
             else if (parseNode.GetChildNode("product_id") is { } nullNodeProductId && nullNodeProductId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProductId = null;
+            if (parseNode.GetChildNode("scheduled_plan_change") is null) { _explicitNullValueScheduledPlanChange = default!; _explicitNullProperties?.Remove("scheduled_plan_change"); }
+            else if (parseNode.GetChildNode("scheduled_plan_change") is { } nullNodeScheduledPlanChange && nullNodeScheduledPlanChange.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ScheduledPlanChange = null;
             if (parseNode.GetChildNode("total_credits") is null) { _explicitNullValueTotalCredits = default!; _explicitNullProperties?.Remove("total_credits"); }
             else if (parseNode.GetChildNode("total_credits") is { } nullNodeTotalCredits && nullNodeTotalCredits.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TotalCredits = null;
         }
@@ -63,6 +67,9 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         public global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseSubscriptionsCreditsInterval Interval { get => _explicitNullValueInterval; set { _explicitNullValueInterval = value; AdditionalData?.Remove("interval"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("interval"); else _explicitNullProperties?.Remove("interval"); } }
         private global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseSubscriptionsCreditsInterval _explicitNullValueInterval = default!;
 #endif
+        /// <summary>Unix timestamp when the pending subscription pause starts; omitted when no pause is pending.</summary>
+        public double? PauseStartsAt { get => _explicitNullValuePauseStartsAt; set { _explicitNullValuePauseStartsAt = value; AdditionalData?.Remove("pause_starts_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pause_starts_at"); else _explicitNullProperties?.Remove("pause_starts_at"); } }
+        private double? _explicitNullValuePauseStartsAt = default!;
         /// <summary>Instantly Credits plan name</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -96,6 +103,16 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         public global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseSubscriptionsCreditsProductId ProductId { get => _explicitNullValueProductId; set { _explicitNullValueProductId = value; AdditionalData?.Remove("product_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("product_id"); else _explicitNullProperties?.Remove("product_id"); } }
         private global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseSubscriptionsCreditsProductId _explicitNullValueProductId = default!;
 #endif
+        /// <summary>Confirmed plan change at the next renewal, or null when none is scheduled.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseSubscriptionsCreditsScheduledPlanChange? ScheduledPlanChange { get => _explicitNullValueScheduledPlanChange; set { _explicitNullValueScheduledPlanChange = value; AdditionalData?.Remove("scheduled_plan_change"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scheduled_plan_change"); else _explicitNullProperties?.Remove("scheduled_plan_change"); } }
+        private global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseSubscriptionsCreditsScheduledPlanChange? _explicitNullValueScheduledPlanChange = default!;
+#nullable restore
+#else
+        public global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseSubscriptionsCreditsScheduledPlanChange ScheduledPlanChange { get => _explicitNullValueScheduledPlanChange; set { _explicitNullValueScheduledPlanChange = value; AdditionalData?.Remove("scheduled_plan_change"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scheduled_plan_change"); else _explicitNullProperties?.Remove("scheduled_plan_change"); } }
+        private global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseSubscriptionsCreditsScheduledPlanChange _explicitNullValueScheduledPlanChange = default!;
+#endif
         /// <summary>Total Instantly Credits included in the current plan</summary>
         public double? TotalCredits { get => _explicitNullValueTotalCredits; set { _explicitNullValueTotalCredits = value; AdditionalData?.Remove("total_credits"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("total_credits"); else _explicitNullProperties?.Remove("total_credits"); } }
         private double? _explicitNullValueTotalCredits = default!;
@@ -122,17 +139,19 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(10)
+            return new Dictionary<string, Action<IParseNode>>(12)
             {
                 { "available_credits", n => { AvailableCredits = n.GetDoubleValue(); } },
                 { "cancel_at_time", n => { CancelAtTime = n.GetDoubleValue(); } },
                 { "current_period_end", n => { CurrentPeriodEnd = n.GetDoubleValue(); } },
                 { "discounted_price_in_dollars", n => { DiscountedPriceInDollars = n.GetDoubleValue(); } },
                 { "interval", n => { Interval = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseSubscriptionsCreditsInterval>(global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseSubscriptionsCreditsInterval.CreateFromDiscriminatorValue); } },
+                { "pause_starts_at", n => { PauseStartsAt = n.GetDoubleValue(); } },
                 { "plan_name", n => { PlanName = n.GetStringValue(); } },
                 { "price_in_dollars", n => { PriceInDollars = n.GetDoubleValue(); } },
                 { "price_option_id", n => { PriceOptionId = n.GetStringValue(); } },
                 { "product_id", n => { ProductId = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseSubscriptionsCreditsProductId>(global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseSubscriptionsCreditsProductId.CreateFromDiscriminatorValue); } },
+                { "scheduled_plan_change", n => { ScheduledPlanChange = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseSubscriptionsCreditsScheduledPlanChange>(global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseSubscriptionsCreditsScheduledPlanChange.CreateFromDiscriminatorValue); } },
                 { "total_credits", n => { TotalCredits = n.GetDoubleValue(); } },
             };
         }
@@ -148,10 +167,12 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             writer.WriteDoubleValue("current_period_end", CurrentPeriodEnd);
             writer.WriteDoubleValue("discounted_price_in_dollars", DiscountedPriceInDollars);
             writer.WriteObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseSubscriptionsCreditsInterval>("interval", Interval);
+            writer.WriteDoubleValue("pause_starts_at", PauseStartsAt);
             writer.WriteStringValue("plan_name", PlanName);
             writer.WriteDoubleValue("price_in_dollars", PriceInDollars);
             writer.WriteStringValue("price_option_id", PriceOptionId);
             writer.WriteObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseSubscriptionsCreditsProductId>("product_id", ProductId);
+            writer.WriteObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseSubscriptionsCreditsScheduledPlanChange>("scheduled_plan_change", ScheduledPlanChange);
             writer.WriteDoubleValue("total_credits", TotalCredits);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

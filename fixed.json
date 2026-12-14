@@ -147207,6 +147207,14 @@
             "description": "Net unit price in dollars for the current billing period, excluding tax; null when no subscription coupon applies.",
             "example": 37.6
           },
+          "pause_starts_at": {
+            "type": "number",
+            "description": "Unix timestamp when the pending subscription pause starts; omitted when no pause is pending.",
+            "example": 1800000000
+          },
+          "scheduled_plan_change": {
+            "$ref": "#/components/schemas/GetWorkspacePlanDetails200ResponseSubscriptionsOutreachScheduledPlanChange"
+          },
           "product_id": {
             "$ref": "#/components/schemas/GetWorkspacePlanDetails200ResponseSubscriptionsOutreachProductId"
           }
@@ -147264,6 +147272,14 @@
             ],
             "description": "Net unit price in dollars for the current billing period, excluding tax; null when no subscription coupon applies.",
             "example": 37.6
+          },
+          "pause_starts_at": {
+            "type": "number",
+            "description": "Unix timestamp when the pending subscription pause starts; omitted when no pause is pending.",
+            "example": 1800000000
+          },
+          "scheduled_plan_change": {
+            "$ref": "#/components/schemas/GetWorkspacePlanDetails200ResponseSubscriptionsCreditsScheduledPlanChange"
           },
           "product_id": {
             "$ref": "#/components/schemas/GetWorkspacePlanDetails200ResponseSubscriptionsCreditsProductId"
@@ -147335,6 +147351,14 @@
             "description": "Net unit price in dollars for the current billing period, excluding tax; null when no subscription coupon applies.",
             "example": 37.6
           },
+          "pause_starts_at": {
+            "type": "number",
+            "description": "Unix timestamp when the pending subscription pause starts; omitted when no pause is pending.",
+            "example": 1800000000
+          },
+          "scheduled_plan_change": {
+            "$ref": "#/components/schemas/GetWorkspacePlanDetails200ResponseSubscriptionsBundleScheduledPlanChange"
+          },
           "product_id": {
             "$ref": "#/components/schemas/GetWorkspacePlanDetails200ResponseSubscriptionsBundleProductId"
           }
@@ -147381,6 +147405,14 @@
             ],
             "description": "Net unit price in dollars for the current billing period, excluding tax; null when no subscription coupon applies.",
             "example": 37.6
+          },
+          "pause_starts_at": {
+            "type": "number",
+            "description": "Unix timestamp when the pending subscription pause starts; omitted when no pause is pending.",
+            "example": 1800000000
+          },
+          "scheduled_plan_change": {
+            "$ref": "#/components/schemas/GetWorkspacePlanDetails200ResponseSubscriptionsCrmScheduledPlanChange"
           },
           "product_id": {
             "type": [
@@ -147447,6 +147479,14 @@
             "description": "Net unit price in dollars for the current billing period, excluding tax; null when no subscription coupon applies.",
             "example": 37.6
           },
+          "pause_starts_at": {
+            "type": "number",
+            "description": "Unix timestamp when the pending subscription pause starts; omitted when no pause is pending.",
+            "example": 1800000000
+          },
+          "scheduled_plan_change": {
+            "$ref": "#/components/schemas/GetWorkspacePlanDetails200ResponseSubscriptionsWebsiteVisitorsScheduledPlanChange"
+          },
           "product_id": {
             "type": [
               "null",
@@ -147511,6 +147551,14 @@
             ],
             "description": "Net unit price in dollars for the current billing period, excluding tax; null when no subscription coupon applies.",
             "example": 37.6
+          },
+          "pause_starts_at": {
+            "type": "number",
+            "description": "Unix timestamp when the pending subscription pause starts; omitted when no pause is pending.",
+            "example": 1800000000
+          },
+          "scheduled_plan_change": {
+            "$ref": "#/components/schemas/GetWorkspacePlanDetails200ResponseSubscriptionsInboxPlacementScheduledPlanChange"
           },
           "product_id": {
             "type": [
@@ -156169,6 +156217,384 @@
           }
         },
         "description": "Breakdown of unavailable accounts by reason"
+      },
+      "GetWorkspacePlanDetails200ResponseSubscriptionsOutreachScheduledPlanChange": {
+        "required": [
+          "product_id",
+          "plan_name",
+          "effective_at"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "subscription_id": {
+            "examples": [
+              "sub_example"
+            ],
+            "type": "string",
+            "description": "Stripe subscription reference used to undo this scheduled change.",
+            "example": "sub_example"
+          },
+          "schedule_id": {
+            "examples": [
+              "sub_sched_example"
+            ],
+            "type": "string",
+            "description": "Stripe schedule reference used to identify the exact change to undo.",
+            "example": "sub_sched_example"
+          },
+          "target_price_id": {
+            "examples": [
+              "price_example"
+            ],
+            "type": "string",
+            "description": "Stripe price reference used to verify the scheduled target before undoing it.",
+            "example": "price_example"
+          },
+          "product_id": {
+            "examples": [
+              "pid_g_v2"
+            ],
+            "type": "string",
+            "example": "pid_g_v2"
+          },
+          "plan_name": {
+            "examples": [
+              "Growth"
+            ],
+            "type": "string",
+            "example": "Growth"
+          },
+          "interval": {
+            "$ref": "#/components/schemas/GetWorkspacePlanDetails200ResponseSubscriptionsOutreachScheduledPlanChangeInterval"
+          },
+          "effective_at": {
+            "examples": [
+              1800000000
+            ],
+            "type": "number",
+            "description": "Unix timestamp when the new plan starts.",
+            "example": 1800000000
+          }
+        },
+        "description": "Confirmed plan change at the next renewal, or null when none is scheduled."
+      },
+      "GetWorkspacePlanDetails200ResponseSubscriptionsCreditsScheduledPlanChange": {
+        "required": [
+          "product_id",
+          "plan_name",
+          "effective_at"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "subscription_id": {
+            "examples": [
+              "sub_example"
+            ],
+            "type": "string",
+            "description": "Stripe subscription reference used to undo this scheduled change.",
+            "example": "sub_example"
+          },
+          "schedule_id": {
+            "examples": [
+              "sub_sched_example"
+            ],
+            "type": "string",
+            "description": "Stripe schedule reference used to identify the exact change to undo.",
+            "example": "sub_sched_example"
+          },
+          "target_price_id": {
+            "examples": [
+              "price_example"
+            ],
+            "type": "string",
+            "description": "Stripe price reference used to verify the scheduled target before undoing it.",
+            "example": "price_example"
+          },
+          "product_id": {
+            "examples": [
+              "pid_g_v2"
+            ],
+            "type": "string",
+            "example": "pid_g_v2"
+          },
+          "plan_name": {
+            "examples": [
+              "Growth"
+            ],
+            "type": "string",
+            "example": "Growth"
+          },
+          "interval": {
+            "$ref": "#/components/schemas/GetWorkspacePlanDetails200ResponseSubscriptionsCreditsScheduledPlanChangeInterval"
+          },
+          "effective_at": {
+            "examples": [
+              1800000000
+            ],
+            "type": "number",
+            "description": "Unix timestamp when the new plan starts.",
+            "example": 1800000000
+          }
+        },
+        "description": "Confirmed plan change at the next renewal, or null when none is scheduled."
+      },
+      "GetWorkspacePlanDetails200ResponseSubscriptionsBundleScheduledPlanChange": {
+        "required": [
+          "product_id",
+          "plan_name",
+          "effective_at"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "subscription_id": {
+            "examples": [
+              "sub_example"
+            ],
+            "type": "string",
+            "description": "Stripe subscription reference used to undo this scheduled change.",
+            "example": "sub_example"
+          },
+          "schedule_id": {
+            "examples": [
+              "sub_sched_example"
+            ],
+            "type": "string",
+            "description": "Stripe schedule reference used to identify the exact change to undo.",
+            "example": "sub_sched_example"
+          },
+          "target_price_id": {
+            "examples": [
+              "price_example"
+            ],
+            "type": "string",
+            "description": "Stripe price reference used to verify the scheduled target before undoing it.",
+            "example": "price_example"
+          },
+          "product_id": {
+            "examples": [
+              "pid_g_v2"
+            ],
+            "type": "string",
+            "example": "pid_g_v2"
+          },
+          "plan_name": {
+            "examples": [
+              "Growth"
+            ],
+            "type": "string",
+            "example": "Growth"
+          },
+          "interval": {
+            "$ref": "#/components/schemas/GetWorkspacePlanDetails200ResponseSubscriptionsBundleScheduledPlanChangeInterval"
+          },
+          "effective_at": {
+            "examples": [
+              1800000000
+            ],
+            "type": "number",
+            "description": "Unix timestamp when the new plan starts.",
+            "example": 1800000000
+          }
+        },
+        "description": "Confirmed plan change at the next renewal, or null when none is scheduled."
+      },
+      "GetWorkspacePlanDetails200ResponseSubscriptionsCrmScheduledPlanChange": {
+        "required": [
+          "product_id",
+          "plan_name",
+          "effective_at"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "subscription_id": {
+            "examples": [
+              "sub_example"
+            ],
+            "type": "string",
+            "description": "Stripe subscription reference used to undo this scheduled change.",
+            "example": "sub_example"
+          },
+          "schedule_id": {
+            "examples": [
+              "sub_sched_example"
+            ],
+            "type": "string",
+            "description": "Stripe schedule reference used to identify the exact change to undo.",
+            "example": "sub_sched_example"
+          },
+          "target_price_id": {
+            "examples": [
+              "price_example"
+            ],
+            "type": "string",
+            "description": "Stripe price reference used to verify the scheduled target before undoing it.",
+            "example": "price_example"
+          },
+          "product_id": {
+            "examples": [
+              "pid_g_v2"
+            ],
+            "type": "string",
+            "example": "pid_g_v2"
+          },
+          "plan_name": {
+            "examples": [
+              "Growth"
+            ],
+            "type": "string",
+            "example": "Growth"
+          },
+          "interval": {
+            "$ref": "#/components/schemas/GetWorkspacePlanDetails200ResponseSubscriptionsCrmScheduledPlanChangeInterval"
+          },
+          "effective_at": {
+            "examples": [
+              1800000000
+            ],
+            "type": "number",
+            "description": "Unix timestamp when the new plan starts.",
+            "example": 1800000000
+          }
+        },
+        "description": "Confirmed plan change at the next renewal, or null when none is scheduled."
+      },
+      "GetWorkspacePlanDetails200ResponseSubscriptionsWebsiteVisitorsScheduledPlanChange": {
+        "required": [
+          "product_id",
+          "plan_name",
+          "effective_at"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "subscription_id": {
+            "examples": [
+              "sub_example"
+            ],
+            "type": "string",
+            "description": "Stripe subscription reference used to undo this scheduled change.",
+            "example": "sub_example"
+          },
+          "schedule_id": {
+            "examples": [
+              "sub_sched_example"
+            ],
+            "type": "string",
+            "description": "Stripe schedule reference used to identify the exact change to undo.",
+            "example": "sub_sched_example"
+          },
+          "target_price_id": {
+            "examples": [
+              "price_example"
+            ],
+            "type": "string",
+            "description": "Stripe price reference used to verify the scheduled target before undoing it.",
+            "example": "price_example"
+          },
+          "product_id": {
+            "examples": [
+              "pid_g_v2"
+            ],
+            "type": "string",
+            "example": "pid_g_v2"
+          },
+          "plan_name": {
+            "examples": [
+              "Growth"
+            ],
+            "type": "string",
+            "example": "Growth"
+          },
+          "interval": {
+            "$ref": "#/components/schemas/GetWorkspacePlanDetails200ResponseSubscriptionsWebsiteVisitorsScheduledPlanChangeInterval"
+          },
+          "effective_at": {
+            "examples": [
+              1800000000
+            ],
+            "type": "number",
+            "description": "Unix timestamp when the new plan starts.",
+            "example": 1800000000
+          }
+        },
+        "description": "Confirmed plan change at the next renewal, or null when none is scheduled."
+      },
+      "GetWorkspacePlanDetails200ResponseSubscriptionsInboxPlacementScheduledPlanChange": {
+        "required": [
+          "product_id",
+          "plan_name",
+          "effective_at"
+        ],
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "subscription_id": {
+            "examples": [
+              "sub_example"
+            ],
+            "type": "string",
+            "description": "Stripe subscription reference used to undo this scheduled change.",
+            "example": "sub_example"
+          },
+          "schedule_id": {
+            "examples": [
+              "sub_sched_example"
+            ],
+            "type": "string",
+            "description": "Stripe schedule reference used to identify the exact change to undo.",
+            "example": "sub_sched_example"
+          },
+          "target_price_id": {
+            "examples": [
+              "price_example"
+            ],
+            "type": "string",
+            "description": "Stripe price reference used to verify the scheduled target before undoing it.",
+            "example": "price_example"
+          },
+          "product_id": {
+            "examples": [
+              "pid_g_v2"
+            ],
+            "type": "string",
+            "example": "pid_g_v2"
+          },
+          "plan_name": {
+            "examples": [
+              "Growth"
+            ],
+            "type": "string",
+            "example": "Growth"
+          },
+          "interval": {
+            "$ref": "#/components/schemas/GetWorkspacePlanDetails200ResponseSubscriptionsInboxPlacementScheduledPlanChangeInterval"
+          },
+          "effective_at": {
+            "examples": [
+              1800000000
+            ],
+            "type": "number",
+            "description": "Unix timestamp when the new plan starts.",
+            "example": 1800000000
+          }
+        },
+        "description": "Confirmed plan change at the next renewal, or null when none is scheduled."
       },
       "GetWorkspacePlanDetails200ResponseAddonsOutreachMonthlyPricingTiersItem": {
         "type": "object",
@@ -235266,6 +235692,282 @@
             }
           ]
         }
+      },
+      "GetWorkspacePlanDetails200ResponseSubscriptionsOutreachScheduledPlanChangeInterval": {
+        "examples": [
+          "month"
+        ],
+        "example": "month",
+        "anyOf": [
+          {
+            "examples": [
+              "month"
+            ],
+            "enum": [
+              "day",
+              "week",
+              "month",
+              "year"
+            ],
+            "type": "string",
+            "example": "month",
+            "x-ms-enum": {
+              "name": "GetWorkspacePlanDetails200ResponseSubscriptionsOutreachScheduledPlanChangeInterval",
+              "modelAsString": false,
+              "values": [
+                {
+                  "value": "day",
+                  "name": "Day"
+                },
+                {
+                  "value": "week",
+                  "name": "Week"
+                },
+                {
+                  "value": "month",
+                  "name": "Month"
+                },
+                {
+                  "value": "year",
+                  "name": "Year"
+                }
+              ]
+            }
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "GetWorkspacePlanDetails200ResponseSubscriptionsCreditsScheduledPlanChangeInterval": {
+        "examples": [
+          "month"
+        ],
+        "example": "month",
+        "anyOf": [
+          {
+            "examples": [
+              "month"
+            ],
+            "enum": [
+              "day",
+              "week",
+              "month",
+              "year"
+            ],
+            "type": "string",
+            "example": "month",
+            "x-ms-enum": {
+              "name": "GetWorkspacePlanDetails200ResponseSubscriptionsCreditsScheduledPlanChangeInterval",
+              "modelAsString": false,
+              "values": [
+                {
+                  "value": "day",
+                  "name": "Day"
+                },
+                {
+                  "value": "week",
+                  "name": "Week"
+                },
+                {
+                  "value": "month",
+                  "name": "Month"
+                },
+                {
+                  "value": "year",
+                  "name": "Year"
+                }
+              ]
+            }
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "GetWorkspacePlanDetails200ResponseSubscriptionsBundleScheduledPlanChangeInterval": {
+        "examples": [
+          "month"
+        ],
+        "example": "month",
+        "anyOf": [
+          {
+            "examples": [
+              "month"
+            ],
+            "enum": [
+              "day",
+              "week",
+              "month",
+              "year"
+            ],
+            "type": "string",
+            "example": "month",
+            "x-ms-enum": {
+              "name": "GetWorkspacePlanDetails200ResponseSubscriptionsBundleScheduledPlanChangeInterval",
+              "modelAsString": false,
+              "values": [
+                {
+                  "value": "day",
+                  "name": "Day"
+                },
+                {
+                  "value": "week",
+                  "name": "Week"
+                },
+                {
+                  "value": "month",
+                  "name": "Month"
+                },
+                {
+                  "value": "year",
+                  "name": "Year"
+                }
+              ]
+            }
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "GetWorkspacePlanDetails200ResponseSubscriptionsCrmScheduledPlanChangeInterval": {
+        "examples": [
+          "month"
+        ],
+        "example": "month",
+        "anyOf": [
+          {
+            "examples": [
+              "month"
+            ],
+            "enum": [
+              "day",
+              "week",
+              "month",
+              "year"
+            ],
+            "type": "string",
+            "example": "month",
+            "x-ms-enum": {
+              "name": "GetWorkspacePlanDetails200ResponseSubscriptionsCrmScheduledPlanChangeInterval",
+              "modelAsString": false,
+              "values": [
+                {
+                  "value": "day",
+                  "name": "Day"
+                },
+                {
+                  "value": "week",
+                  "name": "Week"
+                },
+                {
+                  "value": "month",
+                  "name": "Month"
+                },
+                {
+                  "value": "year",
+                  "name": "Year"
+                }
+              ]
+            }
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "GetWorkspacePlanDetails200ResponseSubscriptionsWebsiteVisitorsScheduledPlanChangeInterval": {
+        "examples": [
+          "month"
+        ],
+        "example": "month",
+        "anyOf": [
+          {
+            "examples": [
+              "month"
+            ],
+            "enum": [
+              "day",
+              "week",
+              "month",
+              "year"
+            ],
+            "type": "string",
+            "example": "month",
+            "x-ms-enum": {
+              "name": "GetWorkspacePlanDetails200ResponseSubscriptionsWebsiteVisitorsScheduledPlanChangeInterval",
+              "modelAsString": false,
+              "values": [
+                {
+                  "value": "day",
+                  "name": "Day"
+                },
+                {
+                  "value": "week",
+                  "name": "Week"
+                },
+                {
+                  "value": "month",
+                  "name": "Month"
+                },
+                {
+                  "value": "year",
+                  "name": "Year"
+                }
+              ]
+            }
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "GetWorkspacePlanDetails200ResponseSubscriptionsInboxPlacementScheduledPlanChangeInterval": {
+        "examples": [
+          "month"
+        ],
+        "example": "month",
+        "anyOf": [
+          {
+            "examples": [
+              "month"
+            ],
+            "enum": [
+              "day",
+              "week",
+              "month",
+              "year"
+            ],
+            "type": "string",
+            "example": "month",
+            "x-ms-enum": {
+              "name": "GetWorkspacePlanDetails200ResponseSubscriptionsInboxPlacementScheduledPlanChangeInterval",
+              "modelAsString": false,
+              "values": [
+                {
+                  "value": "day",
+                  "name": "Day"
+                },
+                {
+                  "value": "week",
+                  "name": "Week"
+                },
+                {
+                  "value": "month",
+                  "name": "Month"
+                },
+                {
+                  "value": "year",
+                  "name": "Year"
+                }
+              ]
+            }
+          },
+          {
+            "type": "null"
+          }
+        ]
       },
       "GetDeliverabilityAgentState200ResponseCurrentActivityActiveSubMessagesItemStatus": {
         "examples": [

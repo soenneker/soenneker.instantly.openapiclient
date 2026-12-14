@@ -66624,6 +66624,88 @@
                               "description": "Net unit price in dollars for the current billing period, excluding tax; null when no subscription coupon applies.",
                               "example": 37.6
                             },
+                            "pause_starts_at": {
+                              "type": "number",
+                              "description": "Unix timestamp when the pending subscription pause starts; omitted when no pause is pending.",
+                              "example": 1800000000
+                            },
+                            "scheduled_plan_change": {
+                              "type": [
+                                "null",
+                                "object"
+                              ],
+                              "description": "Confirmed plan change at the next renewal, or null when none is scheduled.",
+                              "properties": {
+                                "subscription_id": {
+                                  "type": "string",
+                                  "examples": [
+                                    "sub_example"
+                                  ],
+                                  "description": "Stripe subscription reference used to undo this scheduled change.",
+                                  "example": "sub_example"
+                                },
+                                "schedule_id": {
+                                  "type": "string",
+                                  "examples": [
+                                    "sub_sched_example"
+                                  ],
+                                  "description": "Stripe schedule reference used to identify the exact change to undo.",
+                                  "example": "sub_sched_example"
+                                },
+                                "target_price_id": {
+                                  "type": "string",
+                                  "examples": [
+                                    "price_example"
+                                  ],
+                                  "description": "Stripe price reference used to verify the scheduled target before undoing it.",
+                                  "example": "price_example"
+                                },
+                                "product_id": {
+                                  "type": "string",
+                                  "examples": [
+                                    "pid_g_v2"
+                                  ],
+                                  "example": "pid_g_v2"
+                                },
+                                "plan_name": {
+                                  "type": "string",
+                                  "examples": [
+                                    "Growth"
+                                  ],
+                                  "example": "Growth"
+                                },
+                                "interval": {
+                                  "type": [
+                                    "null",
+                                    "string"
+                                  ],
+                                  "enum": [
+                                    "day",
+                                    "week",
+                                    "month",
+                                    "year",
+                                    null
+                                  ],
+                                  "examples": [
+                                    "month"
+                                  ],
+                                  "example": "month"
+                                },
+                                "effective_at": {
+                                  "type": "number",
+                                  "examples": [
+                                    1800000000
+                                  ],
+                                  "description": "Unix timestamp when the new plan starts.",
+                                  "example": 1800000000
+                                }
+                              },
+                              "required": [
+                                "product_id",
+                                "plan_name",
+                                "effective_at"
+                              ]
+                            },
                             "product_id": {
                               "type": [
                                 "null",
@@ -66768,6 +66850,88 @@
                               "description": "Net unit price in dollars for the current billing period, excluding tax; null when no subscription coupon applies.",
                               "example": 37.6
                             },
+                            "pause_starts_at": {
+                              "type": "number",
+                              "description": "Unix timestamp when the pending subscription pause starts; omitted when no pause is pending.",
+                              "example": 1800000000
+                            },
+                            "scheduled_plan_change": {
+                              "type": [
+                                "null",
+                                "object"
+                              ],
+                              "description": "Confirmed plan change at the next renewal, or null when none is scheduled.",
+                              "properties": {
+                                "subscription_id": {
+                                  "type": "string",
+                                  "examples": [
+                                    "sub_example"
+                                  ],
+                                  "description": "Stripe subscription reference used to undo this scheduled change.",
+                                  "example": "sub_example"
+                                },
+                                "schedule_id": {
+                                  "type": "string",
+                                  "examples": [
+                                    "sub_sched_example"
+                                  ],
+                                  "description": "Stripe schedule reference used to identify the exact change to undo.",
+                                  "example": "sub_sched_example"
+                                },
+                                "target_price_id": {
+                                  "type": "string",
+                                  "examples": [
+                                    "price_example"
+                                  ],
+                                  "description": "Stripe price reference used to verify the scheduled target before undoing it.",
+                                  "example": "price_example"
+                                },
+                                "product_id": {
+                                  "type": "string",
+                                  "examples": [
+                                    "pid_g_v2"
+                                  ],
+                                  "example": "pid_g_v2"
+                                },
+                                "plan_name": {
+                                  "type": "string",
+                                  "examples": [
+                                    "Growth"
+                                  ],
+                                  "example": "Growth"
+                                },
+                                "interval": {
+                                  "type": [
+                                    "null",
+                                    "string"
+                                  ],
+                                  "enum": [
+                                    "day",
+                                    "week",
+                                    "month",
+                                    "year",
+                                    null
+                                  ],
+                                  "examples": [
+                                    "month"
+                                  ],
+                                  "example": "month"
+                                },
+                                "effective_at": {
+                                  "type": "number",
+                                  "examples": [
+                                    1800000000
+                                  ],
+                                  "description": "Unix timestamp when the new plan starts.",
+                                  "example": 1800000000
+                                }
+                              },
+                              "required": [
+                                "product_id",
+                                "plan_name",
+                                "effective_at"
+                              ]
+                            },
                             "product_id": {
                               "type": [
                                 "null",
@@ -66865,6 +67029,88 @@
                               "description": "Net unit price in dollars for the current billing period, excluding tax; null when no subscription coupon applies.",
                               "example": 37.6
                             },
+                            "pause_starts_at": {
+                              "type": "number",
+                              "description": "Unix timestamp when the pending subscription pause starts; omitted when no pause is pending.",
+                              "example": 1800000000
+                            },
+                            "scheduled_plan_change": {
+                              "type": [
+                                "null",
+                                "object"
+                              ],
+                              "description": "Confirmed plan change at the next renewal, or null when none is scheduled.",
+                              "properties": {
+                                "subscription_id": {
+                                  "type": "string",
+                                  "examples": [
+                                    "sub_example"
+                                  ],
+                                  "description": "Stripe subscription reference used to undo this scheduled change.",
+                                  "example": "sub_example"
+                                },
+                                "schedule_id": {
+                                  "type": "string",
+                                  "examples": [
+                                    "sub_sched_example"
+                                  ],
+                                  "description": "Stripe schedule reference used to identify the exact change to undo.",
+                                  "example": "sub_sched_example"
+                                },
+                                "target_price_id": {
+                                  "type": "string",
+                                  "examples": [
+                                    "price_example"
+                                  ],
+                                  "description": "Stripe price reference used to verify the scheduled target before undoing it.",
+                                  "example": "price_example"
+                                },
+                                "product_id": {
+                                  "type": "string",
+                                  "examples": [
+                                    "pid_g_v2"
+                                  ],
+                                  "example": "pid_g_v2"
+                                },
+                                "plan_name": {
+                                  "type": "string",
+                                  "examples": [
+                                    "Growth"
+                                  ],
+                                  "example": "Growth"
+                                },
+                                "interval": {
+                                  "type": [
+                                    "null",
+                                    "string"
+                                  ],
+                                  "enum": [
+                                    "day",
+                                    "week",
+                                    "month",
+                                    "year",
+                                    null
+                                  ],
+                                  "examples": [
+                                    "month"
+                                  ],
+                                  "example": "month"
+                                },
+                                "effective_at": {
+                                  "type": "number",
+                                  "examples": [
+                                    1800000000
+                                  ],
+                                  "description": "Unix timestamp when the new plan starts.",
+                                  "example": 1800000000
+                                }
+                              },
+                              "required": [
+                                "product_id",
+                                "plan_name",
+                                "effective_at"
+                              ]
+                            },
                             "product_id": {
                               "type": [
                                 "null",
@@ -66934,6 +67180,88 @@
                               ],
                               "description": "Net unit price in dollars for the current billing period, excluding tax; null when no subscription coupon applies.",
                               "example": 37.6
+                            },
+                            "pause_starts_at": {
+                              "type": "number",
+                              "description": "Unix timestamp when the pending subscription pause starts; omitted when no pause is pending.",
+                              "example": 1800000000
+                            },
+                            "scheduled_plan_change": {
+                              "type": [
+                                "null",
+                                "object"
+                              ],
+                              "description": "Confirmed plan change at the next renewal, or null when none is scheduled.",
+                              "properties": {
+                                "subscription_id": {
+                                  "type": "string",
+                                  "examples": [
+                                    "sub_example"
+                                  ],
+                                  "description": "Stripe subscription reference used to undo this scheduled change.",
+                                  "example": "sub_example"
+                                },
+                                "schedule_id": {
+                                  "type": "string",
+                                  "examples": [
+                                    "sub_sched_example"
+                                  ],
+                                  "description": "Stripe schedule reference used to identify the exact change to undo.",
+                                  "example": "sub_sched_example"
+                                },
+                                "target_price_id": {
+                                  "type": "string",
+                                  "examples": [
+                                    "price_example"
+                                  ],
+                                  "description": "Stripe price reference used to verify the scheduled target before undoing it.",
+                                  "example": "price_example"
+                                },
+                                "product_id": {
+                                  "type": "string",
+                                  "examples": [
+                                    "pid_g_v2"
+                                  ],
+                                  "example": "pid_g_v2"
+                                },
+                                "plan_name": {
+                                  "type": "string",
+                                  "examples": [
+                                    "Growth"
+                                  ],
+                                  "example": "Growth"
+                                },
+                                "interval": {
+                                  "type": [
+                                    "null",
+                                    "string"
+                                  ],
+                                  "enum": [
+                                    "day",
+                                    "week",
+                                    "month",
+                                    "year",
+                                    null
+                                  ],
+                                  "examples": [
+                                    "month"
+                                  ],
+                                  "example": "month"
+                                },
+                                "effective_at": {
+                                  "type": "number",
+                                  "examples": [
+                                    1800000000
+                                  ],
+                                  "description": "Unix timestamp when the new plan starts.",
+                                  "example": 1800000000
+                                }
+                              },
+                              "required": [
+                                "product_id",
+                                "plan_name",
+                                "effective_at"
+                              ]
                             },
                             "product_id": {
                               "type": [
@@ -67011,6 +67339,88 @@
                               "description": "Net unit price in dollars for the current billing period, excluding tax; null when no subscription coupon applies.",
                               "example": 37.6
                             },
+                            "pause_starts_at": {
+                              "type": "number",
+                              "description": "Unix timestamp when the pending subscription pause starts; omitted when no pause is pending.",
+                              "example": 1800000000
+                            },
+                            "scheduled_plan_change": {
+                              "type": [
+                                "null",
+                                "object"
+                              ],
+                              "description": "Confirmed plan change at the next renewal, or null when none is scheduled.",
+                              "properties": {
+                                "subscription_id": {
+                                  "type": "string",
+                                  "examples": [
+                                    "sub_example"
+                                  ],
+                                  "description": "Stripe subscription reference used to undo this scheduled change.",
+                                  "example": "sub_example"
+                                },
+                                "schedule_id": {
+                                  "type": "string",
+                                  "examples": [
+                                    "sub_sched_example"
+                                  ],
+                                  "description": "Stripe schedule reference used to identify the exact change to undo.",
+                                  "example": "sub_sched_example"
+                                },
+                                "target_price_id": {
+                                  "type": "string",
+                                  "examples": [
+                                    "price_example"
+                                  ],
+                                  "description": "Stripe price reference used to verify the scheduled target before undoing it.",
+                                  "example": "price_example"
+                                },
+                                "product_id": {
+                                  "type": "string",
+                                  "examples": [
+                                    "pid_g_v2"
+                                  ],
+                                  "example": "pid_g_v2"
+                                },
+                                "plan_name": {
+                                  "type": "string",
+                                  "examples": [
+                                    "Growth"
+                                  ],
+                                  "example": "Growth"
+                                },
+                                "interval": {
+                                  "type": [
+                                    "null",
+                                    "string"
+                                  ],
+                                  "enum": [
+                                    "day",
+                                    "week",
+                                    "month",
+                                    "year",
+                                    null
+                                  ],
+                                  "examples": [
+                                    "month"
+                                  ],
+                                  "example": "month"
+                                },
+                                "effective_at": {
+                                  "type": "number",
+                                  "examples": [
+                                    1800000000
+                                  ],
+                                  "description": "Unix timestamp when the new plan starts.",
+                                  "example": 1800000000
+                                }
+                              },
+                              "required": [
+                                "product_id",
+                                "plan_name",
+                                "effective_at"
+                              ]
+                            },
                             "product_id": {
                               "type": [
                                 "null",
@@ -67086,6 +67496,88 @@
                               ],
                               "description": "Net unit price in dollars for the current billing period, excluding tax; null when no subscription coupon applies.",
                               "example": 37.6
+                            },
+                            "pause_starts_at": {
+                              "type": "number",
+                              "description": "Unix timestamp when the pending subscription pause starts; omitted when no pause is pending.",
+                              "example": 1800000000
+                            },
+                            "scheduled_plan_change": {
+                              "type": [
+                                "null",
+                                "object"
+                              ],
+                              "description": "Confirmed plan change at the next renewal, or null when none is scheduled.",
+                              "properties": {
+                                "subscription_id": {
+                                  "type": "string",
+                                  "examples": [
+                                    "sub_example"
+                                  ],
+                                  "description": "Stripe subscription reference used to undo this scheduled change.",
+                                  "example": "sub_example"
+                                },
+                                "schedule_id": {
+                                  "type": "string",
+                                  "examples": [
+                                    "sub_sched_example"
+                                  ],
+                                  "description": "Stripe schedule reference used to identify the exact change to undo.",
+                                  "example": "sub_sched_example"
+                                },
+                                "target_price_id": {
+                                  "type": "string",
+                                  "examples": [
+                                    "price_example"
+                                  ],
+                                  "description": "Stripe price reference used to verify the scheduled target before undoing it.",
+                                  "example": "price_example"
+                                },
+                                "product_id": {
+                                  "type": "string",
+                                  "examples": [
+                                    "pid_g_v2"
+                                  ],
+                                  "example": "pid_g_v2"
+                                },
+                                "plan_name": {
+                                  "type": "string",
+                                  "examples": [
+                                    "Growth"
+                                  ],
+                                  "example": "Growth"
+                                },
+                                "interval": {
+                                  "type": [
+                                    "null",
+                                    "string"
+                                  ],
+                                  "enum": [
+                                    "day",
+                                    "week",
+                                    "month",
+                                    "year",
+                                    null
+                                  ],
+                                  "examples": [
+                                    "month"
+                                  ],
+                                  "example": "month"
+                                },
+                                "effective_at": {
+                                  "type": "number",
+                                  "examples": [
+                                    1800000000
+                                  ],
+                                  "description": "Unix timestamp when the new plan starts.",
+                                  "example": 1800000000
+                                }
+                              },
+                              "required": [
+                                "product_id",
+                                "plan_name",
+                                "effective_at"
+                              ]
                             },
                             "product_id": {
                               "type": [

@@ -29,6 +29,8 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             else if (parseNode.GetChildNode("included_with_crm") is { } nullNodeIncludedWithCrm && nullNodeIncludedWithCrm.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IncludedWithCrm = null;
             if (parseNode.GetChildNode("interval") is null) { _explicitNullValueInterval = default!; _explicitNullProperties?.Remove("interval"); }
             else if (parseNode.GetChildNode("interval") is { } nullNodeInterval && nullNodeInterval.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Interval = null;
+            if (parseNode.GetChildNode("pause_starts_at") is null) { _explicitNullValuePauseStartsAt = default!; _explicitNullProperties?.Remove("pause_starts_at"); }
+            else if (parseNode.GetChildNode("pause_starts_at") is { } nullNodePauseStartsAt && nullNodePauseStartsAt.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PauseStartsAt = null;
             if (parseNode.GetChildNode("plan_limit") is null) { _explicitNullValuePlanLimit = default!; _explicitNullProperties?.Remove("plan_limit"); }
             else if (parseNode.GetChildNode("plan_limit") is { } nullNodePlanLimit && nullNodePlanLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PlanLimit = null;
             if (parseNode.GetChildNode("plan_name") is null) { _explicitNullValuePlanName = default!; _explicitNullProperties?.Remove("plan_name"); }
@@ -37,6 +39,8 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             else if (parseNode.GetChildNode("price_in_dollars") is { } nullNodePriceInDollars && nullNodePriceInDollars.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PriceInDollars = null;
             if (parseNode.GetChildNode("product_id") is null) { _explicitNullValueProductId = default!; _explicitNullProperties?.Remove("product_id"); }
             else if (parseNode.GetChildNode("product_id") is { } nullNodeProductId && nullNodeProductId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProductId = null;
+            if (parseNode.GetChildNode("scheduled_plan_change") is null) { _explicitNullValueScheduledPlanChange = default!; _explicitNullProperties?.Remove("scheduled_plan_change"); }
+            else if (parseNode.GetChildNode("scheduled_plan_change") is { } nullNodeScheduledPlanChange && nullNodeScheduledPlanChange.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ScheduledPlanChange = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -66,6 +70,9 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         public global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseSubscriptionsInboxPlacementInterval Interval { get => _explicitNullValueInterval; set { _explicitNullValueInterval = value; AdditionalData?.Remove("interval"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("interval"); else _explicitNullProperties?.Remove("interval"); } }
         private global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseSubscriptionsInboxPlacementInterval _explicitNullValueInterval = default!;
 #endif
+        /// <summary>Unix timestamp when the pending subscription pause starts; omitted when no pause is pending.</summary>
+        public double? PauseStartsAt { get => _explicitNullValuePauseStartsAt; set { _explicitNullValuePauseStartsAt = value; AdditionalData?.Remove("pause_starts_at"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("pause_starts_at"); else _explicitNullProperties?.Remove("pause_starts_at"); } }
+        private double? _explicitNullValuePauseStartsAt = default!;
         /// <summary>The plan_limit property</summary>
         public double? PlanLimit { get => _explicitNullValuePlanLimit; set { _explicitNullValuePlanLimit = value; AdditionalData?.Remove("plan_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("plan_limit"); else _explicitNullProperties?.Remove("plan_limit"); } }
         private double? _explicitNullValuePlanLimit = default!;
@@ -92,6 +99,16 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         public string ProductId { get => _explicitNullValueProductId; set { _explicitNullValueProductId = value; AdditionalData?.Remove("product_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("product_id"); else _explicitNullProperties?.Remove("product_id"); } }
         private string _explicitNullValueProductId = default!;
 #endif
+        /// <summary>Confirmed plan change at the next renewal, or null when none is scheduled.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseSubscriptionsInboxPlacementScheduledPlanChange? ScheduledPlanChange { get => _explicitNullValueScheduledPlanChange; set { _explicitNullValueScheduledPlanChange = value; AdditionalData?.Remove("scheduled_plan_change"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scheduled_plan_change"); else _explicitNullProperties?.Remove("scheduled_plan_change"); } }
+        private global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseSubscriptionsInboxPlacementScheduledPlanChange? _explicitNullValueScheduledPlanChange = default!;
+#nullable restore
+#else
+        public global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseSubscriptionsInboxPlacementScheduledPlanChange ScheduledPlanChange { get => _explicitNullValueScheduledPlanChange; set { _explicitNullValueScheduledPlanChange = value; AdditionalData?.Remove("scheduled_plan_change"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("scheduled_plan_change"); else _explicitNullProperties?.Remove("scheduled_plan_change"); } }
+        private global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseSubscriptionsInboxPlacementScheduledPlanChange _explicitNullValueScheduledPlanChange = default!;
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseSubscriptionsInboxPlacement"/> and sets the default values.
         /// </summary>
@@ -115,7 +132,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(10)
+            return new Dictionary<string, Action<IParseNode>>(12)
             {
                 { "available_credits", n => { AvailableCredits = n.GetDoubleValue(); } },
                 { "cancel_at_time", n => { CancelAtTime = n.GetDoubleValue(); } },
@@ -123,10 +140,12 @@ namespace Soenneker.Instantly.OpenApiClient.Models
                 { "discounted_price_in_dollars", n => { DiscountedPriceInDollars = n.GetDoubleValue(); } },
                 { "included_with_crm", n => { IncludedWithCrm = n.GetBoolValue(); } },
                 { "interval", n => { Interval = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseSubscriptionsInboxPlacementInterval>(global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseSubscriptionsInboxPlacementInterval.CreateFromDiscriminatorValue); } },
+                { "pause_starts_at", n => { PauseStartsAt = n.GetDoubleValue(); } },
                 { "plan_limit", n => { PlanLimit = n.GetDoubleValue(); } },
                 { "plan_name", n => { PlanName = n.GetStringValue(); } },
                 { "price_in_dollars", n => { PriceInDollars = n.GetDoubleValue(); } },
                 { "product_id", n => { ProductId = n.GetStringValue(); } },
+                { "scheduled_plan_change", n => { ScheduledPlanChange = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseSubscriptionsInboxPlacementScheduledPlanChange>(global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseSubscriptionsInboxPlacementScheduledPlanChange.CreateFromDiscriminatorValue); } },
             };
         }
         /// <summary>
@@ -142,10 +161,12 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             writer.WriteDoubleValue("discounted_price_in_dollars", DiscountedPriceInDollars);
             writer.WriteBoolValue("included_with_crm", IncludedWithCrm);
             writer.WriteObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseSubscriptionsInboxPlacementInterval>("interval", Interval);
+            writer.WriteDoubleValue("pause_starts_at", PauseStartsAt);
             writer.WriteDoubleValue("plan_limit", PlanLimit);
             writer.WriteStringValue("plan_name", PlanName);
             writer.WriteDoubleValue("price_in_dollars", PriceInDollars);
             writer.WriteStringValue("product_id", ProductId);
+            writer.WriteObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseSubscriptionsInboxPlacementScheduledPlanChange>("scheduled_plan_change", ScheduledPlanChange);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }
