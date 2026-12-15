@@ -34,6 +34,8 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             else if (parseNode.GetChildNode("message") is { } nullNodeMessageEscaped && nullNodeMessageEscaped.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) MessageEscaped = null;
             if (parseNode.GetChildNode("observed") is null) { _explicitNullValueObserved = default!; _explicitNullProperties?.Remove("observed"); }
             else if (parseNode.GetChildNode("observed") is { } nullNodeObserved && nullNodeObserved.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Observed = null;
+            if (parseNode.GetChildNode("probe_status") is null) { _explicitNullValueProbeStatus = default!; _explicitNullProperties?.Remove("probe_status"); }
+            else if (parseNode.GetChildNode("probe_status") is { } nullNodeProbeStatus && nullNodeProbeStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProbeStatus = null;
             if (parseNode.GetChildNode("reason") is null) { _explicitNullValueReason = default!; _explicitNullProperties?.Remove("reason"); }
             else if (parseNode.GetChildNode("reason") is { } nullNodeReason && nullNodeReason.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Reason = null;
             if (parseNode.GetChildNode("retry_after_seconds") is null) { _explicitNullValueRetryAfterSeconds = default!; _explicitNullProperties?.Remove("retry_after_seconds"); }
@@ -44,6 +46,8 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             else if (parseNode.GetChildNode("statusCode") is { } nullNodeStatusCode && nullNodeStatusCode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) StatusCode = null;
             if (parseNode.GetChildNode("target_kind") is null) { _explicitNullValueTargetKind = default!; _explicitNullProperties?.Remove("target_kind"); }
             else if (parseNode.GetChildNode("target_kind") is { } nullNodeTargetKind && nullNodeTargetKind.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TargetKind = null;
+            if (parseNode.GetChildNode("verification") is null) { _explicitNullValueVerification = default!; _explicitNullProperties?.Remove("verification"); }
+            else if (parseNode.GetChildNode("verification") is { } nullNodeVerification && nullNodeVerification.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Verification = null;
             if (parseNode.GetChildNode("via") is null) { _explicitNullValueVia = default!; _explicitNullProperties?.Remove("via"); }
             else if (parseNode.GetChildNode("via") is { } nullNodeVia && nullNodeVia.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Via = null;
             if (parseNode.GetChildNode("warnings") is null) { _explicitNullValueWarnings = default!; _explicitNullProperties?.Remove("warnings"); }
@@ -113,6 +117,9 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         public global::Soenneker.Instantly.OpenApiClient.Models.CreateAccount400ResponseObserved Observed { get => _explicitNullValueObserved; set { _explicitNullValueObserved = value; AdditionalData?.Remove("observed"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("observed"); else _explicitNullProperties?.Remove("observed"); } }
         private global::Soenneker.Instantly.OpenApiClient.Models.CreateAccount400ResponseObserved _explicitNullValueObserved = default!;
 #endif
+        /// <summary>Why the host is not saved yet although it is attached: our edge does not serve it over HTTPS yet. Retry after `Retry-After` seconds.</summary>
+        public global::Soenneker.Instantly.OpenApiClient.Models.CreateAccount400ResponseProbeStatus? ProbeStatus { get => _explicitNullValueProbeStatus; set { _explicitNullValueProbeStatus = value; AdditionalData?.Remove("probe_status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("probe_status"); else _explicitNullProperties?.Remove("probe_status"); } }
+        private global::Soenneker.Instantly.OpenApiClient.Models.CreateAccount400ResponseProbeStatus? _explicitNullValueProbeStatus = default!;
         /// <summary>The reason property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -135,6 +142,16 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <summary>The target_kind property</summary>
         public global::Soenneker.Instantly.OpenApiClient.Models.CreateAccount400ResponseTargetKind? TargetKind { get => _explicitNullValueTargetKind; set { _explicitNullValueTargetKind = value; AdditionalData?.Remove("target_kind"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("target_kind"); else _explicitNullProperties?.Remove("target_kind"); } }
         private global::Soenneker.Instantly.OpenApiClient.Models.CreateAccount400ResponseTargetKind? _explicitNullValueTargetKind = default!;
+        /// <summary>TXT record that proves ownership of the host, when `ssl_status` is `fix-needs-txt`</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Instantly.OpenApiClient.Models.CreateAccount400ResponseVerificationItem>? Verification { get => _explicitNullValueVerification; set { _explicitNullValueVerification = value; AdditionalData?.Remove("verification"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("verification"); else _explicitNullProperties?.Remove("verification"); } }
+        private List<global::Soenneker.Instantly.OpenApiClient.Models.CreateAccount400ResponseVerificationItem>? _explicitNullValueVerification = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Instantly.OpenApiClient.Models.CreateAccount400ResponseVerificationItem> Verification { get => _explicitNullValueVerification; set { _explicitNullValueVerification = value; AdditionalData?.Remove("verification"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("verification"); else _explicitNullProperties?.Remove("verification"); } }
+        private List<global::Soenneker.Instantly.OpenApiClient.Models.CreateAccount400ResponseVerificationItem> _explicitNullValueVerification = default!;
+#endif
         /// <summary>The via property</summary>
         public global::Soenneker.Instantly.OpenApiClient.Models.CreateAccount400ResponseVia? Via { get => _explicitNullValueVia; set { _explicitNullValueVia = value; AdditionalData?.Remove("via"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("via"); else _explicitNullProperties?.Remove("via"); } }
         private global::Soenneker.Instantly.OpenApiClient.Models.CreateAccount400ResponseVia? _explicitNullValueVia = default!;
@@ -171,7 +188,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(15)
+            return new Dictionary<string, Action<IParseNode>>(17)
             {
                 { "caa", n => { Caa = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "code", n => { Code = n.GetStringValue(); } },
@@ -181,11 +198,13 @@ namespace Soenneker.Instantly.OpenApiClient.Models
                 { "hint", n => { var parsed = n.GetEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateAccount400ResponseHint>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueHint = default; _explicitNullProperties?.Remove("hint"); AdditionalData["hint"] = unknown; } else { Hint = parsed; AdditionalData.Remove("hint"); } } },
                 { "message", n => { MessageEscaped = n.GetStringValue(); } },
                 { "observed", n => { Observed = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateAccount400ResponseObserved>(global::Soenneker.Instantly.OpenApiClient.Models.CreateAccount400ResponseObserved.CreateFromDiscriminatorValue); } },
+                { "probe_status", n => { var parsed = n.GetEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateAccount400ResponseProbeStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueProbeStatus = default; _explicitNullProperties?.Remove("probe_status"); AdditionalData["probe_status"] = unknown; } else { ProbeStatus = parsed; AdditionalData.Remove("probe_status"); } } },
                 { "reason", n => { Reason = n.GetStringValue(); } },
                 { "retry_after_seconds", n => { RetryAfterSeconds = n.GetDoubleValue(); } },
                 { "ssl_status", n => { var parsed = n.GetEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateAccount400ResponseSslStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueSslStatus = default; _explicitNullProperties?.Remove("ssl_status"); AdditionalData["ssl_status"] = unknown; } else { SslStatus = parsed; AdditionalData.Remove("ssl_status"); } } },
                 { "statusCode", n => { StatusCode = n.GetDoubleValue(); } },
                 { "target_kind", n => { var parsed = n.GetEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateAccount400ResponseTargetKind>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueTargetKind = default; _explicitNullProperties?.Remove("target_kind"); AdditionalData["target_kind"] = unknown; } else { TargetKind = parsed; AdditionalData.Remove("target_kind"); } } },
+                { "verification", n => { Verification = n.GetCollectionOfObjectValues<global::Soenneker.Instantly.OpenApiClient.Models.CreateAccount400ResponseVerificationItem>(global::Soenneker.Instantly.OpenApiClient.Models.CreateAccount400ResponseVerificationItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "via", n => { var parsed = n.GetEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateAccount400ResponseVia>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueVia = default; _explicitNullProperties?.Remove("via"); AdditionalData["via"] = unknown; } else { Via = parsed; AdditionalData.Remove("via"); } } },
                 { "warnings", n => { Warnings = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
@@ -205,11 +224,13 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             writer.WriteEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateAccount400ResponseHint>("hint", Hint);
             writer.WriteStringValue("message", MessageEscaped);
             writer.WriteObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateAccount400ResponseObserved>("observed", Observed);
+            writer.WriteEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateAccount400ResponseProbeStatus>("probe_status", ProbeStatus);
             writer.WriteStringValue("reason", Reason);
             writer.WriteDoubleValue("retry_after_seconds", RetryAfterSeconds);
             writer.WriteEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateAccount400ResponseSslStatus>("ssl_status", SslStatus);
             writer.WriteDoubleValue("statusCode", StatusCode);
             writer.WriteEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateAccount400ResponseTargetKind>("target_kind", TargetKind);
+            writer.WriteCollectionOfObjectValues<global::Soenneker.Instantly.OpenApiClient.Models.CreateAccount400ResponseVerificationItem>("verification", Verification);
             writer.WriteEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateAccount400ResponseVia>("via", Via);
             writer.WriteCollectionOfPrimitiveValues<string>("warnings", Warnings);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

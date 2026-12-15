@@ -31,6 +31,8 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             else if (parseNode.GetChildNode("pages") is { } nullNodePages && nullNodePages.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Pages = null;
             if (parseNode.GetChildNode("popup") is null) { _explicitNullValuePopup = default!; _explicitNullProperties?.Remove("popup"); }
             else if (parseNode.GetChildNode("popup") is { } nullNodePopup && nullNodePopup.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Popup = null;
+            if (parseNode.GetChildNode("priority") is null) { _explicitNullValuePriority = default!; _explicitNullProperties?.Remove("priority"); }
+            else if (parseNode.GetChildNode("priority") is { } nullNodePriority && nullNodePriority.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Priority = null;
             if (parseNode.GetChildNode("schedule") is null) { _explicitNullValueSchedule = default!; _explicitNullProperties?.Remove("schedule"); }
             else if (parseNode.GetChildNode("schedule") is { } nullNodeSchedule && nullNodeSchedule.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Schedule = null;
             if (parseNode.GetChildNode("style") is null) { _explicitNullValueStyle = default!; _explicitNullProperties?.Remove("style"); }
@@ -107,6 +109,9 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         public global::Soenneker.Instantly.OpenApiClient.Models.CreateInAppMessageRequestPopup Popup { get => _explicitNullValuePopup; set { _explicitNullValuePopup = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("popup"); else _explicitNullProperties?.Remove("popup"); } }
         private global::Soenneker.Instantly.OpenApiClient.Models.CreateInAppMessageRequestPopup _explicitNullValuePopup = default!;
 #endif
+        /// <summary>Frequency cap priority. When the workspace has in-app caps enabled, a person stops seeing messages of this priority once the messages they saw reach its limit. `none` is never capped. Defaults to `medium`.</summary>
+        public global::Soenneker.Instantly.OpenApiClient.Models.CreateInAppMessageRequestPriority? Priority { get => _explicitNullValuePriority; set { _explicitNullValuePriority = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("priority"); else _explicitNullProperties?.Remove("priority"); } }
+        private global::Soenneker.Instantly.OpenApiClient.Models.CreateInAppMessageRequestPriority? _explicitNullValuePriority = default!;
         /// <summary>When the message shows</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -143,7 +148,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(9)
+            return new Dictionary<string, Action<IParseNode>>(10)
             {
                 { "audience", n => { Audience = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateInAppMessageRequestAudience>(global::Soenneker.Instantly.OpenApiClient.Models.CreateInAppMessageRequestAudience.CreateFromDiscriminatorValue); } },
                 { "banner", n => { Banner = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateInAppMessageRequestBanner>(global::Soenneker.Instantly.OpenApiClient.Models.CreateInAppMessageRequestBanner.CreateFromDiscriminatorValue); } },
@@ -152,6 +157,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "pages", n => { Pages = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateInAppMessageRequestPages>(global::Soenneker.Instantly.OpenApiClient.Models.CreateInAppMessageRequestPages.CreateFromDiscriminatorValue); } },
                 { "popup", n => { Popup = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateInAppMessageRequestPopup>(global::Soenneker.Instantly.OpenApiClient.Models.CreateInAppMessageRequestPopup.CreateFromDiscriminatorValue); } },
+                { "priority", n => { Priority = n.GetEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateInAppMessageRequestPriority>(); } },
                 { "schedule", n => { Schedule = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateInAppMessageRequestSchedule>(global::Soenneker.Instantly.OpenApiClient.Models.CreateInAppMessageRequestSchedule.CreateFromDiscriminatorValue); } },
                 { "style", n => { Style = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateInAppMessageRequestStyle>(global::Soenneker.Instantly.OpenApiClient.Models.CreateInAppMessageRequestStyle.CreateFromDiscriminatorValue); } },
             };
@@ -170,6 +176,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             writer.WriteStringValue("name", Name);
             writer.WriteObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateInAppMessageRequestPages>("pages", Pages);
             writer.WriteObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateInAppMessageRequestPopup>("popup", Popup);
+            writer.WriteEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateInAppMessageRequestPriority>("priority", Priority);
             writer.WriteObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateInAppMessageRequestSchedule>("schedule", Schedule);
             writer.WriteObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateInAppMessageRequestStyle>("style", Style);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             

@@ -59,5 +59,9 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         #pragma warning disable CS1591
         MoveLeadsPreview,
         #pragma warning restore CS1591
+        [EnumMember(Value = "in-app-ai-generate")]
+        #pragma warning disable CS1591
+        InAppAiGenerate,
+        #pragma warning restore CS1591
     }
 }

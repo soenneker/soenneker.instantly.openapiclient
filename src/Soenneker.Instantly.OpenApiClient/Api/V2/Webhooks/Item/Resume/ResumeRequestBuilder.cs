@@ -34,7 +34,7 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.Webhooks.Item.Resume
         {
         }
         /// <summary>
-        /// Resume a webhook that was disabled due to repeated delivery failuresRequires one of the following scopes: `webhooks:update`, `webhooks:all`, `all:update`, `all:all`
+        /// Resume a webhook that was disabled due to repeated delivery failures. A Slack app webhook resumes only when its Slack connection and channel can be used again.Requires one of the following scopes: `webhooks:update`, `webhooks:all`, `all:update`, `all:all`
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Instantly.OpenApiClient.Models.Webhook"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -42,6 +42,7 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.Webhooks.Item.Resume
         /// <exception cref="global::Soenneker.Instantly.OpenApiClient.Models.ResumeWebhook401Response">When receiving a 401 status code</exception>
         /// <exception cref="global::Soenneker.Instantly.OpenApiClient.Models.ResumeWebhook402Response">When receiving a 402 status code</exception>
         /// <exception cref="global::Soenneker.Instantly.OpenApiClient.Models.ResumeWebhook404Response">When receiving a 404 status code</exception>
+        /// <exception cref="global::Soenneker.Instantly.OpenApiClient.Models.ResumeWebhook422Response">When receiving a 422 status code</exception>
         /// <exception cref="global::Soenneker.Instantly.OpenApiClient.Models.ResumeWebhook429Response">When receiving a 429 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -58,6 +59,7 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.Webhooks.Item.Resume
                 { "401", global::Soenneker.Instantly.OpenApiClient.Models.ResumeWebhook401Response.CreateFromDiscriminatorValue },
                 { "402", global::Soenneker.Instantly.OpenApiClient.Models.ResumeWebhook402Response.CreateFromDiscriminatorValue },
                 { "404", global::Soenneker.Instantly.OpenApiClient.Models.ResumeWebhook404Response.CreateFromDiscriminatorValue },
+                { "422", global::Soenneker.Instantly.OpenApiClient.Models.ResumeWebhook422Response.CreateFromDiscriminatorValue },
                 { "429", global::Soenneker.Instantly.OpenApiClient.Models.ResumeWebhook429Response.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
@@ -65,7 +67,7 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.Webhooks.Item.Resume
             return await RequestAdapter.SendAsync<global::Soenneker.Instantly.OpenApiClient.Models.Webhook>(requestInfo, global::Soenneker.Instantly.OpenApiClient.Models.Webhook.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Resume a webhook that was disabled due to repeated delivery failuresRequires one of the following scopes: `webhooks:update`, `webhooks:all`, `all:update`, `all:all`
+        /// Resume a webhook that was disabled due to repeated delivery failures. A Slack app webhook resumes only when its Slack connection and channel can be used again.Requires one of the following scopes: `webhooks:update`, `webhooks:all`, `all:update`, `all:all`
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

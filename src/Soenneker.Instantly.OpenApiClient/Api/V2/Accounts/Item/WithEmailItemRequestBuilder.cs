@@ -116,7 +116,7 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.Accounts.Item
         /// <summary>
         /// Requires one of the following scopes: `accounts:update`, `accounts:all`, `all:update`, `all:all`
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.Instantly.OpenApiClient.Models.Account"/></returns>
+        /// <returns>A <see cref="global::Soenneker.Instantly.OpenApiClient.Models.PatchAccount200Response"/></returns>
         /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -128,11 +128,11 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.Accounts.Item
         /// <exception cref="global::Soenneker.Instantly.OpenApiClient.Models.PatchAccount503Response">When receiving a 503 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.Instantly.OpenApiClient.Models.Account?> PatchAsync(global::Soenneker.Instantly.OpenApiClient.Models.PatchAccountRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Instantly.OpenApiClient.Models.PatchAccount200Response?> PatchAsync(global::Soenneker.Instantly.OpenApiClient.Models.PatchAccountRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.Instantly.OpenApiClient.Models.Account> PatchAsync(global::Soenneker.Instantly.OpenApiClient.Models.PatchAccountRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Instantly.OpenApiClient.Models.PatchAccount200Response> PatchAsync(global::Soenneker.Instantly.OpenApiClient.Models.PatchAccountRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
@@ -148,7 +148,7 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.Accounts.Item
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Soenneker.Instantly.OpenApiClient.Models.Account>(requestInfo, global::Soenneker.Instantly.OpenApiClient.Models.Account.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Soenneker.Instantly.OpenApiClient.Models.PatchAccount200Response>(requestInfo, global::Soenneker.Instantly.OpenApiClient.Models.PatchAccount200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
         /// Requires one of the following scopes: `accounts:delete`, `accounts:all`, `all:delete`, `all:all`

@@ -5,6 +5,7 @@ using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
 using Soenneker.Instantly.OpenApiClient.Api.V2.Webhooks.EventTypes;
 using Soenneker.Instantly.OpenApiClient.Api.V2.Webhooks.Item;
+using Soenneker.Instantly.OpenApiClient.Api.V2.Webhooks.MigrateToSlackApp;
 using Soenneker.Instantly.OpenApiClient.Models;
 using System.Collections.Generic;
 using System.IO;
@@ -23,6 +24,11 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.Webhooks
         public global::Soenneker.Instantly.OpenApiClient.Api.V2.Webhooks.EventTypes.EventTypesRequestBuilder EventTypes
         {
             get => new global::Soenneker.Instantly.OpenApiClient.Api.V2.Webhooks.EventTypes.EventTypesRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The migrateToSlackApp property</summary>
+        public global::Soenneker.Instantly.OpenApiClient.Api.V2.Webhooks.MigrateToSlackApp.MigrateToSlackAppRequestBuilder MigrateToSlackApp
+        {
+            get => new global::Soenneker.Instantly.OpenApiClient.Api.V2.Webhooks.MigrateToSlackApp.MigrateToSlackAppRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>Gets an item from the Soenneker.Instantly.OpenApiClient.api.v2.webhooks.item collection</summary>
         /// <param name="position">The ID of the requested item</param>
@@ -94,6 +100,7 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.Webhooks
         /// <exception cref="global::Soenneker.Instantly.OpenApiClient.Models.CreateWebhook401Response">When receiving a 401 status code</exception>
         /// <exception cref="global::Soenneker.Instantly.OpenApiClient.Models.CreateWebhook402Response">When receiving a 402 status code</exception>
         /// <exception cref="global::Soenneker.Instantly.OpenApiClient.Models.CreateWebhook404Response">When receiving a 404 status code</exception>
+        /// <exception cref="global::Soenneker.Instantly.OpenApiClient.Models.CreateWebhook422Response">When receiving a 422 status code</exception>
         /// <exception cref="global::Soenneker.Instantly.OpenApiClient.Models.CreateWebhook429Response">When receiving a 429 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -112,6 +119,7 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.Webhooks
                 { "401", global::Soenneker.Instantly.OpenApiClient.Models.CreateWebhook401Response.CreateFromDiscriminatorValue },
                 { "402", global::Soenneker.Instantly.OpenApiClient.Models.CreateWebhook402Response.CreateFromDiscriminatorValue },
                 { "404", global::Soenneker.Instantly.OpenApiClient.Models.CreateWebhook404Response.CreateFromDiscriminatorValue },
+                { "422", global::Soenneker.Instantly.OpenApiClient.Models.CreateWebhook422Response.CreateFromDiscriminatorValue },
                 { "429", global::Soenneker.Instantly.OpenApiClient.Models.CreateWebhook429Response.CreateFromDiscriminatorValue },
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },

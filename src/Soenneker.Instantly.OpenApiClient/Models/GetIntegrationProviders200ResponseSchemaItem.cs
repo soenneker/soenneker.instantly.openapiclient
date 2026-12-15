@@ -31,6 +31,8 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             else if (parseNode.GetChildNode("isConnected") is { } nullNodeIsConnected && nullNodeIsConnected.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IsConnected = null;
             if (parseNode.GetChildNode("isFeatured") is null) { _explicitNullValueIsFeatured = default!; _explicitNullProperties?.Remove("isFeatured"); }
             else if (parseNode.GetChildNode("isFeatured") is { } nullNodeIsFeatured && nullNodeIsFeatured.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) IsFeatured = null;
+            if (parseNode.GetChildNode("maintenance") is null) { _explicitNullValueMaintenance = default!; _explicitNullProperties?.Remove("maintenance"); }
+            else if (parseNode.GetChildNode("maintenance") is { } nullNodeMaintenance && nullNodeMaintenance.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Maintenance = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
             if (parseNode.GetChildNode("requiresUserConnection") is null) { _explicitNullValueRequiresUserConnection = default!; _explicitNullProperties?.Remove("requiresUserConnection"); }
@@ -81,6 +83,9 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <summary>The isFeatured property</summary>
         public bool? IsFeatured { get => _explicitNullValueIsFeatured; set { _explicitNullValueIsFeatured = value; AdditionalData?.Remove("isFeatured"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("isFeatured"); else _explicitNullProperties?.Remove("isFeatured"); } }
         private bool? _explicitNullValueIsFeatured = default!;
+        /// <summary>True while the provider is under maintenance: runs that use it are refused with a 503 until it recovers.</summary>
+        public bool? Maintenance { get => _explicitNullValueMaintenance; set { _explicitNullValueMaintenance = value; AdditionalData?.Remove("maintenance"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("maintenance"); else _explicitNullProperties?.Remove("maintenance"); } }
+        private bool? _explicitNullValueMaintenance = default!;
         /// <summary>The name property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -117,7 +122,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(9)
+            return new Dictionary<string, Action<IParseNode>>(10)
             {
                 { "actions", n => { Actions = n.GetCollectionOfObjectValues<global::Soenneker.Instantly.OpenApiClient.Models.GetIntegrationProviders200ResponseItemActionsItem>(global::Soenneker.Instantly.OpenApiClient.Models.GetIntegrationProviders200ResponseItemActionsItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "credentialSource", n => { CredentialSource = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.GetIntegrationProviders200ResponseItemCredentialSource>(global::Soenneker.Instantly.OpenApiClient.Models.GetIntegrationProviders200ResponseItemCredentialSource.CreateFromDiscriminatorValue); } },
@@ -126,6 +131,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "isConnected", n => { IsConnected = n.GetBoolValue(); } },
                 { "isFeatured", n => { IsFeatured = n.GetBoolValue(); } },
+                { "maintenance", n => { Maintenance = n.GetBoolValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "requiresUserConnection", n => { RequiresUserConnection = n.GetBoolValue(); } },
             };
@@ -144,6 +150,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             writer.WriteStringValue("id", Id);
             writer.WriteBoolValue("isConnected", IsConnected);
             writer.WriteBoolValue("isFeatured", IsFeatured);
+            writer.WriteBoolValue("maintenance", Maintenance);
             writer.WriteStringValue("name", Name);
             writer.WriteBoolValue("requiresUserConnection", RequiresUserConnection);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);

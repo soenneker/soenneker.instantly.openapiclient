@@ -28,6 +28,10 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             else if (parseNode.GetChildNode("connection_name") is { } nullNodeConnectionName && nullNodeConnectionName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConnectionName = null;
             if (parseNode.GetChildNode("enabled") is null) { _explicitNullValueEnabled = default!; _explicitNullProperties?.Remove("enabled"); }
             else if (parseNode.GetChildNode("enabled") is { } nullNodeEnabled && nullNodeEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Enabled = null;
+            if (parseNode.GetChildNode("target_channel_id") is null) { _explicitNullValueTargetChannelId = default!; _explicitNullProperties?.Remove("target_channel_id"); }
+            else if (parseNode.GetChildNode("target_channel_id") is { } nullNodeTargetChannelId && nullNodeTargetChannelId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TargetChannelId = null;
+            if (parseNode.GetChildNode("target_channel_name") is null) { _explicitNullValueTargetChannelName = default!; _explicitNullProperties?.Remove("target_channel_name"); }
+            else if (parseNode.GetChildNode("target_channel_name") is { } nullNodeTargetChannelName && nullNodeTargetChannelName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TargetChannelName = null;
         }
 
         /// <summary>Deprecated. Kept only so previously stored values round-trip.</summary>
@@ -73,6 +77,26 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <summary>Whether Slack notifications are enabled</summary>
         public bool? Enabled { get => _explicitNullValueEnabled; set { _explicitNullValueEnabled = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("enabled"); else _explicitNullProperties?.Remove("enabled"); } }
         private bool? _explicitNullValueEnabled = default!;
+        /// <summary>Slack channel to post to. When unset, the channel picked when the Slack connection was authorized is used.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? TargetChannelId { get => _explicitNullValueTargetChannelId; set { _explicitNullValueTargetChannelId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("target_channel_id"); else _explicitNullProperties?.Remove("target_channel_id"); } }
+        private string? _explicitNullValueTargetChannelId = default!;
+#nullable restore
+#else
+        public string TargetChannelId { get => _explicitNullValueTargetChannelId; set { _explicitNullValueTargetChannelId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("target_channel_id"); else _explicitNullProperties?.Remove("target_channel_id"); } }
+        private string _explicitNullValueTargetChannelId = default!;
+#endif
+        /// <summary>Display name of `target_channel_id`</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? TargetChannelName { get => _explicitNullValueTargetChannelName; set { _explicitNullValueTargetChannelName = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("target_channel_name"); else _explicitNullProperties?.Remove("target_channel_name"); } }
+        private string? _explicitNullValueTargetChannelName = default!;
+#nullable restore
+#else
+        public string TargetChannelName { get => _explicitNullValueTargetChannelName; set { _explicitNullValueTargetChannelName = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("target_channel_name"); else _explicitNullProperties?.Remove("target_channel_name"); } }
+        private string _explicitNullValueTargetChannelName = default!;
+#endif
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
         /// </summary>
@@ -91,13 +115,15 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(5)
+            return new Dictionary<string, Action<IParseNode>>(7)
             {
                 { "channel_id", n => { ChannelId = n.GetStringValue(); } },
                 { "channel_name", n => { ChannelName = n.GetStringValue(); } },
                 { "connection_id", n => { ConnectionId = n.GetStringValue(); } },
                 { "connection_name", n => { ConnectionName = n.GetStringValue(); } },
                 { "enabled", n => { Enabled = n.GetBoolValue(); } },
+                { "target_channel_id", n => { TargetChannelId = n.GetStringValue(); } },
+                { "target_channel_name", n => { TargetChannelName = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -111,7 +137,9 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             writer.WriteStringValue("channel_name", ChannelName);
             writer.WriteStringValue("connection_id", ConnectionId);
             writer.WriteStringValue("connection_name", ConnectionName);
-            writer.WriteBoolValue("enabled", Enabled);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
+            writer.WriteBoolValue("enabled", Enabled);
+            writer.WriteStringValue("target_channel_id", TargetChannelId);
+            writer.WriteStringValue("target_channel_name", TargetChannelName);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
     }

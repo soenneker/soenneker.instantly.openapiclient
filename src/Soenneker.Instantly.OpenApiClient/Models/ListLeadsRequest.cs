@@ -29,6 +29,8 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             else if (parseNode.GetChildNode("esg_code") is { } nullNodeEsgCode && nullNodeEsgCode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EsgCode = null;
             if (parseNode.GetChildNode("excluded_ids") is null) { _explicitNullValueExcludedIds = default!; _explicitNullProperties?.Remove("excluded_ids"); }
             else if (parseNode.GetChildNode("excluded_ids") is { } nullNodeExcludedIds && nullNodeExcludedIds.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExcludedIds = null;
+            if (parseNode.GetChildNode("fields") is null) { _explicitNullValueFields = default!; _explicitNullProperties?.Remove("fields"); }
+            else if (parseNode.GetChildNode("fields") is { } nullNodeFields && nullNodeFields.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Fields = null;
             if (parseNode.GetChildNode("filter") is null) { _explicitNullValueFilter = default!; _explicitNullProperties?.Remove("filter"); }
             else if (parseNode.GetChildNode("filter") is { } nullNodeFilter && nullNodeFilter.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Filter = null;
             if (parseNode.GetChildNode("ids") is null) { _explicitNullValueIds = default!; _explicitNullProperties?.Remove("ids"); }
@@ -95,6 +97,16 @@ namespace Soenneker.Instantly.OpenApiClient.Models
 #else
         public List<string> ExcludedIds { get => _explicitNullValueExcludedIds; set { _explicitNullValueExcludedIds = value; AdditionalData?.Remove("excluded_ids"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("excluded_ids"); else _explicitNullProperties?.Remove("excluded_ids"); } }
         private List<string> _explicitNullValueExcludedIds = default!;
+#endif
+        /// <summary>Optional list of top-level lead fields to return (omits unrequested fields such as custom variable `payload` to reduce response size).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Soenneker.Instantly.OpenApiClient.Models.ListLeadsRequestFieldsItem?>? Fields { get => _explicitNullValueFields; set { _explicitNullValueFields = value; AdditionalData?.Remove("fields"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fields"); else _explicitNullProperties?.Remove("fields"); } }
+        private List<global::Soenneker.Instantly.OpenApiClient.Models.ListLeadsRequestFieldsItem?>? _explicitNullValueFields = default!;
+#nullable restore
+#else
+        public List<global::Soenneker.Instantly.OpenApiClient.Models.ListLeadsRequestFieldsItem?> Fields { get => _explicitNullValueFields; set { _explicitNullValueFields = value; AdditionalData?.Remove("fields"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("fields"); else _explicitNullProperties?.Remove("fields"); } }
+        private List<global::Soenneker.Instantly.OpenApiClient.Models.ListLeadsRequestFieldsItem?> _explicitNullValueFields = default!;
 #endif
         /// <summary>Filter criteria for leads. For custom lead labels, use the `interest_status` field.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -211,7 +223,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(18)
+            return new Dictionary<string, Action<IParseNode>>(19)
             {
                 { "campaign", n => { Campaign = n.GetStringValue(); } },
                 { "contacts", n => { Contacts = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -219,6 +231,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
                 { "enrichment_status", n => { EnrichmentStatus = n.GetDoubleValue(); } },
                 { "esg_code", n => { var parsed = n.GetEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.ListLeadsRequestEsgCode>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueEsgCode = default; _explicitNullProperties?.Remove("esg_code"); AdditionalData["esg_code"] = unknown; } else { EsgCode = parsed; AdditionalData.Remove("esg_code"); } } },
                 { "excluded_ids", n => { ExcludedIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "fields", n => { Fields = n.GetCollectionOfEnumValues<global::Soenneker.Instantly.OpenApiClient.Models.ListLeadsRequestFieldsItem>()?.AsList(); } },
                 { "filter", n => { Filter = n.GetStringValue(); } },
                 { "ids", n => { Ids = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "in_campaign", n => { InCampaign = n.GetBoolValue(); } },
@@ -246,6 +259,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             writer.WriteDoubleValue("enrichment_status", EnrichmentStatus);
             writer.WriteEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.ListLeadsRequestEsgCode>("esg_code", EsgCode);
             writer.WriteCollectionOfPrimitiveValues<string>("excluded_ids", ExcludedIds);
+            writer.WriteCollectionOfEnumValues<global::Soenneker.Instantly.OpenApiClient.Models.ListLeadsRequestFieldsItem>("fields", Fields);
             writer.WriteStringValue("filter", Filter);
             writer.WriteCollectionOfPrimitiveValues<string>("ids", Ids);
             writer.WriteBoolValue("in_campaign", InCampaign);

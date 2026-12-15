@@ -36,6 +36,10 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             else if (parseNode.GetChildNode("research_details") is { } nullNodeResearchDetails && nullNodeResearchDetails.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ResearchDetails = null;
             if (parseNode.GetChildNode("slack_connection_id") is null) { _explicitNullValueSlackConnectionId = default!; _explicitNullProperties?.Remove("slack_connection_id"); }
             else if (parseNode.GetChildNode("slack_connection_id") is { } nullNodeSlackConnectionId && nullNodeSlackConnectionId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SlackConnectionId = null;
+            if (parseNode.GetChildNode("slack_target_channel_id") is null) { _explicitNullValueSlackTargetChannelId = default!; _explicitNullProperties?.Remove("slack_target_channel_id"); }
+            else if (parseNode.GetChildNode("slack_target_channel_id") is { } nullNodeSlackTargetChannelId && nullNodeSlackTargetChannelId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SlackTargetChannelId = null;
+            if (parseNode.GetChildNode("slack_target_channel_name") is null) { _explicitNullValueSlackTargetChannelName = default!; _explicitNullProperties?.Remove("slack_target_channel_name"); }
+            else if (parseNode.GetChildNode("slack_target_channel_name") is { } nullNodeSlackTargetChannelName && nullNodeSlackTargetChannelName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SlackTargetChannelName = null;
         }
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
@@ -130,6 +134,26 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         public string SlackConnectionId { get => _explicitNullValueSlackConnectionId; set { _explicitNullValueSlackConnectionId = value; AdditionalData?.Remove("slack_connection_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("slack_connection_id"); else _explicitNullProperties?.Remove("slack_connection_id"); } }
         private string _explicitNullValueSlackConnectionId = default!;
 #endif
+        /// <summary>Slack channel for daily reports. When unset, the channel picked when the Slack connection was authorized is used.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SlackTargetChannelId { get => _explicitNullValueSlackTargetChannelId; set { _explicitNullValueSlackTargetChannelId = value; AdditionalData?.Remove("slack_target_channel_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("slack_target_channel_id"); else _explicitNullProperties?.Remove("slack_target_channel_id"); } }
+        private string? _explicitNullValueSlackTargetChannelId = default!;
+#nullable restore
+#else
+        public string SlackTargetChannelId { get => _explicitNullValueSlackTargetChannelId; set { _explicitNullValueSlackTargetChannelId = value; AdditionalData?.Remove("slack_target_channel_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("slack_target_channel_id"); else _explicitNullProperties?.Remove("slack_target_channel_id"); } }
+        private string _explicitNullValueSlackTargetChannelId = default!;
+#endif
+        /// <summary>Display name of `slack_target_channel_id`</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SlackTargetChannelName { get => _explicitNullValueSlackTargetChannelName; set { _explicitNullValueSlackTargetChannelName = value; AdditionalData?.Remove("slack_target_channel_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("slack_target_channel_name"); else _explicitNullProperties?.Remove("slack_target_channel_name"); } }
+        private string? _explicitNullValueSlackTargetChannelName = default!;
+#nullable restore
+#else
+        public string SlackTargetChannelName { get => _explicitNullValueSlackTargetChannelName; set { _explicitNullValueSlackTargetChannelName = value; AdditionalData?.Remove("slack_target_channel_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("slack_target_channel_name"); else _explicitNullProperties?.Remove("slack_target_channel_name"); } }
+        private string _explicitNullValueSlackTargetChannelName = default!;
+#endif
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Instantly.OpenApiClient.Models.PatchSalesAgentRequestConfig"/> and sets the default values.
         /// </summary>
@@ -153,7 +177,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(9)
+            return new Dictionary<string, Action<IParseNode>>(11)
             {
                 { "autonomy_settings", n => { AutonomySettings = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.PatchSalesAgentRequestConfigAutonomySettings>(global::Soenneker.Instantly.OpenApiClient.Models.PatchSalesAgentRequestConfigAutonomySettings.CreateFromDiscriminatorValue); } },
                 { "enrichment_settings", n => { EnrichmentSettings = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.PatchSalesAgentRequestConfigEnrichmentSettings>(global::Soenneker.Instantly.OpenApiClient.Models.PatchSalesAgentRequestConfigEnrichmentSettings.CreateFromDiscriminatorValue); } },
@@ -164,6 +188,8 @@ namespace Soenneker.Instantly.OpenApiClient.Models
                 { "position_details", n => { PositionDetails = n.GetStringValue(); } },
                 { "research_details", n => { ResearchDetails = n.GetStringValue(); } },
                 { "slack_connection_id", n => { SlackConnectionId = n.GetStringValue(); } },
+                { "slack_target_channel_id", n => { SlackTargetChannelId = n.GetStringValue(); } },
+                { "slack_target_channel_name", n => { SlackTargetChannelName = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -182,6 +208,8 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             writer.WriteStringValue("position_details", PositionDetails);
             writer.WriteStringValue("research_details", ResearchDetails);
             writer.WriteStringValue("slack_connection_id", SlackConnectionId);
+            writer.WriteStringValue("slack_target_channel_id", SlackTargetChannelId);
+            writer.WriteStringValue("slack_target_channel_name", SlackTargetChannelName);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
         }

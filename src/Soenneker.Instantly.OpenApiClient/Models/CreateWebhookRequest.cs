@@ -22,12 +22,20 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             else if (parseNode.GetChildNode("campaign") is { } nullNodeCampaign && nullNodeCampaign.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Campaign = null;
             if (parseNode.GetChildNode("custom_interest_value") is null) { _explicitNullValueCustomInterestValue = default!; _explicitNullProperties?.Remove("custom_interest_value"); }
             else if (parseNode.GetChildNode("custom_interest_value") is { } nullNodeCustomInterestValue && nullNodeCustomInterestValue.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CustomInterestValue = null;
+            if (parseNode.GetChildNode("delivery_type") is null) { _explicitNullValueDeliveryType = default!; _explicitNullProperties?.Remove("delivery_type"); }
+            else if (parseNode.GetChildNode("delivery_type") is { } nullNodeDeliveryType && nullNodeDeliveryType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DeliveryType = null;
             if (parseNode.GetChildNode("event_type") is null) { _explicitNullValueEventType = default!; _explicitNullProperties?.Remove("event_type"); }
             else if (parseNode.GetChildNode("event_type") is { } nullNodeEventType && nullNodeEventType.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EventType = null;
             if (parseNode.GetChildNode("headers") is null) { _explicitNullValueHeaders = default!; _explicitNullProperties?.Remove("headers"); }
             else if (parseNode.GetChildNode("headers") is { } nullNodeHeaders && nullNodeHeaders.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Headers = null;
             if (parseNode.GetChildNode("name") is null) { _explicitNullValueName = default!; _explicitNullProperties?.Remove("name"); }
             else if (parseNode.GetChildNode("name") is { } nullNodeName && nullNodeName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Name = null;
+            if (parseNode.GetChildNode("slack_channel_id") is null) { _explicitNullValueSlackChannelId = default!; _explicitNullProperties?.Remove("slack_channel_id"); }
+            else if (parseNode.GetChildNode("slack_channel_id") is { } nullNodeSlackChannelId && nullNodeSlackChannelId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SlackChannelId = null;
+            if (parseNode.GetChildNode("slack_channel_name") is null) { _explicitNullValueSlackChannelName = default!; _explicitNullProperties?.Remove("slack_channel_name"); }
+            else if (parseNode.GetChildNode("slack_channel_name") is { } nullNodeSlackChannelName && nullNodeSlackChannelName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SlackChannelName = null;
+            if (parseNode.GetChildNode("slack_connection_id") is null) { _explicitNullValueSlackConnectionId = default!; _explicitNullProperties?.Remove("slack_connection_id"); }
+            else if (parseNode.GetChildNode("slack_connection_id") is { } nullNodeSlackConnectionId && nullNodeSlackConnectionId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) SlackConnectionId = null;
             if (parseNode.GetChildNode("target_hook_url") is null) { _explicitNullValueTargetHookUrl = default!; _explicitNullProperties?.Remove("target_hook_url"); }
             else if (parseNode.GetChildNode("target_hook_url") is { } nullNodeTargetHookUrl && nullNodeTargetHookUrl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TargetHookUrl = null;
         }
@@ -45,6 +53,9 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <summary>Custom interest value - corresponds to LeadLabel.interest_status (used for custom label events)</summary>
         public double? CustomInterestValue { get => _explicitNullValueCustomInterestValue; set { _explicitNullValueCustomInterestValue = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("custom_interest_value"); else _explicitNullProperties?.Remove("custom_interest_value"); } }
         private double? _explicitNullValueCustomInterestValue = default!;
+        /// <summary>How events are delivered: `http` posts the payload to `target_hook_url`; `slack_app` posts a message to `slack_channel_id` through the Slack connection `slack_connection_id`. Defaults to `http`, or to `slack_app` when `slack_connection_id` is set.</summary>
+        public global::Soenneker.Instantly.OpenApiClient.Models.CreateWebhookRequestDeliveryType? DeliveryType { get => _explicitNullValueDeliveryType; set { _explicitNullValueDeliveryType = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("delivery_type"); else _explicitNullProperties?.Remove("delivery_type"); } }
+        private global::Soenneker.Instantly.OpenApiClient.Models.CreateWebhookRequestDeliveryType? _explicitNullValueDeliveryType = default!;
         /// <summary>Type of event to trigger the webhook (null for custom label events). Set to &quot;all_events&quot; to subscribe to all events - including custom label events</summary>
         public global::Soenneker.Instantly.OpenApiClient.Models.CreateWebhookRequestEventType? EventType { get => _explicitNullValueEventType; set { _explicitNullValueEventType = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("event_type"); else _explicitNullProperties?.Remove("event_type"); } }
         private global::Soenneker.Instantly.OpenApiClient.Models.CreateWebhookRequestEventType? _explicitNullValueEventType = default!;
@@ -68,7 +79,37 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
         private string _explicitNullValueName = default!;
 #endif
-        /// <summary>Target URL to send webhook payloads</summary>
+        /// <summary>Slack channel that receives the events. Required when `delivery_type` is `slack_app`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SlackChannelId { get => _explicitNullValueSlackChannelId; set { _explicitNullValueSlackChannelId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("slack_channel_id"); else _explicitNullProperties?.Remove("slack_channel_id"); } }
+        private string? _explicitNullValueSlackChannelId = default!;
+#nullable restore
+#else
+        public string SlackChannelId { get => _explicitNullValueSlackChannelId; set { _explicitNullValueSlackChannelId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("slack_channel_id"); else _explicitNullProperties?.Remove("slack_channel_id"); } }
+        private string _explicitNullValueSlackChannelId = default!;
+#endif
+        /// <summary>Display name of the Slack channel, for `slack_app` delivery.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SlackChannelName { get => _explicitNullValueSlackChannelName; set { _explicitNullValueSlackChannelName = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("slack_channel_name"); else _explicitNullProperties?.Remove("slack_channel_name"); } }
+        private string? _explicitNullValueSlackChannelName = default!;
+#nullable restore
+#else
+        public string SlackChannelName { get => _explicitNullValueSlackChannelName; set { _explicitNullValueSlackChannelName = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("slack_channel_name"); else _explicitNullProperties?.Remove("slack_channel_name"); } }
+        private string _explicitNullValueSlackChannelName = default!;
+#endif
+        /// <summary>Slack app connection that posts the events. Required when `delivery_type` is `slack_app`.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SlackConnectionId { get => _explicitNullValueSlackConnectionId; set { _explicitNullValueSlackConnectionId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("slack_connection_id"); else _explicitNullProperties?.Remove("slack_connection_id"); } }
+        private string? _explicitNullValueSlackConnectionId = default!;
+#nullable restore
+#else
+        public string SlackConnectionId { get => _explicitNullValueSlackConnectionId; set { _explicitNullValueSlackConnectionId = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("slack_connection_id"); else _explicitNullProperties?.Remove("slack_connection_id"); } }
+        private string _explicitNullValueSlackConnectionId = default!;
+#endif
+        /// <summary>Target URL to send webhook payloads. Required unless `delivery_type` is `slack_app`, where it is null. New Slack notifications should use the Slack app (`slack_connection_id` and `slack_channel_id`) rather than a Slack incoming webhook URL.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? TargetHookUrl { get => _explicitNullValueTargetHookUrl; set { _explicitNullValueTargetHookUrl = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("target_hook_url"); else _explicitNullProperties?.Remove("target_hook_url"); } }
@@ -94,13 +135,17 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(6)
+            return new Dictionary<string, Action<IParseNode>>(10)
             {
                 { "campaign", n => { Campaign = n.GetStringValue(); } },
                 { "custom_interest_value", n => { CustomInterestValue = n.GetDoubleValue(); } },
+                { "delivery_type", n => { DeliveryType = n.GetEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateWebhookRequestDeliveryType>(); } },
                 { "event_type", n => { EventType = n.GetEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateWebhookRequestEventType>(); } },
                 { "headers", n => { Headers = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateWebhookRequestHeaders>(global::Soenneker.Instantly.OpenApiClient.Models.CreateWebhookRequestHeaders.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "slack_channel_id", n => { SlackChannelId = n.GetStringValue(); } },
+                { "slack_channel_name", n => { SlackChannelName = n.GetStringValue(); } },
+                { "slack_connection_id", n => { SlackConnectionId = n.GetStringValue(); } },
                 { "target_hook_url", n => { TargetHookUrl = n.GetStringValue(); } },
             };
         }
@@ -113,9 +158,13 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("campaign", Campaign);
             writer.WriteDoubleValue("custom_interest_value", CustomInterestValue);
+            writer.WriteEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateWebhookRequestDeliveryType>("delivery_type", DeliveryType);
             writer.WriteEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateWebhookRequestEventType>("event_type", EventType);
             writer.WriteObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateWebhookRequestHeaders>("headers", Headers);
             writer.WriteStringValue("name", Name);
+            writer.WriteStringValue("slack_channel_id", SlackChannelId);
+            writer.WriteStringValue("slack_channel_name", SlackChannelName);
+            writer.WriteStringValue("slack_connection_id", SlackConnectionId);
             writer.WriteStringValue("target_hook_url", TargetHookUrl);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }

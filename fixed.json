@@ -347,6 +347,18 @@
               "example": 0
             },
             "example": 0
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Optional comma-separated list of top-level fields to return (omits unrequested fields to reduce response size; invalid field names return 400).",
+            "schema": {
+              "maxLength": 1000,
+              "minLength": 1,
+              "type": "string",
+              "example": "email,status,warmup_status,stat_warmup_score,daily_limit"
+            },
+            "example": "email,status,warmup_status,stat_warmup_score,daily_limit"
           }
         ],
         "responses": {
@@ -512,7 +524,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Account"
+                  "$ref": "#/components/schemas/PatchAccount200Response"
                 }
               }
             }
@@ -3678,6 +3690,18 @@
         "description": "Requires one of the following scopes: \u0060campaigns:read\u0060, \u0060campaigns:all\u0060, \u0060all:read\u0060, \u0060all:all\u0060",
         "operationId": "GetCampaign",
         "parameters": [
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Optional comma-separated list of top-level fields to return (omits unrequested fields to reduce response size; invalid field names return 400).",
+            "schema": {
+              "maxLength": 1000,
+              "minLength": 1,
+              "type": "string",
+              "example": "id,name,status,not_sending_status,timestamp_updated"
+            },
+            "example": "id,name,status,not_sending_status,timestamp_updated"
+          },
           {
             "name": "id",
             "in": "path",
@@ -6971,7 +6995,7 @@
           "Email"
         ],
         "summary": "Reply to an email",
-        "description": "Send a reply to an email. This endpoint can be used to send an email only as a reply to an existing email. In order to reply to an email, please specify the \u0060reyply_to_uuid\u0060 field, and your email will be sent as a reply to that email. The \u0060reyply_to_uuid\u0060 field represents the \u0060id\u0060 field of an existing email, which is being returned to you in all the \u0060/email\u0060 endpoints. When the send fails, the 400 response also carries \u0060display_message\u0060 and \u0060send_outcome_unknown\u0060: True when the email may have been sent even though the send failed: check the mailbox\u0027s Sent folder before sending it again.\n\n\nRequires one of the following scopes: \u0060emails:create\u0060, \u0060emails:all\u0060, \u0060all:create\u0060, \u0060all:all\u0060",
+        "description": "Send a reply to an email. This endpoint can be used to send an email only as a reply to an existing email. In order to reply to an email, please specify the \u0060reyply_to_uuid\u0060 field, and your email will be sent as a reply to that email. The \u0060reyply_to_uuid\u0060 field represents the \u0060id\u0060 field of an existing email, which is being returned to you in all the \u0060/email\u0060 endpoints. When the send fails, the 400 response also carries \u0060display_message\u0060 and \u0060send_outcome_unknown\u0060: True when the email may have been sent even though the send failed: check the mailbox\u0027s Sent folder before sending it again. Such a response also has \u0060code: send_outcome_unknown\u0060 and the \u0060email_id\u0060 of the email to look for.\n\n\nRequires one of the following scopes: \u0060emails:create\u0060, \u0060emails:all\u0060, \u0060all:create\u0060, \u0060all:all\u0060",
         "operationId": "ReplyToEmail",
         "requestBody": {
           "content": {
@@ -7421,6 +7445,18 @@
                 "value": false
               }
             }
+          },
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Optional comma-separated list of top-level fields to return (omits unrequested fields to reduce response size; invalid field names return 400).",
+            "schema": {
+              "maxLength": 1000,
+              "minLength": 1,
+              "type": "string",
+              "example": "id,thread_id,timestamp_email,subject,content_preview,is_unread"
+            },
+            "example": "id,thread_id,timestamp_email,subject,content_preview,is_unread"
           }
         ],
         "responses": {
@@ -7486,6 +7522,18 @@
         "description": "Requires one of the following scopes: \u0060emails:read\u0060, \u0060emails:all\u0060, \u0060all:read\u0060, \u0060all:all\u0060",
         "operationId": "GetEmail",
         "parameters": [
+          {
+            "name": "fields",
+            "in": "query",
+            "description": "Optional comma-separated list of top-level fields to return (omits unrequested fields to reduce response size; invalid field names return 400).",
+            "schema": {
+              "maxLength": 1000,
+              "minLength": 1,
+              "type": "string",
+              "example": "id,subject,timestamp_email,is_unread,i_status"
+            },
+            "example": "id,subject,timestamp_email,is_unread,i_status"
+          },
           {
             "name": "id",
             "in": "path",
@@ -7700,6 +7748,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/DeleteEmail429Response"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The deletion could not be confirmed yet. It is recorded and completes on its own; retrying the request is safe.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteEmail503Response"
                 }
               }
             }
@@ -13108,8 +13166,7 @@
                 "$ref": "#/components/schemas/CreateWebhookRequest"
               }
             }
-          },
-          "required": true
+          }
         },
         "responses": {
           "200": {
@@ -13123,7 +13180,7 @@
             }
           },
           "400": {
-            "description": "Invalid request body (e.g. missing required fields, or invalid field values)",
+            "description": "Invalid request (e.g. missing or conflicting fields). \u0060code\u0060 is \u0060slack_webhook_deprecated\u0060 when a Slack incoming webhook URL is refused.",
             "content": {
               "application/json": {
                 "schema": {
@@ -13158,6 +13215,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/CreateWebhook404Response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The Slack connection or channel cannot be used (code \u0060slack_destination_invalid\u0060)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateWebhook422Response"
                 }
               }
             }
@@ -13289,6 +13356,16 @@
               }
             }
           },
+          "400": {
+            "description": "Invalid request (e.g. missing or conflicting fields). \u0060code\u0060 is \u0060slack_webhook_deprecated\u0060 when a Slack incoming webhook URL is refused.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatchWebhook400Response"
+                }
+              }
+            }
+          },
           "401": {
             "description": "This request is unauthorized (either the Authorization header is missing or invalid, or the API key has been revoked)",
             "content": {
@@ -13315,6 +13392,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PatchWebhook404Response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The Slack connection or channel cannot be used (code \u0060slack_destination_invalid\u0060)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatchWebhook422Response"
                 }
               }
             }
@@ -13547,7 +13634,7 @@
           "Webhook"
         ],
         "summary": "Resume a webhook",
-        "description": "Resume a webhook that was disabled due to repeated delivery failures\n\n\nRequires one of the following scopes: \u0060webhooks:update\u0060, \u0060webhooks:all\u0060, \u0060all:update\u0060, \u0060all:all\u0060",
+        "description": "Resume a webhook that was disabled due to repeated delivery failures. A Slack app webhook resumes only when its Slack connection and channel can be used again.\n\n\nRequires one of the following scopes: \u0060webhooks:update\u0060, \u0060webhooks:all\u0060, \u0060all:update\u0060, \u0060all:all\u0060",
         "operationId": "ResumeWebhook",
         "parameters": [
           {
@@ -13602,12 +13689,114 @@
               }
             }
           },
+          "422": {
+            "description": "The Slack connection or channel cannot be used (code \u0060slack_destination_invalid\u0060)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResumeWebhook422Response"
+                }
+              }
+            }
+          },
           "429": {
             "description": "You have exceeded the rate limit. Please check the rate limit docs for more information.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ResumeWebhook429Response"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/webhooks/migrate-to-slack-app": {
+      "post": {
+        "tags": [
+          "Webhook"
+        ],
+        "summary": "Move Slack incoming webhooks to the Slack app",
+        "description": "Moves webhooks that post to a Slack incoming webhook URL onto the Slack app in one step: they keep their name, campaign and events, post to the given Slack channel, and are reactivated. Pick them by \u0060webhook_ids\u0060, by \u0060source_target_hook_url\u0060, or both. Nothing changes when any picked webhook is missing or is not a Slack incoming webhook.\n\n\nRequires one of the following scopes: \u0060webhooks:update\u0060, \u0060webhooks:all\u0060, \u0060all:update\u0060, \u0060all:all\u0060",
+        "operationId": "MigrateWebhooksToSlackApp",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MigrateWebhooksToSlackAppRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MigrateWebhooksToSlackApp200Response"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request (e.g. missing or conflicting fields). \u0060code\u0060 is \u0060slack_webhook_deprecated\u0060 when a Slack incoming webhook URL is refused.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MigrateWebhooksToSlackApp400Response"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "This request is unauthorized (either the Authorization header is missing or invalid, or the API key has been revoked)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MigrateWebhooksToSlackApp401Response"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "This request cannot be fulfilled because the workspace does not have an active paid plan",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MigrateWebhooksToSlackApp402Response"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested resource was not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MigrateWebhooksToSlackApp404Response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The Slack connection or channel cannot be used (code \u0060slack_destination_invalid\u0060)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MigrateWebhooksToSlackApp422Response"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "You have exceeded the rate limit. Please check the rate limit docs for more information.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MigrateWebhooksToSlackApp429Response"
                 }
               }
             }
@@ -27494,7 +27683,7 @@
           "InAppMessage"
         ],
         "summary": "Update an in-app message",
-        "description": "Replaces the fields sent; nested objects are sent whole. A published message only takes a new name until it is stopped.\n\n\nRequires one of the following scopes: \u0060lifecycle_in_app_messages:update\u0060, \u0060lifecycle_in_app_messages:all\u0060, \u0060all:update\u0060, \u0060all:all\u0060",
+        "description": "Replaces the fields sent; nested objects are sent whole. A published message only takes a new name or priority until it is stopped.\n\n\nRequires one of the following scopes: \u0060lifecycle_in_app_messages:update\u0060, \u0060lifecycle_in_app_messages:all\u0060, \u0060all:update\u0060, \u0060all:all\u0060",
         "operationId": "UpdateInAppMessage",
         "parameters": [
           {
@@ -35604,7 +35793,7 @@
           "Contact"
         ],
         "summary": "Enrich contacts in bulk",
-        "description": "Looks up to 100 contacts by email in the Instantly lead database and fills their blank first name, last name and the \u0060job_title\u0060, \u0060seniority\u0060, \u0060department\u0060, \u0060company\u0060, \u0060company_domain\u0060, \u0060company_size\u0060, \u0060linkedin_url\u0060 and \u0060location\u0060 custom attributes. Values set when the lookup starts are kept. The first time a contact gains a field, an empty \u0060enriched_at\u0060 attribute is set to the UTC date (YYYY-MM-DD); an existing value is kept. Calls are rate limited per workspace: API-key calls are refused once the workspace has made 20 enrich calls on this path in the last minute.\n\n\nRequires one of the following scopes: \u0060lifecycle_contacts:update\u0060, \u0060lifecycle_contacts:all\u0060, \u0060all:update\u0060, \u0060all:all\u0060",
+        "description": "Looks up to 100 contacts by email in the Instantly lead database and fills their blank first name, last name and the \u0060job_title\u0060, \u0060seniority\u0060, \u0060department\u0060, \u0060company\u0060, \u0060company_domain\u0060, \u0060company_size\u0060, \u0060linkedin_url\u0060, \u0060location\u0060 and \u0060industry\u0060 custom attributes. Values set when the lookup starts are kept. The first time a contact gains a field, an empty \u0060enriched_at\u0060 attribute is set to the UTC date (YYYY-MM-DD); an existing value is kept. Once enrichment is done with a contact, an empty \u0060enrich_checked_at\u0060 is set to the same date. Calls are rate limited per workspace: API-key calls are refused once the workspace has made 20 enrich calls on this path in the last minute.\n\n\nRequires one of the following scopes: \u0060lifecycle_contacts:update\u0060, \u0060lifecycle_contacts:all\u0060, \u0060all:update\u0060, \u0060all:all\u0060",
         "operationId": "BulkEnrichContacts",
         "requestBody": {
           "content": {
@@ -37579,6 +37768,16 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "The provider behind this request is under maintenance; retry later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateSuperSearchEnrichment503Response"
+                }
+              }
+            }
           }
         }
       }
@@ -38389,7 +38588,7 @@
             }
           },
           "503": {
-            "description": "Another request with the same idempotency_key is still starting the run; retry after the Retry-After seconds",
+            "description": "Another request with the same idempotency_key is still starting the run (retry after the Retry-After seconds), or the provider is under maintenance (\u0060code\u0060 is \u0060integration_under_maintenance\u0060)",
             "content": {
               "application/json": {
                 "schema": {
@@ -42635,7 +42834,6 @@
         "required": [
           "id",
           "organization",
-          "target_hook_url",
           "timestamp_created"
         ],
         "type": "object",
@@ -42670,13 +42868,70 @@
           },
           "target_hook_url": {
             "pattern": "^https?://",
-            "type": "string",
-            "description": "Target URL to send webhook payloads",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Target URL to send webhook payloads. Required unless \u0060delivery_type\u0060 is \u0060slack_app\u0060, where it is null. New Slack notifications should use the Slack app (\u0060slack_connection_id\u0060 and \u0060slack_channel_id\u0060) rather than a Slack incoming webhook URL.",
             "example": "https://webhook.site/unique-url",
             "x-client-original-format": "uri"
           },
+          "delivery_type": {
+            "$ref": "#/components/schemas/WebhookDeliveryType"
+          },
+          "slack_connection_id": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Slack app connection that posts the events. Required when \u0060delivery_type\u0060 is \u0060slack_app\u0060.",
+            "example": "f9cc070d-8dba-4341-b847-f083c358e460"
+          },
+          "slack_channel_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Slack channel that receives the events. Required when \u0060delivery_type\u0060 is \u0060slack_app\u0060.",
+            "example": "C0123456789"
+          },
+          "slack_channel_name": {
+            "maxLength": 200,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Display name of the Slack channel, for \u0060slack_app\u0060 delivery.",
+            "example": "sales-alerts"
+          },
+          "is_legacy_slack_webhook": {
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Whether this webhook posts to a Slack incoming webhook URL. Such webhooks can move to the Slack app with \u0060POST /api/v2/webhooks/migrate-to-slack-app\u0060.",
+            "readOnly": true,
+            "example": false
+          },
           "event_type": {
             "$ref": "#/components/schemas/WebhookEventType"
+          },
+          "overlapping_legacy_ids": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "examples": [
+                "f9cc070d-8dba-4341-b847-f083c358e460"
+              ],
+              "type": "string",
+              "example": "f9cc070d-8dba-4341-b847-f083c358e460"
+            },
+            "description": "Returned when a Slack app webhook is created: active Slack incoming webhooks of the workspace that fire for some of the same events. Remove them with \u0060DELETE /api/v2/webhooks/:id\u0060 to avoid duplicate Slack messages.",
+            "readOnly": true
           },
           "custom_interest_value": {
             "type": [
@@ -44090,6 +44345,7 @@
           "pages",
           "schedule",
           "goal",
+          "priority",
           "timestamp_created",
           "timestamp_updated",
           "timestamp_published"
@@ -44141,6 +44397,9 @@
           },
           "goal": {
             "$ref": "#/components/schemas/InAppMessageGoalProperty"
+          },
+          "priority": {
+            "$ref": "#/components/schemas/InAppMessagePriority"
           },
           "timestamp_created": {
             "type": "string",
@@ -52144,6 +52403,22 @@
             "type": "boolean",
             "description": "Whether Slack notifications are enabled for this Deliverability Agent."
           },
+          "target_channel_id": {
+            "maxLength": 100,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Slack channel to post to. When unset, the channel picked when the Slack connection was authorized is used."
+          },
+          "target_channel_name": {
+            "maxLength": 200,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Display name of \u0060target_channel_id\u0060"
+          },
           "connection_name": {
             "type": "string",
             "description": "Deprecated. Kept only so previously stored values round-trip."
@@ -52341,6 +52616,22 @@
           "enabled": {
             "type": "boolean",
             "description": "Whether Slack notifications are enabled for this Deliverability Agent."
+          },
+          "target_channel_id": {
+            "maxLength": 100,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Slack channel to post to. When unset, the channel picked when the Slack connection was authorized is used."
+          },
+          "target_channel_name": {
+            "maxLength": 200,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Display name of \u0060target_channel_id\u0060"
           },
           "connection_name": {
             "type": "string",
@@ -54774,6 +55065,16 @@
           },
           "ssl_status": {
             "$ref": "#/components/schemas/CreateAccount400ResponseSslStatus"
+          },
+          "verification": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreateAccount400ResponseVerificationItem"
+            },
+            "description": "TXT record that proves ownership of the host, when \u0060ssl_status\u0060 is \u0060fix-needs-txt\u0060"
+          },
+          "probe_status": {
+            "$ref": "#/components/schemas/CreateAccount400ResponseProbeStatus"
           }
         }
       },
@@ -54984,6 +55285,16 @@
           },
           "ssl_status": {
             "$ref": "#/components/schemas/CreateAccount503ResponseSslStatus"
+          },
+          "verification": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreateAccount503ResponseVerificationItem"
+            },
+            "description": "TXT record that proves ownership of the host, when \u0060ssl_status\u0060 is \u0060fix-needs-txt\u0060"
+          },
+          "probe_status": {
+            "$ref": "#/components/schemas/CreateAccount503ResponseProbeStatus"
           }
         }
       },
@@ -55289,6 +55600,222 @@
         },
         "additionalProperties": false
       },
+      "PatchAccount200Response": {
+        "title": "Account",
+        "required": [
+          "email",
+          "timestamp_created",
+          "timestamp_updated",
+          "first_name",
+          "last_name",
+          "organization",
+          "warmup_status",
+          "provider_code",
+          "setup_pending",
+          "is_managed_account"
+        ],
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "Email address of the account",
+            "example": "user@example.com",
+            "x-client-original-format": "email"
+          },
+          "timestamp_created": {
+            "type": "string",
+            "description": "Timestamp when the account was created",
+            "format": "date-time",
+            "readOnly": true,
+            "example": "1970-01-01T00:00:00.000Z"
+          },
+          "timestamp_updated": {
+            "type": "string",
+            "description": "Timestamp when the account was last updated",
+            "format": "date-time",
+            "readOnly": true,
+            "example": "1970-01-01T00:00:00.000Z"
+          },
+          "first_name": {
+            "type": "string",
+            "description": "First name associated with the account",
+            "example": "John"
+          },
+          "last_name": {
+            "type": "string",
+            "description": "Last name associated with the account",
+            "example": "Doe"
+          },
+          "warmup": {
+            "$ref": "#/components/schemas/AccountWarmup"
+          },
+          "added_by": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "User ID who added the account",
+            "readOnly": true,
+            "example": "f9cc070d-8dba-4341-b847-f083c358e460"
+          },
+          "daily_limit": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Daily email sending limit",
+            "example": 100
+          },
+          "daily_limit_max": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Maximum daily email sending limit for AirMail accounts",
+            "readOnly": true,
+            "example": 100
+          },
+          "warmup_limit_max": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Maximum daily warmup sending limit for AirMail accounts",
+            "readOnly": true,
+            "example": 100
+          },
+          "modified_by": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "User ID who last modified the account",
+            "readOnly": true,
+            "example": "f9cc070d-8dba-4341-b847-f083c358e460"
+          },
+          "tracking_domain_name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Tracking domain",
+            "example": "example.com"
+          },
+          "tracking_domain_status": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Tracking domain status",
+            "example": "active"
+          },
+          "status": {
+            "$ref": "#/components/schemas/AccountStatus"
+          },
+          "enable_slow_ramp": {
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Whether to enable slow ramp up for sending limits",
+            "example": false
+          },
+          "inbox_placement_test_limit": {
+            "minimum": 0,
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "The limit for inbox placement tests",
+            "example": 10
+          },
+          "organization": {
+            "type": "string",
+            "description": "Organization ID that owns this account",
+            "readOnly": true,
+            "example": "f9cc070d-8dba-4341-b847-f083c358e460"
+          },
+          "warmup_status": {
+            "$ref": "#/components/schemas/AccountWarmupStatus"
+          },
+          "status_message": {
+            "$ref": "#/components/schemas/AccountStatusMessage"
+          },
+          "timestamp_warmup_start": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Timestamp when warmup was started",
+            "format": "date-time",
+            "readOnly": true,
+            "example": "1970-01-01T00:00:00.000Z"
+          },
+          "provider_code": {
+            "$ref": "#/components/schemas/AccountProviderCode"
+          },
+          "setup_pending": {
+            "type": "boolean",
+            "description": "Whether account setup is pending",
+            "readOnly": true,
+            "example": false
+          },
+          "is_managed_account": {
+            "type": "boolean",
+            "description": "Whether this is a managed account",
+            "readOnly": true,
+            "example": false
+          },
+          "stat_warmup_score": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Warmup score for the account",
+            "readOnly": true,
+            "example": 85
+          },
+          "sending_gap": {
+            "maximum": 1440,
+            "minimum": 0,
+            "type": "number",
+            "description": "The gap between emails sent from this account in minutes (minimum wait time when used with multiple campaigns)",
+            "example": 10
+          },
+          "signature": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Email signature for the account",
+            "example": "Best regards, John Doe"
+          },
+          "reply_to": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Custom reply-to email address for the account",
+            "example": "reply@example.com",
+            "x-client-original-format": "email"
+          },
+          "autofix_failed": {
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Whether automatic reconnection attempts have failed. null = in progress, true = failed, false = succeeded.",
+            "readOnly": true,
+            "example": false
+          }
+        },
+        "additionalProperties": false,
+        "description": "An email account that can be used to send campaigns",
+        "x-tags": [
+          "Schemas",
+          "Account"
+        ]
+      },
       "PatchAccount400Response": {
         "required": [
           "statusCode",
@@ -55404,6 +55931,16 @@
           },
           "ssl_status": {
             "$ref": "#/components/schemas/PatchAccount400ResponseSslStatus"
+          },
+          "verification": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PatchAccount400ResponseVerificationItem"
+            },
+            "description": "TXT record that proves ownership of the host, when \u0060ssl_status\u0060 is \u0060fix-needs-txt\u0060"
+          },
+          "probe_status": {
+            "$ref": "#/components/schemas/PatchAccount400ResponseProbeStatus"
           }
         }
       },
@@ -55614,6 +56151,16 @@
           },
           "ssl_status": {
             "$ref": "#/components/schemas/PatchAccount503ResponseSslStatus"
+          },
+          "verification": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PatchAccount503ResponseVerificationItem"
+            },
+            "description": "TXT record that proves ownership of the host, when \u0060ssl_status\u0060 is \u0060fix-needs-txt\u0060"
+          },
+          "probe_status": {
+            "$ref": "#/components/schemas/PatchAccount503ResponseProbeStatus"
           }
         }
       },
@@ -64992,6 +65539,14 @@
             "type": "string",
             "example": "Unable to fetch forwarded attachment: pricing.pdf"
           },
+          "email_id": {
+            "examples": [
+              "f9cc070d-8dba-4341-b847-f083c358e460"
+            ],
+            "type": "string",
+            "description": "Set with \u0060code: send_outcome_unknown\u0060: the id of the email that may have been sent. Check the mailbox\u0027s Sent folder for it before sending the email again.",
+            "example": "f9cc070d-8dba-4341-b847-f083c358e460"
+          },
           "attachment_ids": {
             "type": "array",
             "items": {
@@ -65512,6 +66067,29 @@
             ],
             "type": "string",
             "example": "Rate limit exceeded"
+          }
+        }
+      },
+      "DeleteEmail503Response": {
+        "required": [
+          "statusCode",
+          "error",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "$ref": "#/components/schemas/DeleteEmail503ResponseStatusCode"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ServiceUnavailableError"
+          },
+          "message": {
+            "examples": [
+              "Email deletion could not be confirmed, please retry"
+            ],
+            "type": "string",
+            "example": "Email deletion could not be confirmed, please retry"
           }
         }
       },
@@ -69495,6 +70073,22 @@
           },
           "esg_code": {
             "$ref": "#/components/schemas/ListLeadsRequestEsgCode"
+          },
+          "fields": {
+            "maxItems": 50,
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ListLeadsRequestFieldsItem"
+            },
+            "description": "Optional list of top-level lead fields to return (omits unrequested fields such as custom variable \u0060payload\u0060 to reduce response size).",
+            "example": [
+              "id",
+              "email",
+              "status",
+              "lt_interest_status",
+              "timestamp_updated"
+            ]
           }
         }
       },
@@ -73702,9 +74296,6 @@
       },
       "CreateWebhookRequest": {
         "title": "CreateWebhook",
-        "required": [
-          "target_hook_url"
-        ],
         "type": "object",
         "properties": {
           "campaign": {
@@ -73725,10 +74316,43 @@
           },
           "target_hook_url": {
             "pattern": "^https?://",
-            "type": "string",
-            "description": "Target URL to send webhook payloads",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Target URL to send webhook payloads. Required unless \u0060delivery_type\u0060 is \u0060slack_app\u0060, where it is null. New Slack notifications should use the Slack app (\u0060slack_connection_id\u0060 and \u0060slack_channel_id\u0060) rather than a Slack incoming webhook URL.",
             "example": "https://webhook.site/unique-url",
             "x-client-original-format": "uri"
+          },
+          "delivery_type": {
+            "$ref": "#/components/schemas/CreateWebhookRequestDeliveryType"
+          },
+          "slack_connection_id": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Slack app connection that posts the events. Required when \u0060delivery_type\u0060 is \u0060slack_app\u0060.",
+            "example": "f9cc070d-8dba-4341-b847-f083c358e460"
+          },
+          "slack_channel_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Slack channel that receives the events. Required when \u0060delivery_type\u0060 is \u0060slack_app\u0060.",
+            "example": "C0123456789"
+          },
+          "slack_channel_name": {
+            "maxLength": 200,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Display name of the Slack channel, for \u0060slack_app\u0060 delivery.",
+            "example": "sales-alerts"
           },
           "event_type": {
             "$ref": "#/components/schemas/CreateWebhookRequestEventType"
@@ -73759,17 +74383,20 @@
           "statusCode": {
             "$ref": "#/components/schemas/CreateWebhook400ResponseStatusCode"
           },
+          "code": {
+            "type": "string",
+            "example": "slack_webhook_deprecated"
+          },
           "error": {
-            "$ref": "#/components/schemas/BadRequestError"
+            "type": "string",
+            "example": "Bad Request"
           },
           "message": {
-            "examples": [
-              "body must have required property \u0027name\u0027"
-            ],
             "type": "string",
-            "example": "body must have required property \u0027name\u0027"
+            "example": "Slack incoming webhooks are no longer accepted for new setups. Connect the Slack app and pass slack_connection_id and slack_channel_id."
           }
-        }
+        },
+        "description": "Invalid request (e.g. missing or conflicting fields). \u0060code\u0060 is \u0060slack_webhook_deprecated\u0060 when a Slack incoming webhook URL is refused."
       },
       "CreateWebhook401Response": {
         "required": [
@@ -73839,6 +74466,35 @@
             "example": "Resource not found"
           }
         }
+      },
+      "CreateWebhook422Response": {
+        "required": [
+          "statusCode",
+          "error",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "$ref": "#/components/schemas/CreateWebhook422ResponseStatusCode"
+          },
+          "error": {
+            "type": "string",
+            "example": "Unprocessable Entity"
+          },
+          "code": {
+            "type": "string",
+            "example": "slack_destination_invalid"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/CreateWebhook422ResponseReason"
+          },
+          "message": {
+            "type": "string",
+            "example": "The Slack app cannot post in this channel."
+          }
+        },
+        "description": "The Slack connection or channel cannot be used (code \u0060slack_destination_invalid\u0060)"
       },
       "CreateWebhook429Response": {
         "required": [
@@ -73977,10 +74633,43 @@
           },
           "target_hook_url": {
             "pattern": "^https?://",
-            "type": "string",
-            "description": "Target URL to send webhook payloads",
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Target URL to send webhook payloads. Required unless \u0060delivery_type\u0060 is \u0060slack_app\u0060, where it is null. New Slack notifications should use the Slack app (\u0060slack_connection_id\u0060 and \u0060slack_channel_id\u0060) rather than a Slack incoming webhook URL.",
             "example": "https://webhook.site/unique-url",
             "x-client-original-format": "uri"
+          },
+          "delivery_type": {
+            "$ref": "#/components/schemas/PatchWebhookRequestDeliveryType"
+          },
+          "slack_connection_id": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Slack app connection that posts the events. Required when \u0060delivery_type\u0060 is \u0060slack_app\u0060.",
+            "example": "f9cc070d-8dba-4341-b847-f083c358e460"
+          },
+          "slack_channel_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Slack channel that receives the events. Required when \u0060delivery_type\u0060 is \u0060slack_app\u0060.",
+            "example": "C0123456789"
+          },
+          "slack_channel_name": {
+            "maxLength": 200,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Display name of the Slack channel, for \u0060slack_app\u0060 delivery.",
+            "example": "sales-alerts"
           },
           "event_type": {
             "$ref": "#/components/schemas/PatchWebhookRequestEventType"
@@ -73998,6 +74687,32 @@
           }
         },
         "additionalProperties": false
+      },
+      "PatchWebhook400Response": {
+        "required": [
+          "statusCode",
+          "error",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "$ref": "#/components/schemas/PatchWebhook400ResponseStatusCode"
+          },
+          "code": {
+            "type": "string",
+            "example": "slack_webhook_deprecated"
+          },
+          "error": {
+            "type": "string",
+            "example": "Bad Request"
+          },
+          "message": {
+            "type": "string",
+            "example": "Slack incoming webhooks are no longer accepted for new setups. Connect the Slack app and pass slack_connection_id and slack_channel_id."
+          }
+        },
+        "description": "Invalid request (e.g. missing or conflicting fields). \u0060code\u0060 is \u0060slack_webhook_deprecated\u0060 when a Slack incoming webhook URL is refused."
       },
       "PatchWebhook401Response": {
         "required": [
@@ -74067,6 +74782,35 @@
             "example": "Resource not found"
           }
         }
+      },
+      "PatchWebhook422Response": {
+        "required": [
+          "statusCode",
+          "error",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "$ref": "#/components/schemas/PatchWebhook422ResponseStatusCode"
+          },
+          "error": {
+            "type": "string",
+            "example": "Unprocessable Entity"
+          },
+          "code": {
+            "type": "string",
+            "example": "slack_destination_invalid"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/PatchWebhook422ResponseReason"
+          },
+          "message": {
+            "type": "string",
+            "example": "The Slack app cannot post in this channel."
+          }
+        },
+        "description": "The Slack connection or channel cannot be used (code \u0060slack_destination_invalid\u0060)"
       },
       "PatchWebhook429Response": {
         "required": [
@@ -74472,6 +75216,35 @@
           }
         }
       },
+      "ResumeWebhook422Response": {
+        "required": [
+          "statusCode",
+          "error",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "$ref": "#/components/schemas/ResumeWebhook422ResponseStatusCode"
+          },
+          "error": {
+            "type": "string",
+            "example": "Unprocessable Entity"
+          },
+          "code": {
+            "type": "string",
+            "example": "slack_destination_invalid"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/ResumeWebhook422ResponseReason"
+          },
+          "message": {
+            "type": "string",
+            "example": "The Slack app cannot post in this channel."
+          }
+        },
+        "description": "The Slack connection or channel cannot be used (code \u0060slack_destination_invalid\u0060)"
+      },
       "ResumeWebhook429Response": {
         "required": [
           "statusCode",
@@ -74482,6 +75255,208 @@
         "properties": {
           "statusCode": {
             "$ref": "#/components/schemas/ResumeWebhook429ResponseStatusCode"
+          },
+          "error": {
+            "$ref": "#/components/schemas/TooManyRequestsError"
+          },
+          "message": {
+            "examples": [
+              "Rate limit exceeded"
+            ],
+            "type": "string",
+            "example": "Rate limit exceeded"
+          }
+        }
+      },
+      "MigrateWebhooksToSlackAppRequest": {
+        "required": [
+          "slack_connection_id",
+          "slack_channel_id"
+        ],
+        "type": "object",
+        "properties": {
+          "webhook_ids": {
+            "maxItems": 100,
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "f9cc070d-8dba-4341-b847-f083c358e460"
+            },
+            "description": "Webhooks to move",
+            "example": [
+              "f9cc070d-8dba-4341-b847-f083c358e460"
+            ]
+          },
+          "source_target_hook_url": {
+            "type": "string",
+            "description": "Moves every webhook of the workspace that posts to exactly this Slack incoming webhook URL",
+            "example": "https://hooks.slack.com/services/T000/B000/XXXX",
+            "x-client-original-format": "uri"
+          },
+          "slack_connection_id": {
+            "type": "string",
+            "description": "Slack app connection to post with",
+            "example": "f9cc070d-8dba-4341-b847-f083c358e460"
+          },
+          "slack_channel_id": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string",
+            "description": "Slack channel to post to",
+            "example": "C0123456789"
+          },
+          "slack_channel_name": {
+            "maxLength": 200,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Display name of the channel",
+            "example": "sales-alerts"
+          },
+          "send_test_message": {
+            "type": "boolean",
+            "description": "Post a test message to the channel first; nothing moves when it fails",
+            "example": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "MigrateWebhooksToSlackApp400Response": {
+        "required": [
+          "statusCode",
+          "error",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "$ref": "#/components/schemas/MigrateWebhooksToSlackApp400ResponseStatusCode"
+          },
+          "code": {
+            "type": "string",
+            "example": "slack_webhook_deprecated"
+          },
+          "error": {
+            "type": "string",
+            "example": "Bad Request"
+          },
+          "message": {
+            "type": "string",
+            "example": "Slack incoming webhooks are no longer accepted for new setups. Connect the Slack app and pass slack_connection_id and slack_channel_id."
+          }
+        },
+        "description": "Invalid request (e.g. missing or conflicting fields). \u0060code\u0060 is \u0060slack_webhook_deprecated\u0060 when a Slack incoming webhook URL is refused."
+      },
+      "MigrateWebhooksToSlackApp401Response": {
+        "required": [
+          "statusCode",
+          "error",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "$ref": "#/components/schemas/MigrateWebhooksToSlackApp401ResponseStatusCode"
+          },
+          "error": {
+            "$ref": "#/components/schemas/UnauthorizedError"
+          },
+          "message": {
+            "examples": [
+              "Missing Authorization header"
+            ],
+            "type": "string",
+            "example": "Missing Authorization header"
+          }
+        }
+      },
+      "MigrateWebhooksToSlackApp402Response": {
+        "required": [
+          "statusCode",
+          "error",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "$ref": "#/components/schemas/MigrateWebhooksToSlackApp402ResponseStatusCode"
+          },
+          "error": {
+            "$ref": "#/components/schemas/PaymentRequiredError"
+          },
+          "message": {
+            "examples": [
+              "Workspace does not have an active paid plan"
+            ],
+            "type": "string",
+            "example": "Workspace does not have an active paid plan"
+          }
+        }
+      },
+      "MigrateWebhooksToSlackApp404Response": {
+        "required": [
+          "statusCode",
+          "error",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "$ref": "#/components/schemas/MigrateWebhooksToSlackApp404ResponseStatusCode"
+          },
+          "error": {
+            "$ref": "#/components/schemas/NotFoundError"
+          },
+          "message": {
+            "examples": [
+              "Resource not found"
+            ],
+            "type": "string",
+            "example": "Resource not found"
+          }
+        }
+      },
+      "MigrateWebhooksToSlackApp422Response": {
+        "required": [
+          "statusCode",
+          "error",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "$ref": "#/components/schemas/MigrateWebhooksToSlackApp422ResponseStatusCode"
+          },
+          "error": {
+            "type": "string",
+            "example": "Unprocessable Entity"
+          },
+          "code": {
+            "type": "string",
+            "example": "slack_destination_invalid"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/MigrateWebhooksToSlackApp422ResponseReason"
+          },
+          "message": {
+            "type": "string",
+            "example": "The Slack app cannot post in this channel."
+          }
+        },
+        "description": "The Slack connection or channel cannot be used (code \u0060slack_destination_invalid\u0060)"
+      },
+      "MigrateWebhooksToSlackApp429Response": {
+        "required": [
+          "statusCode",
+          "error",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "$ref": "#/components/schemas/MigrateWebhooksToSlackApp429ResponseStatusCode"
           },
           "error": {
             "$ref": "#/components/schemas/TooManyRequestsError"
@@ -95211,6 +96186,9 @@
           },
           "goal": {
             "$ref": "#/components/schemas/CreateInAppMessageRequestGoal"
+          },
+          "priority": {
+            "$ref": "#/components/schemas/CreateInAppMessageRequestPriority"
           }
         },
         "additionalProperties": false
@@ -95840,6 +96818,9 @@
           },
           "goal": {
             "$ref": "#/components/schemas/UpdateInAppMessageRequestGoal"
+          },
+          "priority": {
+            "$ref": "#/components/schemas/UpdateInAppMessageRequestPriority"
           }
         },
         "additionalProperties": false
@@ -95990,7 +96971,7 @@
           },
           "message": {
             "type": "string",
-            "example": "Only the name of a published message can change. Stop it to edit it."
+            "example": "Only the name and priority of a published message can change. Stop it to edit it."
           },
           "code": {
             "type": "string",
@@ -113365,6 +114346,39 @@
           }
         }
       },
+      "CreateSuperSearchEnrichment503Response": {
+        "required": [
+          "statusCode",
+          "error",
+          "code",
+          "provider",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "type": "number",
+            "example": 503
+          },
+          "error": {
+            "type": "string",
+            "example": "integration_under_maintenance"
+          },
+          "code": {
+            "type": "string",
+            "example": "integration_under_maintenance"
+          },
+          "provider": {
+            "type": "string",
+            "example": "crunchbase"
+          },
+          "message": {
+            "type": "string",
+            "example": "The crunchbase integration is under maintenance. Please check back soon."
+          }
+        },
+        "description": "The provider behind this request is under maintenance; retry later."
+      },
       "UpdateEnrichmentSettingsForResourceRequest": {
         "type": "object",
         "properties": {
@@ -114953,6 +115967,20 @@
             ],
             "type": "string",
             "example": "Integration run is not ready; retry with the same idempotency key"
+          },
+          "code": {
+            "examples": [
+              "integration_under_maintenance"
+            ],
+            "type": "string",
+            "example": "integration_under_maintenance"
+          },
+          "provider": {
+            "examples": [
+              "crunchbase"
+            ],
+            "type": "string",
+            "example": "crunchbase"
           }
         }
       },
@@ -116450,6 +117478,25 @@
           }
         },
         "additionalProperties": false
+      },
+      "MigrateWebhooksToSlackApp200Response": {
+        "required": [
+          "migrated_count",
+          "items"
+        ],
+        "type": "object",
+        "properties": {
+          "migrated_count": {
+            "type": "number",
+            "example": 2
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Webhook"
+            }
+          }
+        }
       },
       "ListWorkspaceGroupMember200Response": {
         "required": [
@@ -128246,6 +129293,39 @@
         },
         "description": "What DNS returned for the host"
       },
+      "CreateAccount400ResponseVerificationItem": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "examples": [
+              "TXT"
+            ],
+            "type": "string",
+            "example": "TXT"
+          },
+          "domain": {
+            "examples": [
+              "_vercel.example.com"
+            ],
+            "type": "string",
+            "example": "_vercel.example.com"
+          },
+          "value": {
+            "examples": [
+              "vc-domain-verify=track.example.com,abc123"
+            ],
+            "type": "string",
+            "example": "vc-domain-verify=track.example.com,abc123"
+          },
+          "reason": {
+            "examples": [
+              "pending_domain_verification"
+            ],
+            "type": "string",
+            "example": "pending_domain_verification"
+          }
+        }
+      },
       "CreateAccount503ResponseObserved": {
         "type": "object",
         "properties": {
@@ -128287,6 +129367,39 @@
           }
         },
         "description": "What DNS returned for the host"
+      },
+      "CreateAccount503ResponseVerificationItem": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "examples": [
+              "TXT"
+            ],
+            "type": "string",
+            "example": "TXT"
+          },
+          "domain": {
+            "examples": [
+              "_vercel.example.com"
+            ],
+            "type": "string",
+            "example": "_vercel.example.com"
+          },
+          "value": {
+            "examples": [
+              "vc-domain-verify=track.example.com,abc123"
+            ],
+            "type": "string",
+            "example": "vc-domain-verify=track.example.com,abc123"
+          },
+          "reason": {
+            "examples": [
+              "pending_domain_verification"
+            ],
+            "type": "string",
+            "example": "pending_domain_verification"
+          }
+        }
       },
       "PatchAccountRequestWarmup": {
         "type": "object",
@@ -128357,6 +129470,39 @@
         },
         "description": "What DNS returned for the host"
       },
+      "PatchAccount400ResponseVerificationItem": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "examples": [
+              "TXT"
+            ],
+            "type": "string",
+            "example": "TXT"
+          },
+          "domain": {
+            "examples": [
+              "_vercel.example.com"
+            ],
+            "type": "string",
+            "example": "_vercel.example.com"
+          },
+          "value": {
+            "examples": [
+              "vc-domain-verify=track.example.com,abc123"
+            ],
+            "type": "string",
+            "example": "vc-domain-verify=track.example.com,abc123"
+          },
+          "reason": {
+            "examples": [
+              "pending_domain_verification"
+            ],
+            "type": "string",
+            "example": "pending_domain_verification"
+          }
+        }
+      },
       "PatchAccount503ResponseObserved": {
         "type": "object",
         "properties": {
@@ -128398,6 +129544,39 @@
           }
         },
         "description": "What DNS returned for the host"
+      },
+      "PatchAccount503ResponseVerificationItem": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "examples": [
+              "TXT"
+            ],
+            "type": "string",
+            "example": "TXT"
+          },
+          "domain": {
+            "examples": [
+              "_vercel.example.com"
+            ],
+            "type": "string",
+            "example": "_vercel.example.com"
+          },
+          "value": {
+            "examples": [
+              "vc-domain-verify=track.example.com,abc123"
+            ],
+            "type": "string",
+            "example": "vc-domain-verify=track.example.com,abc123"
+          },
+          "reason": {
+            "examples": [
+              "pending_domain_verification"
+            ],
+            "type": "string",
+            "example": "pending_domain_verification"
+          }
+        }
       },
       "EnableWarmupForAccountsRequestFilter": {
         "type": [
@@ -130820,6 +131999,24 @@
             ],
             "description": "App connection id of the Slack workspace used for daily reports. \u0060null\u0060 disconnects Slack.",
             "example": "f9cc070d-8dba-4341-b847-f083c358e460"
+          },
+          "slack_target_channel_id": {
+            "maxLength": 100,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Slack channel for daily reports. When unset, the channel picked when the Slack connection was authorized is used.",
+            "example": "C0123456789"
+          },
+          "slack_target_channel_name": {
+            "maxLength": 200,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Display name of \u0060slack_target_channel_id\u0060",
+            "example": "sales-reports"
           }
         },
         "description": "Configuration for the AI Sales Agent including memory, enrichment settings, outreach settings, and autonomy settings. If not provided, default configuration will be used."
@@ -130866,6 +132063,24 @@
             ],
             "description": "App connection id of the Slack workspace used for daily reports. \u0060null\u0060 disconnects Slack.",
             "example": "f9cc070d-8dba-4341-b847-f083c358e460"
+          },
+          "slack_target_channel_id": {
+            "maxLength": 100,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Slack channel for daily reports. When unset, the channel picked when the Slack connection was authorized is used.",
+            "example": "C0123456789"
+          },
+          "slack_target_channel_name": {
+            "maxLength": 200,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Display name of \u0060slack_target_channel_id\u0060",
+            "example": "sales-reports"
           }
         },
         "description": "Configuration for the AI Sales Agent including memory, enrichment settings, outreach settings, and autonomy settings. If not provided, default configuration will be used."
@@ -141589,6 +142804,11 @@
             ],
             "description": "Credits one action costs this workspace: 0 when it runs on the workspace key. Null when credentialSource is null.",
             "example": 0
+          },
+          "maintenance": {
+            "type": "boolean",
+            "description": "True while the provider is under maintenance: runs that use it are refused with a 503 until it recovers.",
+            "example": false
           },
           "actions": {
             "type": "array",
@@ -156867,6 +158087,30 @@
             "description": "Whether Slack notifications are enabled",
             "example": true
           },
+          "target_channel_id": {
+            "examples": [
+              "C0123456789"
+            ],
+            "maxLength": 100,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Slack channel to post to. When unset, the channel picked when the Slack connection was authorized is used.",
+            "example": "C0123456789"
+          },
+          "target_channel_name": {
+            "examples": [
+              "sales-alerts"
+            ],
+            "maxLength": 200,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Display name of \u0060target_channel_id\u0060",
+            "example": "sales-alerts"
+          },
           "connection_name": {
             "examples": [
               "My Connection"
@@ -157014,6 +158258,30 @@
             "type": "boolean",
             "description": "Whether Slack notifications are enabled",
             "example": true
+          },
+          "target_channel_id": {
+            "examples": [
+              "C0123456789"
+            ],
+            "maxLength": 100,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Slack channel to post to. When unset, the channel picked when the Slack connection was authorized is used.",
+            "example": "C0123456789"
+          },
+          "target_channel_name": {
+            "examples": [
+              "sales-alerts"
+            ],
+            "maxLength": 200,
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Display name of \u0060target_channel_id\u0060",
+            "example": "sales-alerts"
           },
           "connection_name": {
             "examples": [
@@ -164687,7 +165955,8 @@
           "journey-ai-build",
           "delete-leads",
           "delete-lead-label",
-          "move-leads-preview"
+          "move-leads-preview",
+          "in-app-ai-generate"
         ],
         "type": "string",
         "description": "Type of background job",
@@ -164705,7 +165974,8 @@
           "journey-ai-build": "AI journey build or edit",
           "delete-leads": "Delete Leads",
           "delete-lead-label": "Move the leads and emails of a deleted lead label",
-          "move-leads-preview": "Preview a send of leads to a campaign"
+          "move-leads-preview": "Preview a send of leads to a campaign",
+          "in-app-ai-generate": "AI in-app message generation"
         },
         "x-ms-enum": {
           "name": "BackgroundJobType",
@@ -164762,6 +166032,10 @@
             {
               "value": "move-leads-preview",
               "name": "MoveLeadsPreview"
+            },
+            {
+              "value": "in-app-ai-generate",
+              "name": "InAppAiGenerate"
             }
           ]
         }
@@ -164775,7 +166049,8 @@
           "subscriber-group-sync",
           "subscriber-group",
           "journey",
-          "lead-label"
+          "lead-label",
+          "in-app-message"
         ],
         "type": "string",
         "description": "Type of entity",
@@ -164788,7 +166063,8 @@
           "subscriber-group-sync": "The entity is a subscriber-group sync",
           "subscriber-group": "The entity is a subscriber group",
           "journey": "The entity is an email-marketing journey",
-          "lead-label": "The entity is a lead label"
+          "lead-label": "The entity is a lead label",
+          "in-app-message": "The entity is an in-app message"
         },
         "x-ms-enum": {
           "name": "BackgroundJobEntityType",
@@ -164825,6 +166101,10 @@
             {
               "value": "lead-label",
               "name": "LeadLabel"
+            },
+            {
+              "value": "in-app-message",
+              "name": "InAppMessage"
             }
           ]
         }
@@ -166009,6 +167289,32 @@
           ]
         }
       },
+      "WebhookDeliveryType": {
+        "enum": [
+          "http",
+          "slack_app"
+        ],
+        "type": [
+          "null",
+          "string"
+        ],
+        "description": "How events are delivered: \u0060http\u0060 posts the payload to \u0060target_hook_url\u0060; \u0060slack_app\u0060 posts a message to \u0060slack_channel_id\u0060 through the Slack connection \u0060slack_connection_id\u0060. Defaults to \u0060http\u0060, or to \u0060slack_app\u0060 when \u0060slack_connection_id\u0060 is set.",
+        "example": "http",
+        "x-ms-enum": {
+          "name": "WebhookDeliveryType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "http",
+              "name": "Http"
+            },
+            {
+              "value": "slack_app",
+              "name": "SlackApp"
+            }
+          ]
+        }
+      },
       "WebhookEventType": {
         "enum": [
           "all_events",
@@ -166808,6 +168114,39 @@
             {
               "value": "stopped",
               "name": "Stopped"
+            }
+          ]
+        }
+      },
+      "InAppMessagePriority": {
+        "enum": [
+          "high",
+          "medium",
+          "low",
+          "none"
+        ],
+        "type": "string",
+        "description": "Frequency cap priority. When the workspace has in-app caps enabled, a person stops seeing messages of this priority once the messages they saw reach its limit. \u0060none\u0060 is never capped. Defaults to \u0060medium\u0060.",
+        "example": "medium",
+        "x-ms-enum": {
+          "name": "InAppMessagePriority",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "high",
+              "name": "High"
+            },
+            {
+              "value": "medium",
+              "name": "Medium"
+            },
+            {
+              "value": "low",
+              "name": "Low"
+            },
+            {
+              "value": "none",
+              "name": "None"
             }
           ]
         }
@@ -172857,6 +174196,47 @@
           ]
         }
       },
+      "CreateAccount400ResponseProbeStatus": {
+        "examples": [
+          "ok"
+        ],
+        "enum": [
+          "ok",
+          "pending-attach",
+          "wait-cert",
+          "fix-not-ours",
+          "retry-network"
+        ],
+        "type": "string",
+        "description": "Why the host is not saved yet although it is attached: our edge does not serve it over HTTPS yet. Retry after \u0060Retry-After\u0060 seconds.",
+        "example": "ok",
+        "x-ms-enum": {
+          "name": "CreateAccount400ResponseProbeStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "ok",
+              "name": "Ok"
+            },
+            {
+              "value": "pending-attach",
+              "name": "PendingAttach"
+            },
+            {
+              "value": "wait-cert",
+              "name": "WaitCert"
+            },
+            {
+              "value": "fix-not-ours",
+              "name": "FixNotOurs"
+            },
+            {
+              "value": "retry-network",
+              "name": "RetryNetwork"
+            }
+          ]
+        }
+      },
       "CreateAccount401ResponseStatusCode": {
         "examples": [
           401
@@ -173120,6 +174500,47 @@
             {
               "value": "fail-unexpected",
               "name": "FailUnexpected"
+            }
+          ]
+        }
+      },
+      "CreateAccount503ResponseProbeStatus": {
+        "examples": [
+          "ok"
+        ],
+        "enum": [
+          "ok",
+          "pending-attach",
+          "wait-cert",
+          "fix-not-ours",
+          "retry-network"
+        ],
+        "type": "string",
+        "description": "Why the host is not saved yet although it is attached: our edge does not serve it over HTTPS yet. Retry after \u0060Retry-After\u0060 seconds.",
+        "example": "ok",
+        "x-ms-enum": {
+          "name": "CreateAccount503ResponseProbeStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "ok",
+              "name": "Ok"
+            },
+            {
+              "value": "pending-attach",
+              "name": "PendingAttach"
+            },
+            {
+              "value": "wait-cert",
+              "name": "WaitCert"
+            },
+            {
+              "value": "fix-not-ours",
+              "name": "FixNotOurs"
+            },
+            {
+              "value": "retry-network",
+              "name": "RetryNetwork"
             }
           ]
         }
@@ -173411,6 +174832,47 @@
           ]
         }
       },
+      "PatchAccount400ResponseProbeStatus": {
+        "examples": [
+          "ok"
+        ],
+        "enum": [
+          "ok",
+          "pending-attach",
+          "wait-cert",
+          "fix-not-ours",
+          "retry-network"
+        ],
+        "type": "string",
+        "description": "Why the host is not saved yet although it is attached: our edge does not serve it over HTTPS yet. Retry after \u0060Retry-After\u0060 seconds.",
+        "example": "ok",
+        "x-ms-enum": {
+          "name": "PatchAccount400ResponseProbeStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "ok",
+              "name": "Ok"
+            },
+            {
+              "value": "pending-attach",
+              "name": "PendingAttach"
+            },
+            {
+              "value": "wait-cert",
+              "name": "WaitCert"
+            },
+            {
+              "value": "fix-not-ours",
+              "name": "FixNotOurs"
+            },
+            {
+              "value": "retry-network",
+              "name": "RetryNetwork"
+            }
+          ]
+        }
+      },
       "PatchAccount401ResponseStatusCode": {
         "examples": [
           401
@@ -173654,6 +175116,47 @@
             {
               "value": "fail-unexpected",
               "name": "FailUnexpected"
+            }
+          ]
+        }
+      },
+      "PatchAccount503ResponseProbeStatus": {
+        "examples": [
+          "ok"
+        ],
+        "enum": [
+          "ok",
+          "pending-attach",
+          "wait-cert",
+          "fix-not-ours",
+          "retry-network"
+        ],
+        "type": "string",
+        "description": "Why the host is not saved yet although it is attached: our edge does not serve it over HTTPS yet. Retry after \u0060Retry-After\u0060 seconds.",
+        "example": "ok",
+        "x-ms-enum": {
+          "name": "PatchAccount503ResponseProbeStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "ok",
+              "name": "Ok"
+            },
+            {
+              "value": "pending-attach",
+              "name": "PendingAttach"
+            },
+            {
+              "value": "wait-cert",
+              "name": "WaitCert"
+            },
+            {
+              "value": "fix-not-ours",
+              "name": "FixNotOurs"
+            },
+            {
+              "value": "retry-network",
+              "name": "RetryNetwork"
             }
           ]
         }
@@ -179197,6 +180700,16 @@
         "type": "number",
         "example": 429
       },
+      "DeleteEmail503ResponseStatusCode": {
+        "examples": [
+          503
+        ],
+        "enum": [
+          503
+        ],
+        "type": "number",
+        "example": 503
+      },
       "CountUnreadEmails401ResponseStatusCode": {
         "examples": [
           401
@@ -180991,6 +182504,268 @@
           ]
         }
       },
+      "ListLeadsRequestFieldsItem": {
+        "enum": [
+          "id",
+          "timestamp_created",
+          "timestamp_updated",
+          "organization",
+          "campaign",
+          "status",
+          "email",
+          "personalization",
+          "website",
+          "last_name",
+          "first_name",
+          "company_name",
+          "job_title",
+          "phone",
+          "email_open_count",
+          "email_reply_count",
+          "email_click_count",
+          "company_domain",
+          "status_summary",
+          "payload",
+          "status_summary_subseq",
+          "last_step_from",
+          "last_step_id",
+          "last_step_timestamp_executed",
+          "email_opened_step",
+          "email_opened_variant",
+          "email_replied_step",
+          "email_replied_variant",
+          "email_clicked_step",
+          "email_clicked_variant",
+          "lt_interest_status",
+          "subsequence_id",
+          "verification_status",
+          "pl_value_lead",
+          "timestamp_added_subsequence",
+          "timestamp_last_contact",
+          "timestamp_last_open",
+          "timestamp_last_reply",
+          "timestamp_last_interest_change",
+          "timestamp_last_click",
+          "enrichment_status",
+          "list_id",
+          "last_contacted_from",
+          "uploaded_by_user",
+          "upload_method",
+          "assigned_to",
+          "is_website_visitor",
+          "timestamp_last_touch",
+          "esp_code",
+          "esg_code"
+        ],
+        "type": "string",
+        "example": "id",
+        "x-ms-enum": {
+          "name": "ListLeadsRequestFieldsItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "id",
+              "name": "Id"
+            },
+            {
+              "value": "timestamp_created",
+              "name": "TimestampCreated"
+            },
+            {
+              "value": "timestamp_updated",
+              "name": "TimestampUpdated"
+            },
+            {
+              "value": "organization",
+              "name": "Organization"
+            },
+            {
+              "value": "campaign",
+              "name": "Campaign"
+            },
+            {
+              "value": "status",
+              "name": "Status"
+            },
+            {
+              "value": "email",
+              "name": "Email"
+            },
+            {
+              "value": "personalization",
+              "name": "Personalization"
+            },
+            {
+              "value": "website",
+              "name": "Website"
+            },
+            {
+              "value": "last_name",
+              "name": "LastName"
+            },
+            {
+              "value": "first_name",
+              "name": "FirstName"
+            },
+            {
+              "value": "company_name",
+              "name": "CompanyName"
+            },
+            {
+              "value": "job_title",
+              "name": "JobTitle"
+            },
+            {
+              "value": "phone",
+              "name": "Phone"
+            },
+            {
+              "value": "email_open_count",
+              "name": "EmailOpenCount"
+            },
+            {
+              "value": "email_reply_count",
+              "name": "EmailReplyCount"
+            },
+            {
+              "value": "email_click_count",
+              "name": "EmailClickCount"
+            },
+            {
+              "value": "company_domain",
+              "name": "CompanyDomain"
+            },
+            {
+              "value": "status_summary",
+              "name": "StatusSummary"
+            },
+            {
+              "value": "payload",
+              "name": "Payload"
+            },
+            {
+              "value": "status_summary_subseq",
+              "name": "StatusSummarySubseq"
+            },
+            {
+              "value": "last_step_from",
+              "name": "LastStepFrom"
+            },
+            {
+              "value": "last_step_id",
+              "name": "LastStepId"
+            },
+            {
+              "value": "last_step_timestamp_executed",
+              "name": "LastStepTimestampExecuted"
+            },
+            {
+              "value": "email_opened_step",
+              "name": "EmailOpenedStep"
+            },
+            {
+              "value": "email_opened_variant",
+              "name": "EmailOpenedVariant"
+            },
+            {
+              "value": "email_replied_step",
+              "name": "EmailRepliedStep"
+            },
+            {
+              "value": "email_replied_variant",
+              "name": "EmailRepliedVariant"
+            },
+            {
+              "value": "email_clicked_step",
+              "name": "EmailClickedStep"
+            },
+            {
+              "value": "email_clicked_variant",
+              "name": "EmailClickedVariant"
+            },
+            {
+              "value": "lt_interest_status",
+              "name": "LtInterestStatus"
+            },
+            {
+              "value": "subsequence_id",
+              "name": "SubsequenceId"
+            },
+            {
+              "value": "verification_status",
+              "name": "VerificationStatus"
+            },
+            {
+              "value": "pl_value_lead",
+              "name": "PlValueLead"
+            },
+            {
+              "value": "timestamp_added_subsequence",
+              "name": "TimestampAddedSubsequence"
+            },
+            {
+              "value": "timestamp_last_contact",
+              "name": "TimestampLastContact"
+            },
+            {
+              "value": "timestamp_last_open",
+              "name": "TimestampLastOpen"
+            },
+            {
+              "value": "timestamp_last_reply",
+              "name": "TimestampLastReply"
+            },
+            {
+              "value": "timestamp_last_interest_change",
+              "name": "TimestampLastInterestChange"
+            },
+            {
+              "value": "timestamp_last_click",
+              "name": "TimestampLastClick"
+            },
+            {
+              "value": "enrichment_status",
+              "name": "EnrichmentStatus"
+            },
+            {
+              "value": "list_id",
+              "name": "ListId"
+            },
+            {
+              "value": "last_contacted_from",
+              "name": "LastContactedFrom"
+            },
+            {
+              "value": "uploaded_by_user",
+              "name": "UploadedByUser"
+            },
+            {
+              "value": "upload_method",
+              "name": "UploadMethod"
+            },
+            {
+              "value": "assigned_to",
+              "name": "AssignedTo"
+            },
+            {
+              "value": "is_website_visitor",
+              "name": "IsWebsiteVisitor"
+            },
+            {
+              "value": "timestamp_last_touch",
+              "name": "TimestampLastTouch"
+            },
+            {
+              "value": "esp_code",
+              "name": "EspCode"
+            },
+            {
+              "value": "esg_code",
+              "name": "EsgCode"
+            }
+          ]
+        }
+      },
       "ListLeads400ResponseStatusCode": {
         "examples": [
           400
@@ -182739,6 +184514,32 @@
         "type": "number",
         "example": 429
       },
+      "CreateWebhookRequestDeliveryType": {
+        "enum": [
+          "http",
+          "slack_app"
+        ],
+        "type": [
+          "null",
+          "string"
+        ],
+        "description": "How events are delivered: \u0060http\u0060 posts the payload to \u0060target_hook_url\u0060; \u0060slack_app\u0060 posts a message to \u0060slack_channel_id\u0060 through the Slack connection \u0060slack_connection_id\u0060. Defaults to \u0060http\u0060, or to \u0060slack_app\u0060 when \u0060slack_connection_id\u0060 is set.",
+        "example": "http",
+        "x-ms-enum": {
+          "name": "CreateWebhookRequestDeliveryType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "http",
+              "name": "Http"
+            },
+            {
+              "value": "slack_app",
+              "name": "SlackApp"
+            }
+          ]
+        }
+      },
       "CreateWebhookRequestEventType": {
         "enum": [
           "all_events",
@@ -182856,9 +184657,6 @@
         }
       },
       "CreateWebhook400ResponseStatusCode": {
-        "examples": [
-          400
-        ],
         "enum": [
           400
         ],
@@ -182894,6 +184692,50 @@
         ],
         "type": "number",
         "example": 404
+      },
+      "CreateWebhook422ResponseStatusCode": {
+        "enum": [
+          422
+        ],
+        "type": "number",
+        "example": 422
+      },
+      "CreateWebhook422ResponseReason": {
+        "enum": [
+          "connection_missing",
+          "connection_not_slack",
+          "connection_invalid",
+          "channel_invalid",
+          "channel_unreachable"
+        ],
+        "type": "string",
+        "example": "channel_unreachable",
+        "x-ms-enum": {
+          "name": "CreateWebhook422ResponseReason",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "connection_missing",
+              "name": "ConnectionMissing"
+            },
+            {
+              "value": "connection_not_slack",
+              "name": "ConnectionNotSlack"
+            },
+            {
+              "value": "connection_invalid",
+              "name": "ConnectionInvalid"
+            },
+            {
+              "value": "channel_invalid",
+              "name": "ChannelInvalid"
+            },
+            {
+              "value": "channel_unreachable",
+              "name": "ChannelUnreachable"
+            }
+          ]
+        }
       },
       "CreateWebhook429ResponseStatusCode": {
         "examples": [
@@ -182944,6 +184786,32 @@
         ],
         "type": "number",
         "example": 429
+      },
+      "PatchWebhookRequestDeliveryType": {
+        "enum": [
+          "http",
+          "slack_app"
+        ],
+        "type": [
+          "null",
+          "string"
+        ],
+        "description": "How events are delivered: \u0060http\u0060 posts the payload to \u0060target_hook_url\u0060; \u0060slack_app\u0060 posts a message to \u0060slack_channel_id\u0060 through the Slack connection \u0060slack_connection_id\u0060. Defaults to \u0060http\u0060, or to \u0060slack_app\u0060 when \u0060slack_connection_id\u0060 is set.",
+        "example": "http",
+        "x-ms-enum": {
+          "name": "PatchWebhookRequestDeliveryType",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "http",
+              "name": "Http"
+            },
+            {
+              "value": "slack_app",
+              "name": "SlackApp"
+            }
+          ]
+        }
       },
       "PatchWebhookRequestEventType": {
         "enum": [
@@ -183061,6 +184929,13 @@
           ]
         }
       },
+      "PatchWebhook400ResponseStatusCode": {
+        "enum": [
+          400
+        ],
+        "type": "number",
+        "example": 400
+      },
       "PatchWebhook401ResponseStatusCode": {
         "examples": [
           401
@@ -183090,6 +184965,50 @@
         ],
         "type": "number",
         "example": 404
+      },
+      "PatchWebhook422ResponseStatusCode": {
+        "enum": [
+          422
+        ],
+        "type": "number",
+        "example": 422
+      },
+      "PatchWebhook422ResponseReason": {
+        "enum": [
+          "connection_missing",
+          "connection_not_slack",
+          "connection_invalid",
+          "channel_invalid",
+          "channel_unreachable"
+        ],
+        "type": "string",
+        "example": "channel_unreachable",
+        "x-ms-enum": {
+          "name": "PatchWebhook422ResponseReason",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "connection_missing",
+              "name": "ConnectionMissing"
+            },
+            {
+              "value": "connection_not_slack",
+              "name": "ConnectionNotSlack"
+            },
+            {
+              "value": "connection_invalid",
+              "name": "ConnectionInvalid"
+            },
+            {
+              "value": "channel_invalid",
+              "name": "ChannelInvalid"
+            },
+            {
+              "value": "channel_unreachable",
+              "name": "ChannelUnreachable"
+            }
+          ]
+        }
       },
       "PatchWebhook429ResponseStatusCode": {
         "examples": [
@@ -183251,7 +185170,142 @@
         "type": "number",
         "example": 404
       },
+      "ResumeWebhook422ResponseStatusCode": {
+        "enum": [
+          422
+        ],
+        "type": "number",
+        "example": 422
+      },
+      "ResumeWebhook422ResponseReason": {
+        "enum": [
+          "connection_missing",
+          "connection_not_slack",
+          "connection_invalid",
+          "channel_invalid",
+          "channel_unreachable"
+        ],
+        "type": "string",
+        "example": "channel_unreachable",
+        "x-ms-enum": {
+          "name": "ResumeWebhook422ResponseReason",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "connection_missing",
+              "name": "ConnectionMissing"
+            },
+            {
+              "value": "connection_not_slack",
+              "name": "ConnectionNotSlack"
+            },
+            {
+              "value": "connection_invalid",
+              "name": "ConnectionInvalid"
+            },
+            {
+              "value": "channel_invalid",
+              "name": "ChannelInvalid"
+            },
+            {
+              "value": "channel_unreachable",
+              "name": "ChannelUnreachable"
+            }
+          ]
+        }
+      },
       "ResumeWebhook429ResponseStatusCode": {
+        "examples": [
+          429
+        ],
+        "enum": [
+          429
+        ],
+        "type": "number",
+        "example": 429
+      },
+      "MigrateWebhooksToSlackApp400ResponseStatusCode": {
+        "enum": [
+          400
+        ],
+        "type": "number",
+        "example": 400
+      },
+      "MigrateWebhooksToSlackApp401ResponseStatusCode": {
+        "examples": [
+          401
+        ],
+        "enum": [
+          401
+        ],
+        "type": "number",
+        "example": 401
+      },
+      "MigrateWebhooksToSlackApp402ResponseStatusCode": {
+        "examples": [
+          402
+        ],
+        "enum": [
+          402
+        ],
+        "type": "number",
+        "example": 402
+      },
+      "MigrateWebhooksToSlackApp404ResponseStatusCode": {
+        "examples": [
+          404
+        ],
+        "enum": [
+          404
+        ],
+        "type": "number",
+        "example": 404
+      },
+      "MigrateWebhooksToSlackApp422ResponseStatusCode": {
+        "enum": [
+          422
+        ],
+        "type": "number",
+        "example": 422
+      },
+      "MigrateWebhooksToSlackApp422ResponseReason": {
+        "enum": [
+          "connection_missing",
+          "connection_not_slack",
+          "connection_invalid",
+          "channel_invalid",
+          "channel_unreachable"
+        ],
+        "type": "string",
+        "example": "channel_unreachable",
+        "x-ms-enum": {
+          "name": "MigrateWebhooksToSlackApp422ResponseReason",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "connection_missing",
+              "name": "ConnectionMissing"
+            },
+            {
+              "value": "connection_not_slack",
+              "name": "ConnectionNotSlack"
+            },
+            {
+              "value": "connection_invalid",
+              "name": "ConnectionInvalid"
+            },
+            {
+              "value": "channel_invalid",
+              "name": "ChannelInvalid"
+            },
+            {
+              "value": "channel_unreachable",
+              "name": "ChannelUnreachable"
+            }
+          ]
+        }
+      },
+      "MigrateWebhooksToSlackApp429ResponseStatusCode": {
         "examples": [
           429
         ],
@@ -190504,6 +192558,39 @@
         "type": "number",
         "example": 429
       },
+      "CreateInAppMessageRequestPriority": {
+        "enum": [
+          "high",
+          "medium",
+          "low",
+          "none"
+        ],
+        "type": "string",
+        "description": "Frequency cap priority. When the workspace has in-app caps enabled, a person stops seeing messages of this priority once the messages they saw reach its limit. \u0060none\u0060 is never capped. Defaults to \u0060medium\u0060.",
+        "example": "medium",
+        "x-ms-enum": {
+          "name": "CreateInAppMessageRequestPriority",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "high",
+              "name": "High"
+            },
+            {
+              "value": "medium",
+              "name": "Medium"
+            },
+            {
+              "value": "low",
+              "name": "Low"
+            },
+            {
+              "value": "none",
+              "name": "None"
+            }
+          ]
+        }
+      },
       "CreateInAppMessage401ResponseStatusCode": {
         "examples": [
           401
@@ -190593,6 +192680,39 @@
         ],
         "type": "number",
         "example": 429
+      },
+      "UpdateInAppMessageRequestPriority": {
+        "enum": [
+          "high",
+          "medium",
+          "low",
+          "none"
+        ],
+        "type": "string",
+        "description": "Frequency cap priority. When the workspace has in-app caps enabled, a person stops seeing messages of this priority once the messages they saw reach its limit. \u0060none\u0060 is never capped. Defaults to \u0060medium\u0060.",
+        "example": "medium",
+        "x-ms-enum": {
+          "name": "UpdateInAppMessageRequestPriority",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "high",
+              "name": "High"
+            },
+            {
+              "value": "medium",
+              "name": "Medium"
+            },
+            {
+              "value": "low",
+              "name": "Low"
+            },
+            {
+              "value": "none",
+              "name": "None"
+            }
+          ]
+        }
       },
       "UpdateInAppMessage401ResponseStatusCode": {
         "examples": [
@@ -238338,7 +240458,8 @@
           "journey-ai-build",
           "delete-leads",
           "delete-lead-label",
-          "move-leads-preview"
+          "move-leads-preview",
+          "in-app-ai-generate"
         ],
         "type": "string",
         "example": "move-leads",
@@ -238397,6 +240518,10 @@
             {
               "value": "move-leads-preview",
               "name": "MoveLeadsPreview"
+            },
+            {
+              "value": "in-app-ai-generate",
+              "name": "InAppAiGenerate"
             }
           ]
         }
@@ -238410,7 +240535,8 @@
           "subscriber-group-sync",
           "subscriber-group",
           "journey",
-          "lead-label"
+          "lead-label",
+          "in-app-message"
         ],
         "type": "string",
         "example": "list",
@@ -238449,6 +240575,10 @@
             {
               "value": "lead-label",
               "name": "LeadLabel"
+            },
+            {
+              "value": "in-app-message",
+              "name": "InAppMessage"
             }
           ]
         }
@@ -247316,6 +249446,11 @@
           ],
           "description": "Credits one action costs this workspace: 0 when it runs on the workspace key. Null when credentialSource is null.",
           "example": 0
+        },
+        "maintenance": {
+          "type": "boolean",
+          "description": "True while the provider is under maintenance: runs that use it are refused with a 503 until it recovers.",
+          "example": false
         },
         "actions": {
           "type": "array",

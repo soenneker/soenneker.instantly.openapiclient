@@ -40,5 +40,9 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         #pragma warning disable CS1591
         LeadLabel,
         #pragma warning restore CS1591
+        [EnumMember(Value = "in-app-message")]
+        #pragma warning disable CS1591
+        InAppMessage,
+        #pragma warning restore CS1591
     }
 }
