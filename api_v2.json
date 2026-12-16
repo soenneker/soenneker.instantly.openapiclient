@@ -7590,7 +7590,15 @@
               109,
               110,
               111,
-              112
+              112,
+              130,
+              131,
+              132,
+              133,
+              134,
+              135,
+              136,
+              137
             ],
             "x-enumDescriptions": {
               "1": "User login",
@@ -7692,7 +7700,15 @@
               "111": "Passkey added",
               "112": "Passkey removed",
               "115": "Lead export downloaded",
-              "125": "API key read received emails"
+              "125": "API key read received emails",
+              "130": "CRM opportunity created",
+              "131": "CRM opportunity updated",
+              "132": "CRM opportunity deleted",
+              "133": "CRM task created",
+              "134": "CRM task updated",
+              "135": "CRM task deleted",
+              "136": "CRM task completed",
+              "137": "CRM task reopened"
             },
             "example": 1
           },
