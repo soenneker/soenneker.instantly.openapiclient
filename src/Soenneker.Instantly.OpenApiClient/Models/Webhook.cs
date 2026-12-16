@@ -56,6 +56,8 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <summary>How events are delivered: `http` posts the payload to `target_hook_url`; `slack_app` posts a message to `slack_channel_id` through the Slack connection `slack_connection_id`. Defaults to `http`, or to `slack_app` when `slack_connection_id` is set.</summary>
         public global::Soenneker.Instantly.OpenApiClient.Models.WebhookDeliveryType? DeliveryType { get => _explicitNullValueDeliveryType; set { _explicitNullValueDeliveryType = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("delivery_type"); else _explicitNullProperties?.Remove("delivery_type"); } }
         private global::Soenneker.Instantly.OpenApiClient.Models.WebhookDeliveryType? _explicitNullValueDeliveryType = default!;
+        /// <summary>What caused delivery to stop. Omitted if active or the reason was not recorded.</summary>
+        public global::Soenneker.Instantly.OpenApiClient.Models.WebhookDisableReason? DisableReason { get; private set; }
         /// <summary>Type of event to trigger the webhook (null for custom label events). Set to &quot;all_events&quot; to subscribe to all events - including custom label events</summary>
         public global::Soenneker.Instantly.OpenApiClient.Models.WebhookEventType? EventType { get => _explicitNullValueEventType; set { _explicitNullValueEventType = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("event_type"); else _explicitNullProperties?.Remove("event_type"); } }
         private global::Soenneker.Instantly.OpenApiClient.Models.WebhookEventType? _explicitNullValueEventType = default!;
@@ -149,7 +151,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
 #endif
         /// <summary>Timestamp when the webhook was created</summary>
         public DateTimeOffset? TimestampCreated { get; private set; }
-        /// <summary>Timestamp when webhook was disabled due to delivery failures (null if active)</summary>
+        /// <summary>When delivery was disabled. Omitted if active.</summary>
         public DateTimeOffset? TimestampError { get; private set; }
         /// <summary>
         /// Creates a new instance of the appropriate class based on discriminator value
@@ -167,11 +169,12 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(17)
+            return new Dictionary<string, Action<IParseNode>>(18)
             {
                 { "campaign", n => { Campaign = n.GetStringValue(); } },
                 { "custom_interest_value", n => { CustomInterestValue = n.GetDoubleValue(); } },
                 { "delivery_type", n => { DeliveryType = n.GetEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.WebhookDeliveryType>(); } },
+                { "disable_reason", n => { DisableReason = n.GetEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.WebhookDisableReason>(); } },
                 { "event_type", n => { EventType = n.GetEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.WebhookEventType>(); } },
                 { "headers", n => { Headers = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.WebhookHeadersProperty>(global::Soenneker.Instantly.OpenApiClient.Models.WebhookHeadersProperty.CreateFromDiscriminatorValue); } },
                 { "id", n => { Id = n.GetStringValue(); } },

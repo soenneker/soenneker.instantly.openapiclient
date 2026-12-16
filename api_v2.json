@@ -7588,7 +7588,9 @@
               107,
               108,
               109,
-              110
+              110,
+              111,
+              112
             ],
             "x-enumDescriptions": {
               "1": "User login",
@@ -7687,6 +7689,8 @@
               "108": "In-app message published",
               "109": "In-app message stopped",
               "110": "In-app settings updated",
+              "111": "Passkey added",
+              "112": "Passkey removed",
               "115": "Lead export downloaded",
               "125": "API key read received emails"
             },
@@ -8952,10 +8956,27 @@
               "null",
               "string"
             ],
-            "description": "Timestamp when webhook was disabled due to delivery failures (null if active)",
+            "description": "When delivery was disabled. Omitted if active.",
             "readOnly": true,
             "format": "date-time",
             "example": "1970-01-01T00:00:00.000Z"
+          },
+          "disable_reason": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "What caused delivery to stop. Omitted if active or the reason was not recorded.",
+            "readOnly": true,
+            "enum": [
+              "http_401",
+              "http_403",
+              "http_404",
+              "repeated_failures",
+              "slack_connection",
+              "slack_channel"
+            ],
+            "example": "http_401"
           }
         },
         "required": [
@@ -9325,16 +9346,16 @@
             "type": "string",
             "x-enumDescriptions": {
               "3.5": "GPT-3.5",
-              "gpt-5": "GPT-5",
+              "gpt-5": "GPT-5 (retired, runs on GPT-6.2 Sol)",
               "gpt-5.4": "GPT-5.4 Mini",
               "gpt-5.6-luna": "GPT-5.6 Luna",
               "gpt-5.6-terra": "GPT-5.6 Terra",
-              "gpt-5-mini": "GPT-5 Mini",
-              "gpt-5-nano": "GPT-5 Nano",
+              "gpt-5-mini": "GPT-5 Mini (retired, runs on GPT-5.6 Luna)",
+              "gpt-5-nano": "GPT-5 Nano (retired, runs on GPT-6 Luna)",
               "4.0": "GPT-4.0",
               "4.0-Omni": "GPT-4.0 Omni",
               "gpt-4o": "GPT-4O",
-              "o3": "O3",
+              "o3": "O3 (retired, runs on GPT-6.2 Sol)",
               "gpt-4.1": "GPT-4.1",
               "gpt-4.1-mini": "GPT-4.1 Mini",
               "claude-4.5-sonnet": "Claude 4.5 Sonnet (retired, runs on Claude Sonnet 4.6)",
@@ -67028,7 +67049,7 @@
         "tags": [
           "Webhook"
         ],
-        "description": "Resume a webhook that was disabled due to repeated delivery failures. A Slack app webhook resumes only when its Slack connection and channel can be used again.\n\n\nRequires one of the following scopes: \u0060webhooks:update\u0060, \u0060webhooks:all\u0060, \u0060all:update\u0060, \u0060all:all\u0060",
+        "description": "Resume a disabled webhook for future deliveries. A Slack app webhook resumes only when its Slack connection and channel can be used again.\n\n\nRequires one of the following scopes: \u0060webhooks:update\u0060, \u0060webhooks:all\u0060, \u0060all:update\u0060, \u0060all:all\u0060",
         "parameters": [
           {
             "schema": {
