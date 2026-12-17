@@ -16329,7 +16329,7 @@
           {
             "name": "exclude_live_feed_hidden",
             "in": "query",
-            "description": "Exclude activities the AI Sales Agent live feed hides (warnings and delivered lead recommendations) so pagination stays accurate. Defaults to false.",
+            "description": "Exclude activities the AI Sales Agent live feed hides (warnings, delivered lead recommendations, and the prospects and follow-up searches the agent leaves out of it) so pagination stays accurate. Defaults to false.",
             "schema": {
               "type": "boolean",
               "example": true
@@ -24989,7 +24989,7 @@
             }
           },
           "409": {
-            "description": "The request conflicts with the current state of the resource.",
+            "description": "\u0060BROADCAST_CONTENT_FLAGGED\u0060: the email looks unsafe or unwanted, so edit it before resuming. \u0060BROADCAST_CONTENT_CHECK_UNAVAILABLE\u0060: the email could not be checked, so retry later.",
             "content": {
               "application/json": {
                 "schema": {
@@ -25135,7 +25135,7 @@
             }
           },
           "409": {
-            "description": "The request conflicts with the current state of the resource.",
+            "description": "\u0060BROADCAST_CONTENT_FLAGGED\u0060: the email looks unsafe or unwanted, so no preview was sent. Edit it first.",
             "content": {
               "application/json": {
                 "schema": {
@@ -92427,15 +92427,15 @@
           },
           "message": {
             "type": "string",
-            "example": "The resource has changed. Reload it and try again."
+            "example": "This email looks unsafe or unwanted."
           },
           "code": {
             "type": "string",
             "description": "Machine-readable error code. Branch on this, not on the message.",
-            "example": "CONFLICT"
+            "example": "BROADCAST_CONTENT_FLAGGED"
           }
         },
-        "description": "The request conflicts with the current state of the resource."
+        "description": "\u0060BROADCAST_CONTENT_FLAGGED\u0060: the email looks unsafe or unwanted, so edit it before resuming. \u0060BROADCAST_CONTENT_CHECK_UNAVAILABLE\u0060: the email could not be checked, so retry later."
       },
       "ResumeBroadcast429Response": {
         "required": [
@@ -92697,15 +92697,15 @@
           },
           "message": {
             "type": "string",
-            "example": "The resource has changed. Reload it and try again."
+            "example": "This email looks unsafe or unwanted."
           },
           "code": {
             "type": "string",
             "description": "Machine-readable error code. Branch on this, not on the message.",
-            "example": "CONFLICT"
+            "example": "BROADCAST_CONTENT_FLAGGED"
           }
         },
-        "description": "The request conflicts with the current state of the resource."
+        "description": "\u0060BROADCAST_CONTENT_FLAGGED\u0060: the email looks unsafe or unwanted, so no preview was sent. Edit it first."
       },
       "SendBroadcastPreview429Response": {
         "type": "object",
@@ -168308,21 +168308,24 @@
         "readOnly": true,
         "x-enumDescriptions": {
           "insufficient_credits": "The credit balance did not cover the broadcast when it was due to send",
-          "utm_tagging_refused": "UTM tracking could not be applied to the email (too large or failed) when it resumed"
+          "utm_tagging_refused": "UTM tracking could not be applied to the email (too large or failed) when it resumed",
+          "content_flagged": "The email looks unsafe or unwanted. Edit it, then resume"
         },
         "example": "insufficient_credits",
         "anyOf": [
           {
             "enum": [
               "insufficient_credits",
-              "utm_tagging_refused"
+              "utm_tagging_refused",
+              "content_flagged"
             ],
             "type": "string",
             "description": "Why the broadcast is paused. Left out for a manual pause and when the broadcast is not paused.",
             "readOnly": true,
             "x-enumDescriptions": {
               "insufficient_credits": "The credit balance did not cover the broadcast when it was due to send",
-              "utm_tagging_refused": "UTM tracking could not be applied to the email (too large or failed) when it resumed"
+              "utm_tagging_refused": "UTM tracking could not be applied to the email (too large or failed) when it resumed",
+              "content_flagged": "The email looks unsafe or unwanted. Edit it, then resume"
             },
             "example": "insufficient_credits",
             "x-ms-enum": {
@@ -168336,6 +168339,10 @@
                 {
                   "value": "utm_tagging_refused",
                   "name": "UtmTaggingRefused"
+                },
+                {
+                  "value": "content_flagged",
+                  "name": "ContentFlagged"
                 }
               ]
             }
@@ -242817,7 +242824,7 @@
           "forwarded_attachments": {
             "type": "string",
             "description": "JSON-encoded forwarded attachment metadata from the original email",
-            "example": "[{\u0022filename\u0022:\u0022attachment.pdf\u0022,\u0022url\u0022:\u0022https://cdn.instantly.ai/example-attachment/file.pdf\u0022}]"
+            "example": "[{\u0022filename\u0022:\u0022attachment.pdf\u0022,\u0022url\u0022:\u0022https://cdn-user-uploads.instantly.ai/example-attachment/file.pdf\u0022}]"
           },
           "include_original_body": {
             "type": "boolean",
@@ -242889,7 +242896,7 @@
           "forwarded_attachments": {
             "type": "string",
             "description": "JSON-encoded forwarded attachment metadata from the original email",
-            "example": "[{\u0022filename\u0022:\u0022attachment.pdf\u0022,\u0022url\u0022:\u0022https://cdn.instantly.ai/example-attachment/file.pdf\u0022}]"
+            "example": "[{\u0022filename\u0022:\u0022attachment.pdf\u0022,\u0022url\u0022:\u0022https://cdn-user-uploads.instantly.ai/example-attachment/file.pdf\u0022}]"
           },
           "assigned_to": {
             "type": "string",
