@@ -16,7 +16,7 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.Lifecycle.Journeys.Item.Steps
     public partial class StepsRequestBuilder : BaseRequestBuilder
     {
         /// <summary>Gets an item from the Soenneker.Instantly.OpenApiClient.api.v2.lifecycle.journeys.item.steps.item collection</summary>
-        /// <param name="position">The ID of an email step</param>
+        /// <param name="position">The ID of an email step, or of an in-app step, which lists `goal_reached` only</param>
         /// <returns>A <see cref="global::Soenneker.Instantly.OpenApiClient.Api.V2.Lifecycle.Journeys.Item.Steps.Item.WithStepItemRequestBuilder"/></returns>
         public global::Soenneker.Instantly.OpenApiClient.Api.V2.Lifecycle.Journeys.Item.Steps.Item.WithStepItemRequestBuilder this[string position]
         {

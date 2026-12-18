@@ -106,7 +106,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         public string EmailBody { get => _explicitNullValueEmailBody; set { _explicitNullValueEmailBody = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("email_body"); else _explicitNullProperties?.Remove("email_body"); } }
         private string _explicitNullValueEmailBody = default!;
 #endif
-        /// <summary>Emails to send the inbox placement test to</summary>
+        /// <summary>Sender email addresses to send the inbox placement test from</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public List<string>? Emails { get => _explicitNullValueEmails; set { _explicitNullValueEmails = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("emails"); else _explicitNullProperties?.Remove("emails"); } }

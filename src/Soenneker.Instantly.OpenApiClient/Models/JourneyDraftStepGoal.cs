@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Instantly.OpenApiClient.Models
 {
     /// <summary>
-    /// Optional conversion goal for this email. Counts recipients whose goal event arrives within `window_days` of this email being sent to them. It only measures: it never delays, stops, or changes the journey. Independent of the journey goal, and may change between activated versions. Omit for no goal; drafts may be incomplete. Email steps only.
+    /// Optional conversion goal for this step. Counts people whose goal event arrives within `window_days` of this email being sent to them, or of them first seeing this in-app message. It only measures: it never delays, stops, or changes the journey. Independent of the journey goal, and may change between activated versions. Omit for no goal; drafts may be incomplete. Email and in-app steps only.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class JourneyDraftStepGoal : IParsable

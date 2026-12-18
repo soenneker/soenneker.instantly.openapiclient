@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Instantly.OpenApiClient.Models
 {
     /// <summary>
-    /// Goal counts for this email.
+    /// Goal counts for this step.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class GetJourneyAnalytics200ResponseNodesItemGoalMetrics : IParsable
@@ -22,17 +22,22 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             else if (parseNode.GetChildNode("conversion_rate") is { } nullNodeConversionRate && nullNodeConversionRate.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConversionRate = null;
             if (parseNode.GetChildNode("goal_reached") is null) { _explicitNullValueGoalReached = default!; _explicitNullProperties?.Remove("goal_reached"); }
             else if (parseNode.GetChildNode("goal_reached") is { } nullNodeGoalReached && nullNodeGoalReached.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) GoalReached = null;
+            if (parseNode.GetChildNode("seen") is null) { _explicitNullValueSeen = default!; _explicitNullProperties?.Remove("seen"); }
+            else if (parseNode.GetChildNode("seen") is { } nullNodeSeen && nullNodeSeen.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Seen = null;
             if (parseNode.GetChildNode("sent") is null) { _explicitNullValueSent = default!; _explicitNullProperties?.Remove("sent"); }
             else if (parseNode.GetChildNode("sent") is { } nullNodeSent && nullNodeSent.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Sent = null;
         }
 
-        /// <summary>`goal_reached / sent` as a fraction, zero when nothing was sent.</summary>
+        /// <summary>`goal_reached / sent` on an email node, `goal_reached / seen` on an in-app node, as a fraction. Zero when nothing was sent or seen.</summary>
         public double? ConversionRate { get => _explicitNullValueConversionRate; set { _explicitNullValueConversionRate = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("conversion_rate"); else _explicitNullProperties?.Remove("conversion_rate"); } }
         private double? _explicitNullValueConversionRate = default!;
-        /// <summary>Recipients who reached the goal within its window.</summary>
+        /// <summary>People who reached the goal within its window.</summary>
         public int? GoalReached { get => _explicitNullValueGoalReached; set { _explicitNullValueGoalReached = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("goal_reached"); else _explicitNullProperties?.Remove("goal_reached"); } }
         private int? _explicitNullValueGoalReached = default!;
-        /// <summary>Recipients the email was sent to.</summary>
+        /// <summary>Seen in-app messages of this step, from the versions that had this goal. In-app nodes only.</summary>
+        public int? Seen { get => _explicitNullValueSeen; set { _explicitNullValueSeen = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("seen"); else _explicitNullProperties?.Remove("seen"); } }
+        private int? _explicitNullValueSeen = default!;
+        /// <summary>Recipients the email was sent to. Email nodes only.</summary>
         public int? Sent { get => _explicitNullValueSent; set { _explicitNullValueSent = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("sent"); else _explicitNullProperties?.Remove("sent"); } }
         private int? _explicitNullValueSent = default!;
         /// <summary>
@@ -51,10 +56,11 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>
+            return new Dictionary<string, Action<IParseNode>>(4)
             {
                 { "conversion_rate", n => { ConversionRate = n.GetDoubleValue(); } },
                 { "goal_reached", n => { GoalReached = n.GetIntValue(); } },
+                { "seen", n => { Seen = n.GetIntValue(); } },
                 { "sent", n => { Sent = n.GetIntValue(); } },
             };
         }
@@ -67,6 +73,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDoubleValue("conversion_rate", ConversionRate);
             writer.WriteIntValue("goal_reached", GoalReached);
+            writer.WriteIntValue("seen", Seen);
             writer.WriteIntValue("sent", Sent);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }

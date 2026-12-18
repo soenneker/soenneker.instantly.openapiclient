@@ -9,7 +9,7 @@ using System;
 namespace Soenneker.Instantly.OpenApiClient.Models
 {
     /// <summary>
-    /// Invalid request (e.g. missing or conflicting fields). `code` is `slack_webhook_deprecated` when a Slack incoming webhook URL is refused.
+    /// Invalid request (e.g. missing or conflicting fields). `code` is `slack_webhook_deprecated` when a Slack incoming webhook URL is refused, and `webhook_url_not_public` when the URL does not reach a public address.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class CreateWebhook400Response : ApiException, IAdditionalDataHolder, IParsable

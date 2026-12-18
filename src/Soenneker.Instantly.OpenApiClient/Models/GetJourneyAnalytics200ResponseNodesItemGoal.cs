@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Instantly.OpenApiClient.Models
 {
     /// <summary>
-    /// This email&apos;s goal on the latest version, with exact lifetime counters across every version that had the same goal for this step. Independent of the requested dates and reset when the goal changes. Email nodes with a goal only.
+    /// This step&apos;s goal on the latest version, with exact lifetime counters across every version that had the same goal for this step. Independent of the requested dates and reset when the goal changes. Email and in-app nodes with a goal only.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class GetJourneyAnalytics200ResponseNodesItemGoal : IParsable
@@ -40,7 +40,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         public string EventName { get => _explicitNullValueEventName; set { _explicitNullValueEventName = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("event_name"); else _explicitNullProperties?.Remove("event_name"); } }
         private string _explicitNullValueEventName = default!;
 #endif
-        /// <summary>Goal counts for this email.</summary>
+        /// <summary>Goal counts for this step.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Instantly.OpenApiClient.Models.GetJourneyAnalytics200ResponseNodesItemGoalMetrics? Metrics { get => _explicitNullValueMetrics; set { _explicitNullValueMetrics = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("metrics"); else _explicitNullProperties?.Remove("metrics"); } }

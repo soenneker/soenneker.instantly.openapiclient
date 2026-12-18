@@ -13180,7 +13180,7 @@
             }
           },
           "400": {
-            "description": "Invalid request (e.g. missing or conflicting fields). \u0060code\u0060 is \u0060slack_webhook_deprecated\u0060 when a Slack incoming webhook URL is refused.",
+            "description": "Invalid request (e.g. missing or conflicting fields). \u0060code\u0060 is \u0060slack_webhook_deprecated\u0060 when a Slack incoming webhook URL is refused, and \u0060webhook_url_not_public\u0060 when the URL does not reach a public address.",
             "content": {
               "application/json": {
                 "schema": {
@@ -13357,7 +13357,7 @@
             }
           },
           "400": {
-            "description": "Invalid request (e.g. missing or conflicting fields). \u0060code\u0060 is \u0060slack_webhook_deprecated\u0060 when a Slack incoming webhook URL is refused.",
+            "description": "Invalid request (e.g. missing or conflicting fields). \u0060code\u0060 is \u0060slack_webhook_deprecated\u0060 when a Slack incoming webhook URL is refused, and \u0060webhook_url_not_public\u0060 when the URL does not reach a public address.",
             "content": {
               "application/json": {
                 "schema": {
@@ -13742,7 +13742,7 @@
             }
           },
           "400": {
-            "description": "Invalid request (e.g. missing or conflicting fields). \u0060code\u0060 is \u0060slack_webhook_deprecated\u0060 when a Slack incoming webhook URL is refused.",
+            "description": "Invalid request (e.g. missing or conflicting fields). \u0060code\u0060 is \u0060slack_webhook_deprecated\u0060 when a Slack incoming webhook URL is refused, and \u0060webhook_url_not_public\u0060 when the URL does not reach a public address.",
             "content": {
               "application/json": {
                 "schema": {
@@ -30031,14 +30031,14 @@
         "tags": [
           "Journey"
         ],
-        "summary": "List the people behind a journey email metric",
-        "description": "Returns the people an email step was sent to, or who opened it, clicked it, reached its goal or otherwise match the requested metric, across every activated version of the journey. \u0060goal_reached\u0060 covers only the versions whose step goal matches the latest version\u0027s. Send \u0060version\u0060 to list one version only. A date range is at most 365 days. Lists cover activity from their release onwards. Lists contact details, so it needs the contacts read permission; the journeys permission alone is not enough.\n\n\nRequires all of the following scope groups:\n- One of \u0060lifecycle_contacts:read\u0060, \u0060lifecycle_contacts:all\u0060, \u0060all:read\u0060, \u0060all:all\u0060",
+        "summary": "List the people behind a journey step metric",
+        "description": "Returns the people an email step was sent to, or who opened it, clicked it, reached its goal or otherwise match the requested metric, across every activated version of the journey. In-app steps list \u0060goal_reached\u0060 only. \u0060goal_reached\u0060 covers only the versions whose step goal matches the latest version\u0027s. Send \u0060version\u0060 to list one version only. A date range is at most 365 days. Lists cover activity from their release onwards. Lists contact details, so it needs the contacts read permission; the journeys permission alone is not enough.\n\n\nRequires all of the following scope groups:\n- One of \u0060lifecycle_contacts:read\u0060, \u0060lifecycle_contacts:all\u0060, \u0060all:read\u0060, \u0060all:all\u0060",
         "operationId": "ListJourneyStepPeople",
         "parameters": [
           {
             "name": "kind",
             "in": "query",
-            "description": "Which email metric to list. \u0060clicked\u0060 lists each person once, matching \u0060unique_clicked\u0060.",
+            "description": "Which metric to list. In-app steps have \u0060goal_reached\u0060 only. \u0060clicked\u0060 lists each person once, matching \u0060unique_clicked\u0060.",
             "required": true,
             "schema": {
               "$ref": "#/components/schemas/ListJourneyStepPeopleKindParameter"
@@ -30117,7 +30117,7 @@
           {
             "name": "stepId",
             "in": "path",
-            "description": "The ID of an email step",
+            "description": "The ID of an email step, or of an in-app step, which lists \u0060goal_reached\u0060 only",
             "required": true,
             "schema": {
               "minLength": 1,
@@ -40007,7 +40007,7 @@
               "type": "string",
               "example": "john@doe.com"
             },
-            "description": "Emails to send the inbox placement test to"
+            "description": "Sender email addresses to send the inbox placement test from"
           },
           "test_code": {
             "pattern": "^ptid_(?!ptid_)[A-Za-z0-9_-]{1,45}$",
@@ -45239,11 +45239,6 @@
                   },
                   {
                     "required": [
-                      "goal"
-                    ]
-                  },
-                  {
-                    "required": [
                       "utm_enabled"
                     ]
                   },
@@ -49334,7 +49329,7 @@
           }
         },
         "additionalProperties": false,
-        "description": "Optional conversion goal for this email. Counts recipients whose goal event arrives within \u0060window_days\u0060 of this email being sent to them. It only measures: it never delays, stops, or changes the journey. Independent of the journey goal, and may change between activated versions. Omit for no goal; drafts may be incomplete. Email steps only."
+        "description": "Optional conversion goal for this step. Counts people whose goal event arrives within \u0060window_days\u0060 of this email being sent to them, or of them first seeing this in-app message. It only measures: it never delays, stops, or changes the journey. Independent of the journey goal, and may change between activated versions. Omit for no goal; drafts may be incomplete. Email and in-app steps only."
       },
       "JourneyDraftStepUtmParamsItem": {
         "propertyNames": {
@@ -50024,7 +50019,7 @@
           }
         },
         "additionalProperties": false,
-        "description": "Optional conversion goal for this email. Counts recipients whose goal event arrives within \u0060window_days\u0060 of this email being sent to them. It only measures: it never delays, stops, or changes the journey. Independent of the journey goal, and may change between activated versions. Omit for no goal; drafts may be incomplete. Email steps only."
+        "description": "Optional conversion goal for this step. Counts people whose goal event arrives within \u0060window_days\u0060 of this email being sent to them, or of them first seeing this in-app message. It only measures: it never delays, stops, or changes the journey. Independent of the journey goal, and may change between activated versions. Omit for no goal; drafts may be incomplete. Email and in-app steps only."
       },
       "JourneyDraftStepResponseUtmParamsItem": {
         "propertyNames": {
@@ -67292,7 +67287,7 @@
               "type": "string",
               "example": "john@doe.com"
             },
-            "description": "Emails to send the inbox placement test to"
+            "description": "Sender email addresses to send the inbox placement test from"
           },
           "test_code": {
             "pattern": "^\\s*$|^(ptid_)?(?!ptid_)[A-Za-z0-9_-]{1,45}$",
@@ -67664,7 +67659,7 @@
               "type": "string",
               "example": "john@doe.com"
             },
-            "description": "Emails to send the inbox placement test to"
+            "description": "Sender email addresses to send the inbox placement test from"
           },
           "test_code": {
             "examples": [
@@ -74405,7 +74400,7 @@
             "example": "Slack incoming webhooks are no longer accepted for new setups. Connect the Slack app and pass slack_connection_id and slack_channel_id."
           }
         },
-        "description": "Invalid request (e.g. missing or conflicting fields). \u0060code\u0060 is \u0060slack_webhook_deprecated\u0060 when a Slack incoming webhook URL is refused."
+        "description": "Invalid request (e.g. missing or conflicting fields). \u0060code\u0060 is \u0060slack_webhook_deprecated\u0060 when a Slack incoming webhook URL is refused, and \u0060webhook_url_not_public\u0060 when the URL does not reach a public address."
       },
       "CreateWebhook401Response": {
         "required": [
@@ -74721,7 +74716,7 @@
             "example": "Slack incoming webhooks are no longer accepted for new setups. Connect the Slack app and pass slack_connection_id and slack_channel_id."
           }
         },
-        "description": "Invalid request (e.g. missing or conflicting fields). \u0060code\u0060 is \u0060slack_webhook_deprecated\u0060 when a Slack incoming webhook URL is refused."
+        "description": "Invalid request (e.g. missing or conflicting fields). \u0060code\u0060 is \u0060slack_webhook_deprecated\u0060 when a Slack incoming webhook URL is refused, and \u0060webhook_url_not_public\u0060 when the URL does not reach a public address."
       },
       "PatchWebhook401Response": {
         "required": [
@@ -75356,7 +75351,7 @@
             "example": "Slack incoming webhooks are no longer accepted for new setups. Connect the Slack app and pass slack_connection_id and slack_channel_id."
           }
         },
-        "description": "Invalid request (e.g. missing or conflicting fields). \u0060code\u0060 is \u0060slack_webhook_deprecated\u0060 when a Slack incoming webhook URL is refused."
+        "description": "Invalid request (e.g. missing or conflicting fields). \u0060code\u0060 is \u0060slack_webhook_deprecated\u0060 when a Slack incoming webhook URL is refused, and \u0060webhook_url_not_public\u0060 when the URL does not reach a public address."
       },
       "MigrateWebhooksToSlackApp401Response": {
         "required": [
@@ -144096,7 +144091,7 @@
           }
         },
         "additionalProperties": false,
-        "description": "This email\u0027s goal on the latest version, with exact lifetime counters across every version that had the same goal for this step. Independent of the requested dates and reset when the goal changes. Email nodes with a goal only."
+        "description": "This step\u0027s goal on the latest version, with exact lifetime counters across every version that had the same goal for this step. Independent of the requested dates and reset when the goal changes. Email and in-app nodes with a goal only."
       },
       "CreateInboxManagerAgentRequestGuidancesItemAnyOf1BasicGuidanceOptions": {
         "required": [
@@ -157268,7 +157263,6 @@
       },
       "GetJourneyAnalytics200ResponseNodesItemGoalMetrics": {
         "required": [
-          "sent",
           "goal_reached",
           "conversion_rate"
         ],
@@ -157280,7 +157274,16 @@
             ],
             "minimum": 0,
             "type": "integer",
-            "description": "Recipients the email was sent to.",
+            "description": "Recipients the email was sent to. Email nodes only.",
+            "example": 0
+          },
+          "seen": {
+            "examples": [
+              0
+            ],
+            "minimum": 0,
+            "type": "integer",
+            "description": "Seen in-app messages of this step, from the versions that had this goal. In-app nodes only.",
             "example": 0
           },
           "goal_reached": {
@@ -157289,7 +157292,7 @@
             ],
             "minimum": 0,
             "type": "integer",
-            "description": "Recipients who reached the goal within its window.",
+            "description": "People who reached the goal within its window.",
             "example": 0
           },
           "conversion_rate": {
@@ -157298,12 +157301,12 @@
             ],
             "minimum": 0,
             "type": "number",
-            "description": "\u0060goal_reached / sent\u0060 as a fraction, zero when nothing was sent.",
+            "description": "\u0060goal_reached / sent\u0060 on an email node, \u0060goal_reached / seen\u0060 on an in-app node, as a fraction. Zero when nothing was sent or seen.",
             "example": 0.5
           }
         },
         "additionalProperties": false,
-        "description": "Goal counts for this email."
+        "description": "Goal counts for this step."
       },
       "GetWarmupAnalytics200ResponseEmailDateDataAdditionalPropertiesAdditionalProperties": {
         "type": "object",

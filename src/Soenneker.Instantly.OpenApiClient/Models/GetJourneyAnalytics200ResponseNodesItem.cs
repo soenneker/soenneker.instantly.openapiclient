@@ -53,7 +53,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         public List<global::Soenneker.Instantly.OpenApiClient.Models.GetJourneyAnalytics200ResponseNodesItemBranchesItem> Branches { get => _explicitNullValueBranches; set { _explicitNullValueBranches = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("branches"); else _explicitNullProperties?.Remove("branches"); } }
         private List<global::Soenneker.Instantly.OpenApiClient.Models.GetJourneyAnalytics200ResponseNodesItemBranchesItem> _explicitNullValueBranches = default!;
 #endif
-        /// <summary>This email&apos;s goal on the latest version, with exact lifetime counters across every version that had the same goal for this step. Independent of the requested dates and reset when the goal changes. Email nodes with a goal only.</summary>
+        /// <summary>This step&apos;s goal on the latest version, with exact lifetime counters across every version that had the same goal for this step. Independent of the requested dates and reset when the goal changes. Email and in-app nodes with a goal only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Instantly.OpenApiClient.Models.GetJourneyAnalytics200ResponseNodesItemGoal? Goal { get => _explicitNullValueGoal; set { _explicitNullValueGoal = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("goal"); else _explicitNullProperties?.Remove("goal"); } }

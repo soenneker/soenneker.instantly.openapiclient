@@ -95,7 +95,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         public global::Soenneker.Instantly.OpenApiClient.Models.JourneyDraftStepEmail Email { get => _explicitNullValueEmail; set { _explicitNullValueEmail = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("email"); else _explicitNullProperties?.Remove("email"); } }
         private global::Soenneker.Instantly.OpenApiClient.Models.JourneyDraftStepEmail _explicitNullValueEmail = default!;
 #endif
-        /// <summary>Optional conversion goal for this email. Counts recipients whose goal event arrives within `window_days` of this email being sent to them. It only measures: it never delays, stops, or changes the journey. Independent of the journey goal, and may change between activated versions. Omit for no goal; drafts may be incomplete. Email steps only.</summary>
+        /// <summary>Optional conversion goal for this step. Counts people whose goal event arrives within `window_days` of this email being sent to them, or of them first seeing this in-app message. It only measures: it never delays, stops, or changes the journey. Independent of the journey goal, and may change between activated versions. Omit for no goal; drafts may be incomplete. Email and in-app steps only.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public global::Soenneker.Instantly.OpenApiClient.Models.JourneyDraftStepGoal? Goal { get => _explicitNullValueGoal; set { _explicitNullValueGoal = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("goal"); else _explicitNullProperties?.Remove("goal"); } }

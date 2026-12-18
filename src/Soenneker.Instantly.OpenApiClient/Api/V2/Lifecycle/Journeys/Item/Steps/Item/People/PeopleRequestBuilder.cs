@@ -34,7 +34,7 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.Lifecycle.Journeys.Item.Steps
         {
         }
         /// <summary>
-        /// Returns the people an email step was sent to, or who opened it, clicked it, reached its goal or otherwise match the requested metric, across every activated version of the journey. `goal_reached` covers only the versions whose step goal matches the latest version&apos;s. Send `version` to list one version only. A date range is at most 365 days. Lists cover activity from their release onwards. Lists contact details, so it needs the contacts read permission; the journeys permission alone is not enough.Requires all of the following scope groups:- One of `lifecycle_contacts:read`, `lifecycle_contacts:all`, `all:read`, `all:all`
+        /// Returns the people an email step was sent to, or who opened it, clicked it, reached its goal or otherwise match the requested metric, across every activated version of the journey. In-app steps list `goal_reached` only. `goal_reached` covers only the versions whose step goal matches the latest version&apos;s. Send `version` to list one version only. A date range is at most 365 days. Lists cover activity from their release onwards. Lists contact details, so it needs the contacts read permission; the journeys permission alone is not enough.Requires all of the following scope groups:- One of `lifecycle_contacts:read`, `lifecycle_contacts:all`, `all:read`, `all:all`
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Instantly.OpenApiClient.Models.ListJourneyStepPeople200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -75,7 +75,7 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.Lifecycle.Journeys.Item.Steps
             return await RequestAdapter.SendAsync<global::Soenneker.Instantly.OpenApiClient.Models.ListJourneyStepPeople200Response>(requestInfo, global::Soenneker.Instantly.OpenApiClient.Models.ListJourneyStepPeople200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the people an email step was sent to, or who opened it, clicked it, reached its goal or otherwise match the requested metric, across every activated version of the journey. `goal_reached` covers only the versions whose step goal matches the latest version&apos;s. Send `version` to list one version only. A date range is at most 365 days. Lists cover activity from their release onwards. Lists contact details, so it needs the contacts read permission; the journeys permission alone is not enough.Requires all of the following scope groups:- One of `lifecycle_contacts:read`, `lifecycle_contacts:all`, `all:read`, `all:all`
+        /// Returns the people an email step was sent to, or who opened it, clicked it, reached its goal or otherwise match the requested metric, across every activated version of the journey. In-app steps list `goal_reached` only. `goal_reached` covers only the versions whose step goal matches the latest version&apos;s. Send `version` to list one version only. A date range is at most 365 days. Lists cover activity from their release onwards. Lists contact details, so it needs the contacts read permission; the journeys permission alone is not enough.Requires all of the following scope groups:- One of `lifecycle_contacts:read`, `lifecycle_contacts:all`, `all:read`, `all:all`
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -103,7 +103,7 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.Lifecycle.Journeys.Item.Steps
             return new global::Soenneker.Instantly.OpenApiClient.Api.V2.Lifecycle.Journeys.Item.Steps.Item.People.PeopleRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns the people an email step was sent to, or who opened it, clicked it, reached its goal or otherwise match the requested metric, across every activated version of the journey. `goal_reached` covers only the versions whose step goal matches the latest version&apos;s. Send `version` to list one version only. A date range is at most 365 days. Lists cover activity from their release onwards. Lists contact details, so it needs the contacts read permission; the journeys permission alone is not enough.Requires all of the following scope groups:- One of `lifecycle_contacts:read`, `lifecycle_contacts:all`, `all:read`, `all:all`
+        /// Returns the people an email step was sent to, or who opened it, clicked it, reached its goal or otherwise match the requested metric, across every activated version of the journey. In-app steps list `goal_reached` only. `goal_reached` covers only the versions whose step goal matches the latest version&apos;s. Send `version` to list one version only. A date range is at most 365 days. Lists cover activity from their release onwards. Lists contact details, so it needs the contacts read permission; the journeys permission alone is not enough.Requires all of the following scope groups:- One of `lifecycle_contacts:read`, `lifecycle_contacts:all`, `all:read`, `all:all`
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class PeopleRequestBuilderGetQueryParameters 
@@ -111,7 +111,7 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.Lifecycle.Journeys.Item.Steps
             /// <summary>Last UTC calendar date included. Send both dates or neither. The range is at most 365 days.</summary>
             [QueryParameter("end_date")]
             public Date? EndDate { get; set; }
-            /// <summary>Which email metric to list. `clicked` lists each person once, matching `unique_clicked`.</summary>
+            /// <summary>Which metric to list. In-app steps have `goal_reached` only. `clicked` lists each person once, matching `unique_clicked`.</summary>
             [QueryParameter("kind")]
             public global::Soenneker.Instantly.OpenApiClient.Models.ListJourneyStepPeopleKindParameter? Kind { get; set; }
             /// <summary>People per page, 1 to 50. Default 50.</summary>
