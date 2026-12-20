@@ -8,7 +8,7 @@ using System;
 namespace Soenneker.Instantly.OpenApiClient.Models
 {
     /// <summary>
-    /// Optional HTTP headers to include when delivering webhook payloads (key-value pairs)
+    /// Optional HTTP headers to include when delivering webhook payloads (key-value pairs). Header values are write-only: responses return each value as `••••••`. On update, a header sent with `••••••` keeps its stored value, a header sent with a new value replaces it, and a header left out of `headers` is removed. Leave `headers` out to keep every header.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class CreateWebhookRequestHeaders : IAdditionalDataHolder, IParsable

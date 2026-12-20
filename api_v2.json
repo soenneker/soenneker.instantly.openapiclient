@@ -7598,7 +7598,8 @@
               134,
               135,
               136,
-              137
+              137,
+              139
             ],
             "x-enumDescriptions": {
               "1": "User login",
@@ -7708,7 +7709,8 @@
               "134": "CRM task updated",
               "135": "CRM task deleted",
               "136": "CRM task completed",
-              "137": "CRM task reopened"
+              "137": "CRM task reopened",
+              "139": "Legacy API key viewed"
             },
             "example": 1
           },
@@ -8828,7 +8830,7 @@
               "null",
               "string"
             ],
-            "description": "Target URL to send webhook payloads. Required unless \u0060delivery_type\u0060 is \u0060slack_app\u0060, where it is null. New Slack notifications should use the Slack app (\u0060slack_connection_id\u0060 and \u0060slack_channel_id\u0060) rather than a Slack incoming webhook URL.",
+            "description": "Target URL to send webhook payloads. Required unless \u0060delivery_type\u0060 is \u0060slack_app\u0060, where it is null. New Slack notifications should use the Slack app (\u0060slack_connection_id\u0060 and \u0060slack_channel_id\u0060) rather than a Slack incoming webhook URL. Credential parts of the URL are returned masked as \u0060********\u0060: the secret path of a Slack incoming webhook URL (for example \u0060https://hooks.slack.com/services/********\u0060) or of a Zapier, Make, Pabbly Connect, Integrately, Discord or Microsoft Teams webhook URL, a userinfo password, and the value of a query parameter named like a credential (for example \u0060?token=********\u0060). Sending that masked URL back unchanged on update keeps the stored URL. Deliveries always use the stored URL.",
             "format": "uri",
             "pattern": "^https?://",
             "example": "https://webhook.site/unique-url"
@@ -8939,7 +8941,7 @@
               "null",
               "object"
             ],
-            "description": "Optional HTTP headers to include when delivering webhook payloads (key-value pairs)",
+            "description": "Optional HTTP headers to include when delivering webhook payloads (key-value pairs). Header values are write-only: responses return each value as \u0060\u2022\u2022\u2022\u2022\u2022\u2022\u0060. On update, a header sent with \u0060\u2022\u2022\u2022\u2022\u2022\u2022\u0060 keeps its stored value, a header sent with a new value replaces it, and a header left out of \u0060headers\u0060 is removed. Leave \u0060headers\u0060 out to keep every header.",
             "additionalProperties": {
               "type": "string",
               "examples": [
@@ -9063,7 +9065,7 @@
           },
           "webhook_url": {
             "type": "string",
-            "description": "Target URL where the webhook was sent",
+            "description": "Target URL where the webhook was sent. Credential parts of the URL are returned masked as \u0060********\u0060, the same way as the webhook\u0027s \u0060target_hook_url\u0060.",
             "readOnly": true,
             "example": "https://webhook.site/unique-url"
           },
@@ -25129,7 +25131,7 @@
             }
           },
           "403": {
-            "description": "This request is forbidden (the API key scope or workspace plan does not allow this action, or a signed-in browser session must re-authenticate before creating an API key)",
+            "description": "This request is forbidden (the API key scope or workspace plan does not allow this action, the new key asks for scopes the calling API key or OAuth token does not hold, or a signed-in browser session must re-authenticate before creating an API key)",
             "content": {
               "application/json": {
                 "schema": {
@@ -64091,7 +64093,7 @@
             "in": "query",
             "name": "search",
             "required": false,
-            "description": "Search by exact webhook URL or lead email match"
+            "description": "Search by exact webhook URL or lead email match. Use the full URL as saved: responses mask its secret parts, so a URL copied from a response does not match"
           }
         ],
         "responses": {
@@ -65373,7 +65375,7 @@
                       "string",
                       "null"
                     ],
-                    "description": "Target URL to send webhook payloads. Required unless \u0060delivery_type\u0060 is \u0060slack_app\u0060, where it is null. New Slack notifications should use the Slack app (\u0060slack_connection_id\u0060 and \u0060slack_channel_id\u0060) rather than a Slack incoming webhook URL.",
+                    "description": "Target URL to send webhook payloads. Required unless \u0060delivery_type\u0060 is \u0060slack_app\u0060, where it is null. New Slack notifications should use the Slack app (\u0060slack_connection_id\u0060 and \u0060slack_channel_id\u0060) rather than a Slack incoming webhook URL. Credential parts of the URL are returned masked as \u0060********\u0060: the secret path of a Slack incoming webhook URL (for example \u0060https://hooks.slack.com/services/********\u0060) or of a Zapier, Make, Pabbly Connect, Integrately, Discord or Microsoft Teams webhook URL, a userinfo password, and the value of a query parameter named like a credential (for example \u0060?token=********\u0060). Sending that masked URL back unchanged on update keeps the stored URL. Deliveries always use the stored URL.",
                     "format": "uri",
                     "pattern": "^https?://",
                     "example": "https://webhook.site/unique-url"
@@ -65460,7 +65462,7 @@
                       "object",
                       "null"
                     ],
-                    "description": "Optional HTTP headers to include when delivering webhook payloads (key-value pairs)",
+                    "description": "Optional HTTP headers to include when delivering webhook payloads (key-value pairs). Header values are write-only: responses return each value as \u0060\u2022\u2022\u2022\u2022\u2022\u2022\u0060. On update, a header sent with \u0060\u2022\u2022\u2022\u2022\u2022\u2022\u0060 keeps its stored value, a header sent with a new value replaces it, and a header left out of \u0060headers\u0060 is removed. Leave \u0060headers\u0060 out to keep every header.",
                     "additionalProperties": {
                       "type": "string",
                       "examples": [
@@ -65999,7 +66001,7 @@
                       "string",
                       "null"
                     ],
-                    "description": "Target URL to send webhook payloads. Required unless \u0060delivery_type\u0060 is \u0060slack_app\u0060, where it is null. New Slack notifications should use the Slack app (\u0060slack_connection_id\u0060 and \u0060slack_channel_id\u0060) rather than a Slack incoming webhook URL.",
+                    "description": "Target URL to send webhook payloads. Required unless \u0060delivery_type\u0060 is \u0060slack_app\u0060, where it is null. New Slack notifications should use the Slack app (\u0060slack_connection_id\u0060 and \u0060slack_channel_id\u0060) rather than a Slack incoming webhook URL. Credential parts of the URL are returned masked as \u0060********\u0060: the secret path of a Slack incoming webhook URL (for example \u0060https://hooks.slack.com/services/********\u0060) or of a Zapier, Make, Pabbly Connect, Integrately, Discord or Microsoft Teams webhook URL, a userinfo password, and the value of a query parameter named like a credential (for example \u0060?token=********\u0060). Sending that masked URL back unchanged on update keeps the stored URL. Deliveries always use the stored URL.",
                     "format": "uri",
                     "pattern": "^https?://",
                     "example": "https://webhook.site/unique-url"
@@ -66086,7 +66088,7 @@
                       "object",
                       "null"
                     ],
-                    "description": "Optional HTTP headers to include when delivering webhook payloads (key-value pairs)",
+                    "description": "Optional HTTP headers to include when delivering webhook payloads (key-value pairs). Header values are write-only: responses return each value as \u0060\u2022\u2022\u2022\u2022\u2022\u2022\u0060. On update, a header sent with \u0060\u2022\u2022\u2022\u2022\u2022\u2022\u0060 keeps its stored value, a header sent with a new value replaces it, and a header left out of \u0060headers\u0060 is removed. Leave \u0060headers\u0060 out to keep every header.",
                     "additionalProperties": {
                       "type": "string",
                       "examples": [

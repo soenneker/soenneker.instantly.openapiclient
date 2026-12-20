@@ -85,7 +85,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         public Date? TimestampCreatedDate { get; private set; }
         /// <summary>Timestamp for the next retry attempt (if applicable)</summary>
         public DateTimeOffset? TimestampNextRetry { get; private set; }
-        /// <summary>Target URL where the webhook was sent</summary>
+        /// <summary>Target URL where the webhook was sent. Credential parts of the URL are returned masked as `********`, the same way as the webhook&apos;s `target_hook_url`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? WebhookUrl { get; private set; }

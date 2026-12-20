@@ -129,7 +129,7 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.WebhookEvents
             /// <summary>The number of items to return</summary>
             [QueryParameter("limit")]
             public int? Limit { get; set; }
-            /// <summary>Search by exact webhook URL or lead email match</summary>
+            /// <summary>Search by exact webhook URL or lead email match. Use the full URL as saved: responses mask its secret parts, so a URL copied from a response does not match</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
             [QueryParameter("search")]
