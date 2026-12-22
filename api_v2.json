@@ -18836,6 +18836,17 @@
           },
           {
             "schema": {
+              "type": "string",
+              "example": "sender@example.com, sales@example.com"
+            },
+            "example": "sender@example.com, sales@example.com",
+            "in": "query",
+            "name": "emails",
+            "required": false,
+            "description": "Filter accounts by email address. You can specify multiple addresses by separating them with a comma."
+          },
+          {
+            "schema": {
               "type": "number",
               "enum": [
                 1,
@@ -111650,6 +111661,250 @@
         }
       }
     },
+    "/api/v2/automation/apps/{app_id}/oauth/initiate": {
+      "get": {
+        "operationId": "initiateOauthFlow",
+        "summary": "Initiate OAuth2 flow",
+        "tags": [
+          "App"
+        ],
+        "description": "Generates the provider authorization URL for an app that signs in with OAuth2. The person who opens it must be signed in to Instantly as a member of this workspace, then signs in to the provider; the connection is saved to this workspace. The URL works once and expires after 30 minutes.\n\n\nRequires one of the following scopes: \u0060automation_app_connections:create\u0060, \u0060all:create\u0060, \u0060all:all\u0060",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "example": "customer_journeys"
+            },
+            "example": "customer_journeys",
+            "in": "query",
+            "name": "context",
+            "required": false,
+            "description": "Optional context flag (e.g., \u0022customer_journeys\u0022) passed through OAuth flow."
+          },
+          {
+            "schema": {
+              "type": "string",
+              "example": "my-store.myshopify.com"
+            },
+            "example": "my-store.myshopify.com",
+            "in": "query",
+            "name": "host_value",
+            "required": false,
+            "description": "Per-tenant host for apps that authorize on the customer\u0027s own domain (e.g. a Shopify shop domain). Required for those apps, ignored by all others."
+          },
+          {
+            "schema": {
+              "type": "string",
+              "example": "f9cc070d-8dba-4341-b847-f083c358e460"
+            },
+            "example": "f9cc070d-8dba-4341-b847-f083c358e460",
+            "in": "path",
+            "name": "app_id",
+            "required": true,
+            "description": "ID of the Automation App"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "authorization_url": {
+                      "type": "string",
+                      "format": "uri",
+                      "description": "The URL to redirect the user to for authorization.",
+                      "example": "https://slack.com/oauth/v2/authorize?client_id=123\u0026scope=all"
+                    }
+                  },
+                  "required": [
+                    "authorization_url"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "This request is unauthorized (either the Authorization header is missing or invalid, or the API key has been revoked)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "number",
+                      "enum": [
+                        401
+                      ],
+                      "examples": [
+                        401
+                      ],
+                      "example": 401
+                    },
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "Unauthorized"
+                      ],
+                      "examples": [
+                        "Unauthorized"
+                      ],
+                      "example": "Unauthorized"
+                    },
+                    "message": {
+                      "type": "string",
+                      "examples": [
+                        "Missing Authorization header"
+                      ],
+                      "example": "Missing Authorization header"
+                    }
+                  },
+                  "required": [
+                    "statusCode",
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "This request cannot be fulfilled because the workspace does not have an active paid plan",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "number",
+                      "enum": [
+                        402
+                      ],
+                      "examples": [
+                        402
+                      ],
+                      "example": 402
+                    },
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "Payment Required"
+                      ],
+                      "examples": [
+                        "Payment Required"
+                      ],
+                      "example": "Payment Required"
+                    },
+                    "message": {
+                      "type": "string",
+                      "examples": [
+                        "Workspace does not have an active paid plan"
+                      ],
+                      "example": "Workspace does not have an active paid plan"
+                    }
+                  },
+                  "required": [
+                    "statusCode",
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested resource was not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "number",
+                      "enum": [
+                        404
+                      ],
+                      "examples": [
+                        404
+                      ],
+                      "example": 404
+                    },
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "Not Found"
+                      ],
+                      "examples": [
+                        "Not Found"
+                      ],
+                      "example": "Not Found"
+                    },
+                    "message": {
+                      "type": "string",
+                      "examples": [
+                        "Resource not found"
+                      ],
+                      "example": "Resource not found"
+                    }
+                  },
+                  "required": [
+                    "statusCode",
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "You have exceeded the rate limit. Please check the rate limit docs for more information.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "number",
+                      "enum": [
+                        429
+                      ],
+                      "examples": [
+                        429
+                      ],
+                      "example": 429
+                    },
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "Too Many Requests"
+                      ],
+                      "examples": [
+                        "Too Many Requests"
+                      ],
+                      "example": "Too Many Requests"
+                    },
+                    "message": {
+                      "type": "string",
+                      "examples": [
+                        "Rate limit exceeded"
+                      ],
+                      "example": "Rate limit exceeded"
+                    }
+                  },
+                  "required": [
+                    "statusCode",
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v2/automation/authoring/control-nodes": {
       "get": {
         "operationId": "listWorkflowControlNodes",
@@ -112807,7 +113062,7 @@
         "tags": [
           "Workflow"
         ],
-        "description": "Returns the builder input schema, output schema when available, output example and connection requirement. A null output_schema means only an example is available; validate resolved values with a test run.\n\n\nRequires one of the following scopes: \u0060automation_workflows:read\u0060, \u0060automation_workflows:all\u0060, \u0060all:read\u0060, \u0060all:all\u0060",
+        "description": "Returns the builder input schema, output schema when available, output example and connection requirement. Actions include error_config_schema for the optional data.error_config setting. A null output_schema means only an example is available. Validate resolved values with a test run.\n\n\nRequires one of the following scopes: \u0060automation_workflows:read\u0060, \u0060automation_workflows:all\u0060, \u0060all:read\u0060, \u0060all:all\u0060",
         "parameters": [
           {
             "schema": {
@@ -113384,6 +113639,24 @@
                                   "type": "string",
                                   "description": "Existing workspace connection ID",
                                   "example": "value"
+                                },
+                                "error_config": {
+                                  "type": "object",
+                                  "description": "Optional data.error_config for actions only. By default a failure stops the run. With on_error set to \u0022continue\u0022, a failed action supplies error.message and optional error.status and error.code after its retries. A Condition can check {{nodeId__error.message}} with is_not_empty. Configuration errors, credit limits, pauses and run interruptions still stop or pause the run.",
+                                  "required": [
+                                    "on_error"
+                                  ],
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "on_error": {
+                                      "type": "string",
+                                      "enum": [
+                                        "stop",
+                                        "continue"
+                                      ],
+                                      "example": "continue"
+                                    }
+                                  }
                                 }
                               }
                             }
@@ -115935,6 +116208,228 @@
                       "description": "Configuration problems to fix before activating or testing the workflow."
                     }
                   }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "This request is unauthorized (either the Authorization header is missing or invalid, or the API key has been revoked)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "number",
+                      "enum": [
+                        401
+                      ],
+                      "examples": [
+                        401
+                      ],
+                      "example": 401
+                    },
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "Unauthorized"
+                      ],
+                      "examples": [
+                        "Unauthorized"
+                      ],
+                      "example": "Unauthorized"
+                    },
+                    "message": {
+                      "type": "string",
+                      "examples": [
+                        "Missing Authorization header"
+                      ],
+                      "example": "Missing Authorization header"
+                    }
+                  },
+                  "required": [
+                    "statusCode",
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "This request cannot be fulfilled because the workspace does not have an active paid plan",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "number",
+                      "enum": [
+                        402
+                      ],
+                      "examples": [
+                        402
+                      ],
+                      "example": 402
+                    },
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "Payment Required"
+                      ],
+                      "examples": [
+                        "Payment Required"
+                      ],
+                      "example": "Payment Required"
+                    },
+                    "message": {
+                      "type": "string",
+                      "examples": [
+                        "Workspace does not have an active paid plan"
+                      ],
+                      "example": "Workspace does not have an active paid plan"
+                    }
+                  },
+                  "required": [
+                    "statusCode",
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested resource was not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "number",
+                      "enum": [
+                        404
+                      ],
+                      "examples": [
+                        404
+                      ],
+                      "example": 404
+                    },
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "Not Found"
+                      ],
+                      "examples": [
+                        "Not Found"
+                      ],
+                      "example": "Not Found"
+                    },
+                    "message": {
+                      "type": "string",
+                      "examples": [
+                        "Resource not found"
+                      ],
+                      "example": "Resource not found"
+                    }
+                  },
+                  "required": [
+                    "statusCode",
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "You have exceeded the rate limit. Please check the rate limit docs for more information.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "statusCode": {
+                      "type": "number",
+                      "enum": [
+                        429
+                      ],
+                      "examples": [
+                        429
+                      ],
+                      "example": 429
+                    },
+                    "error": {
+                      "type": "string",
+                      "enum": [
+                        "Too Many Requests"
+                      ],
+                      "examples": [
+                        "Too Many Requests"
+                      ],
+                      "example": "Too Many Requests"
+                    },
+                    "message": {
+                      "type": "string",
+                      "examples": [
+                        "Rate limit exceeded"
+                      ],
+                      "example": "Rate limit exceeded"
+                    }
+                  },
+                  "required": [
+                    "statusCode",
+                    "error",
+                    "message"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v2/automation/app/connections/{id}/reconnect": {
+      "post": {
+        "operationId": "reconnectOauthFlow",
+        "summary": "Initiate OAuth2 flow to reconnect an existing connection",
+        "tags": [
+          "AutomationAppConnection"
+        ],
+        "description": "Generates the provider authorization URL to re-authenticate an existing connection.\n\n\nRequires one of the following scopes: \u0060automation_app_connections:update\u0060, \u0060automation_app_connections:all\u0060, \u0060all:update\u0060, \u0060all:all\u0060",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "example": "f9cc070d-8dba-4341-b847-f083c358e460"
+            },
+            "example": "f9cc070d-8dba-4341-b847-f083c358e460",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "description": "The ID of the connection to reconnect."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Default Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "authorization_url": {
+                      "type": "string",
+                      "format": "uri",
+                      "description": "The URL to redirect the user to for re-authorization.",
+                      "example": "https://slack.com/oauth/v2/authorize?client_id=123\u0026scope=all"
+                    }
+                  },
+                  "required": [
+                    "authorization_url"
+                  ]
                 }
               }
             }

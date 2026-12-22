@@ -2,6 +2,8 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.Instantly.OpenApiClient.Api.V2.Automation.App;
+using Soenneker.Instantly.OpenApiClient.Api.V2.Automation.Apps;
 using Soenneker.Instantly.OpenApiClient.Api.V2.Automation.Authoring;
 using Soenneker.Instantly.OpenApiClient.Api.V2.Automation.WorkflowTemplateCategories;
 using Soenneker.Instantly.OpenApiClient.Api.V2.Automation.WorkflowTemplates;
@@ -18,6 +20,16 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.Automation
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class AutomationRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The app property</summary>
+        public global::Soenneker.Instantly.OpenApiClient.Api.V2.Automation.App.AppRequestBuilder App
+        {
+            get => new global::Soenneker.Instantly.OpenApiClient.Api.V2.Automation.App.AppRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The apps property</summary>
+        public global::Soenneker.Instantly.OpenApiClient.Api.V2.Automation.Apps.AppsRequestBuilder Apps
+        {
+            get => new global::Soenneker.Instantly.OpenApiClient.Api.V2.Automation.Apps.AppsRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The authoring property</summary>
         public global::Soenneker.Instantly.OpenApiClient.Api.V2.Automation.Authoring.AuthoringRequestBuilder Authoring
         {

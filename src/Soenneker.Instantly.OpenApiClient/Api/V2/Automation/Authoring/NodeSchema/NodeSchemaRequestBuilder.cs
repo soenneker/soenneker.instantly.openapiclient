@@ -34,7 +34,7 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.Automation.Authoring.NodeSche
         {
         }
         /// <summary>
-        /// Returns the builder input schema, output schema when available, output example and connection requirement. A null output_schema means only an example is available; validate resolved values with a test run.Requires one of the following scopes: `automation_workflows:read`, `automation_workflows:all`, `all:read`, `all:all`
+        /// Returns the builder input schema, output schema when available, output example and connection requirement. Actions include error_config_schema for the optional data.error_config setting. A null output_schema means only an example is available. Validate resolved values with a test run.Requires one of the following scopes: `automation_workflows:read`, `automation_workflows:all`, `all:read`, `all:all`
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Instantly.OpenApiClient.Models.GetWorkflowNodeSchema200ResponseSchema"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -65,7 +65,7 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.Automation.Authoring.NodeSche
             return await RequestAdapter.SendAsync<global::Soenneker.Instantly.OpenApiClient.Models.GetWorkflowNodeSchema200ResponseSchema>(requestInfo, global::Soenneker.Instantly.OpenApiClient.Models.GetWorkflowNodeSchema200ResponseSchema.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns the builder input schema, output schema when available, output example and connection requirement. A null output_schema means only an example is available; validate resolved values with a test run.Requires one of the following scopes: `automation_workflows:read`, `automation_workflows:all`, `all:read`, `all:all`
+        /// Returns the builder input schema, output schema when available, output example and connection requirement. Actions include error_config_schema for the optional data.error_config setting. A null output_schema means only an example is available. Validate resolved values with a test run.Requires one of the following scopes: `automation_workflows:read`, `automation_workflows:all`, `all:read`, `all:all`
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -93,7 +93,7 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.Automation.Authoring.NodeSche
             return new global::Soenneker.Instantly.OpenApiClient.Api.V2.Automation.Authoring.NodeSchema.NodeSchemaRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns the builder input schema, output schema when available, output example and connection requirement. A null output_schema means only an example is available; validate resolved values with a test run.Requires one of the following scopes: `automation_workflows:read`, `automation_workflows:all`, `all:read`, `all:all`
+        /// Returns the builder input schema, output schema when available, output example and connection requirement. Actions include error_config_schema for the optional data.error_config setting. A null output_schema means only an example is available. Validate resolved values with a test run.Requires one of the following scopes: `automation_workflows:read`, `automation_workflows:all`, `all:read`, `all:all`
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class NodeSchemaRequestBuilderGetQueryParameters 

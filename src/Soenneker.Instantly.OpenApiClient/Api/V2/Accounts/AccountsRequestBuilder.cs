@@ -77,7 +77,7 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.Accounts
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public AccountsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/v2/accounts{?fields*,filter*,include_tags*,limit*,provider_code*,search*,skip*,sort_by*,sort_order*,starting_after*,status*,tag_ids*,tag_ids_all*}", pathParameters)
+        public AccountsRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/v2/accounts{?emails*,fields*,filter*,include_tags*,limit*,provider_code*,search*,skip*,sort_by*,sort_order*,starting_after*,status*,tag_ids*,tag_ids_all*}", pathParameters)
         {
         }
         /// <summary>
@@ -85,7 +85,7 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.Accounts
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public AccountsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/v2/accounts{?fields*,filter*,include_tags*,limit*,provider_code*,search*,skip*,sort_by*,sort_order*,starting_after*,status*,tag_ids*,tag_ids_all*}", rawUrl)
+        public AccountsRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/api/v2/accounts{?emails*,fields*,filter*,include_tags*,limit*,provider_code*,search*,skip*,sort_by*,sort_order*,starting_after*,status*,tag_ids*,tag_ids_all*}", rawUrl)
         {
         }
         /// <summary>
@@ -212,6 +212,16 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.Accounts
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class AccountsRequestBuilderGetQueryParameters 
         {
+            /// <summary>Filter accounts by email address. You can specify multiple addresses by separating them with a comma.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("emails")]
+            public string? Emails { get; set; }
+#nullable restore
+#else
+            [QueryParameter("emails")]
+            public string Emails { get; set; }
+#endif
             /// <summary>Optional comma-separated list of top-level fields to return (omits unrequested fields to reduce response size; invalid field names return 400).</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable

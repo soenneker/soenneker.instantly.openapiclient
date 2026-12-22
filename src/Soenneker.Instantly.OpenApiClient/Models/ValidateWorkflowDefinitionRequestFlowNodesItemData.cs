@@ -21,6 +21,8 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             else if (parseNode.GetChildNode("app") is { } nullNodeApp && nullNodeApp.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) App = null;
             if (parseNode.GetChildNode("app_connection_id") is null) { _explicitNullValueAppConnectionId = default!; _explicitNullProperties?.Remove("app_connection_id"); }
             else if (parseNode.GetChildNode("app_connection_id") is { } nullNodeAppConnectionId && nullNodeAppConnectionId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AppConnectionId = null;
+            if (parseNode.GetChildNode("error_config") is null) { _explicitNullValueErrorConfig = default!; _explicitNullProperties?.Remove("error_config"); }
+            else if (parseNode.GetChildNode("error_config") is { } nullNodeErrorConfig && nullNodeErrorConfig.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ErrorConfig = null;
             if (parseNode.GetChildNode("event") is null) { _explicitNullValueEvent = default!; _explicitNullProperties?.Remove("event"); }
             else if (parseNode.GetChildNode("event") is { } nullNodeEvent && nullNodeEvent.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Event = null;
             if (parseNode.GetChildNode("input") is null) { _explicitNullValueInput = default!; _explicitNullProperties?.Remove("input"); }
@@ -50,6 +52,16 @@ namespace Soenneker.Instantly.OpenApiClient.Models
 #else
         public string AppConnectionId { get => _explicitNullValueAppConnectionId; set { _explicitNullValueAppConnectionId = value; AdditionalData?.Remove("app_connection_id"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("app_connection_id"); else _explicitNullProperties?.Remove("app_connection_id"); } }
         private string _explicitNullValueAppConnectionId = default!;
+#endif
+        /// <summary>Optional data.error_config for actions only. By default a failure stops the run. With on_error set to &quot;continue&quot;, a failed action supplies error.message and optional error.status and error.code after its retries. A Condition can check {{nodeId__error.message}} with is_not_empty. Configuration errors, credit limits, pauses and run interruptions still stop or pause the run.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Instantly.OpenApiClient.Models.ValidateWorkflowDefinitionRequestFlowNodesItemDataErrorConfig? ErrorConfig { get => _explicitNullValueErrorConfig; set { _explicitNullValueErrorConfig = value; AdditionalData?.Remove("error_config"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("error_config"); else _explicitNullProperties?.Remove("error_config"); } }
+        private global::Soenneker.Instantly.OpenApiClient.Models.ValidateWorkflowDefinitionRequestFlowNodesItemDataErrorConfig? _explicitNullValueErrorConfig = default!;
+#nullable restore
+#else
+        public global::Soenneker.Instantly.OpenApiClient.Models.ValidateWorkflowDefinitionRequestFlowNodesItemDataErrorConfig ErrorConfig { get => _explicitNullValueErrorConfig; set { _explicitNullValueErrorConfig = value; AdditionalData?.Remove("error_config"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("error_config"); else _explicitNullProperties?.Remove("error_config"); } }
+        private global::Soenneker.Instantly.OpenApiClient.Models.ValidateWorkflowDefinitionRequestFlowNodesItemDataErrorConfig _explicitNullValueErrorConfig = default!;
 #endif
         /// <summary>The event property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -104,10 +116,11 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(5)
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
                 { "app", n => { App = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.ValidateWorkflowDefinitionRequestFlowNodesItemDataApp>(global::Soenneker.Instantly.OpenApiClient.Models.ValidateWorkflowDefinitionRequestFlowNodesItemDataApp.CreateFromDiscriminatorValue); } },
                 { "app_connection_id", n => { AppConnectionId = n.GetStringValue(); } },
+                { "error_config", n => { ErrorConfig = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.ValidateWorkflowDefinitionRequestFlowNodesItemDataErrorConfig>(global::Soenneker.Instantly.OpenApiClient.Models.ValidateWorkflowDefinitionRequestFlowNodesItemDataErrorConfig.CreateFromDiscriminatorValue); } },
                 { "event", n => { Event = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.ValidateWorkflowDefinitionRequestFlowNodesItemDataEvent>(global::Soenneker.Instantly.OpenApiClient.Models.ValidateWorkflowDefinitionRequestFlowNodesItemDataEvent.CreateFromDiscriminatorValue); } },
                 { "input", n => { Input = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.ValidateWorkflowDefinitionRequestFlowNodesItemDataInput>(global::Soenneker.Instantly.OpenApiClient.Models.ValidateWorkflowDefinitionRequestFlowNodesItemDataInput.CreateFromDiscriminatorValue); } },
                 { "meta", n => { Meta = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.ValidateWorkflowDefinitionRequestFlowNodesItemDataMeta>(global::Soenneker.Instantly.OpenApiClient.Models.ValidateWorkflowDefinitionRequestFlowNodesItemDataMeta.CreateFromDiscriminatorValue); } },
@@ -122,6 +135,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.ValidateWorkflowDefinitionRequestFlowNodesItemDataApp>("app", App);
             writer.WriteStringValue("app_connection_id", AppConnectionId);
+            writer.WriteObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.ValidateWorkflowDefinitionRequestFlowNodesItemDataErrorConfig>("error_config", ErrorConfig);
             writer.WriteObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.ValidateWorkflowDefinitionRequestFlowNodesItemDataEvent>("event", Event);
             writer.WriteObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.ValidateWorkflowDefinitionRequestFlowNodesItemDataInput>("input", Input);
             writer.WriteObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.ValidateWorkflowDefinitionRequestFlowNodesItemDataMeta>("meta", Meta);
