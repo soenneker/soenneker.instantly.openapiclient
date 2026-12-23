@@ -34,9 +34,9 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.Automation.Authoring.Integrat
         {
         }
         /// <summary>
-        /// Requires one of the following scopes: `automation_workflows:read`, `automation_workflows:all`, `all:read`, `all:all`
+        /// Returns integration items and run_tokens available in every step input.Requires one of the following scopes: `automation_workflows:read`, `automation_workflows:all`, `all:read`, `all:all`
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.Instantly.OpenApiClient.Models.ListWorkflowIntegrations200ResponseSchema"/></returns>
+        /// <returns>A <see cref="global::Soenneker.Instantly.OpenApiClient.Models.ListWorkflowIntegrations200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.Instantly.OpenApiClient.Models.ListWorkflowIntegrations401Response">When receiving a 401 status code</exception>
@@ -45,11 +45,11 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.Automation.Authoring.Integrat
         /// <exception cref="global::Soenneker.Instantly.OpenApiClient.Models.ListWorkflowIntegrations429Response">When receiving a 429 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.Instantly.OpenApiClient.Models.ListWorkflowIntegrations200ResponseSchema?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Instantly.OpenApiClient.Models.ListWorkflowIntegrations200Response?> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.Instantly.OpenApiClient.Models.ListWorkflowIntegrations200ResponseSchema> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Instantly.OpenApiClient.Models.ListWorkflowIntegrations200Response> GetAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
@@ -62,10 +62,10 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.Automation.Authoring.Integrat
                 { "4XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
                 { "5XX", global::Soenneker.OpenApi.Generated.OpenApiRawError.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Soenneker.Instantly.OpenApiClient.Models.ListWorkflowIntegrations200ResponseSchema>(requestInfo, global::Soenneker.Instantly.OpenApiClient.Models.ListWorkflowIntegrations200ResponseSchema.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Soenneker.Instantly.OpenApiClient.Models.ListWorkflowIntegrations200Response>(requestInfo, global::Soenneker.Instantly.OpenApiClient.Models.ListWorkflowIntegrations200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Requires one of the following scopes: `automation_workflows:read`, `automation_workflows:all`, `all:read`, `all:all`
+        /// Returns integration items and run_tokens available in every step input.Requires one of the following scopes: `automation_workflows:read`, `automation_workflows:all`, `all:read`, `all:all`
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

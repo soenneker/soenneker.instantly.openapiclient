@@ -51,5 +51,9 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         #pragma warning disable CS1591
         ProviderUnavailable,
         #pragma warning restore CS1591
+        [EnumMember(Value = "invalid_discount_code")]
+        #pragma warning disable CS1591
+        InvalidDiscountCode,
+        #pragma warning restore CS1591
     }
 }

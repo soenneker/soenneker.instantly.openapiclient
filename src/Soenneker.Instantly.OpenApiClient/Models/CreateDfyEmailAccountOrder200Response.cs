@@ -17,6 +17,10 @@ namespace Soenneker.Instantly.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("accounts_tax_amount") is null) { _explicitNullValueAccountsTaxAmount = default!; _explicitNullProperties?.Remove("accounts_tax_amount"); }
+            else if (parseNode.GetChildNode("accounts_tax_amount") is { } nullNodeAccountsTaxAmount && nullNodeAccountsTaxAmount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AccountsTaxAmount = null;
+            if (parseNode.GetChildNode("amount_due") is null) { _explicitNullValueAmountDue = default!; _explicitNullProperties?.Remove("amount_due"); }
+            else if (parseNode.GetChildNode("amount_due") is { } nullNodeAmountDue && nullNodeAmountDue.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) AmountDue = null;
             if (parseNode.GetChildNode("blacklist_domains") is null) { _explicitNullValueBlacklistDomains = default!; _explicitNullProperties?.Remove("blacklist_domains"); }
             else if (parseNode.GetChildNode("blacklist_domains") is { } nullNodeBlacklistDomains && nullNodeBlacklistDomains.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) BlacklistDomains = null;
             if (parseNode.GetChildNode("blacklist_keywords") is null) { _explicitNullValueBlacklistKeywords = default!; _explicitNullProperties?.Remove("blacklist_keywords"); }
@@ -27,6 +31,14 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             else if (parseNode.GetChildNode("checkout_required") is { } nullNodeCheckoutRequired && nullNodeCheckoutRequired.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CheckoutRequired = null;
             if (parseNode.GetChildNode("checkout_url") is null) { _explicitNullValueCheckoutUrl = default!; _explicitNullProperties?.Remove("checkout_url"); }
             else if (parseNode.GetChildNode("checkout_url") is { } nullNodeCheckoutUrl && nullNodeCheckoutUrl.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) CheckoutUrl = null;
+            if (parseNode.GetChildNode("discount_code") is null) { _explicitNullValueDiscountCode = default!; _explicitNullProperties?.Remove("discount_code"); }
+            else if (parseNode.GetChildNode("discount_code") is { } nullNodeDiscountCode && nullNodeDiscountCode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DiscountCode = null;
+            if (parseNode.GetChildNode("discount_code_applied") is null) { _explicitNullValueDiscountCodeApplied = default!; _explicitNullProperties?.Remove("discount_code_applied"); }
+            else if (parseNode.GetChildNode("discount_code_applied") is { } nullNodeDiscountCodeApplied && nullNodeDiscountCodeApplied.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DiscountCodeApplied = null;
+            if (parseNode.GetChildNode("discount_code_discount") is null) { _explicitNullValueDiscountCodeDiscount = default!; _explicitNullProperties?.Remove("discount_code_discount"); }
+            else if (parseNode.GetChildNode("discount_code_discount") is { } nullNodeDiscountCodeDiscount && nullNodeDiscountCodeDiscount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DiscountCodeDiscount = null;
+            if (parseNode.GetChildNode("discount_code_error") is null) { _explicitNullValueDiscountCodeError = default!; _explicitNullProperties?.Remove("discount_code_error"); }
+            else if (parseNode.GetChildNode("discount_code_error") is { } nullNodeDiscountCodeError && nullNodeDiscountCodeError.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DiscountCodeError = null;
             if (parseNode.GetChildNode("domains_without_accounts") is null) { _explicitNullValueDomainsWithoutAccounts = default!; _explicitNullProperties?.Remove("domains_without_accounts"); }
             else if (parseNode.GetChildNode("domains_without_accounts") is { } nullNodeDomainsWithoutAccounts && nullNodeDomainsWithoutAccounts.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DomainsWithoutAccounts = null;
             if (parseNode.GetChildNode("free_domains") is null) { _explicitNullValueFreeDomains = default!; _explicitNullProperties?.Remove("free_domains"); }
@@ -73,6 +85,12 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             else if (parseNode.GetChildNode("provider_mismatch_domains") is { } nullNodeProviderMismatchDomains && nullNodeProviderMismatchDomains.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProviderMismatchDomains = null;
             if (parseNode.GetChildNode("simulation") is null) { _explicitNullValueSimulation = default!; _explicitNullProperties?.Remove("simulation"); }
             else if (parseNode.GetChildNode("simulation") is { } nullNodeSimulation && nullNodeSimulation.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Simulation = null;
+            if (parseNode.GetChildNode("tax_action") is null) { _explicitNullValueTaxAction = default!; _explicitNullProperties?.Remove("tax_action"); }
+            else if (parseNode.GetChildNode("tax_action") is { } nullNodeTaxAction && nullNodeTaxAction.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TaxAction = null;
+            if (parseNode.GetChildNode("tax_amount") is null) { _explicitNullValueTaxAmount = default!; _explicitNullProperties?.Remove("tax_amount"); }
+            else if (parseNode.GetChildNode("tax_amount") is { } nullNodeTaxAmount && nullNodeTaxAmount.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TaxAmount = null;
+            if (parseNode.GetChildNode("tax_status") is null) { _explicitNullValueTaxStatus = default!; _explicitNullProperties?.Remove("tax_status"); }
+            else if (parseNode.GetChildNode("tax_status") is { } nullNodeTaxStatus && nullNodeTaxStatus.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TaxStatus = null;
             if (parseNode.GetChildNode("total_accounts_price_per_month") is null) { _explicitNullValueTotalAccountsPricePerMonth = default!; _explicitNullProperties?.Remove("total_accounts_price_per_month"); }
             else if (parseNode.GetChildNode("total_accounts_price_per_month") is { } nullNodeTotalAccountsPricePerMonth && nullNodeTotalAccountsPricePerMonth.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TotalAccountsPricePerMonth = null;
             if (parseNode.GetChildNode("total_discount") is null) { _explicitNullValueTotalDiscount = default!; _explicitNullProperties?.Remove("total_discount"); }
@@ -85,6 +103,8 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             else if (parseNode.GetChildNode("total_price_per_month") is { } nullNodeTotalPricePerMonth && nullNodeTotalPricePerMonth.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TotalPricePerMonth = null;
             if (parseNode.GetChildNode("total_price_per_year") is null) { _explicitNullValueTotalPricePerYear = default!; _explicitNullProperties?.Remove("total_price_per_year"); }
             else if (parseNode.GetChildNode("total_price_per_year") is { } nullNodeTotalPricePerYear && nullNodeTotalPricePerYear.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TotalPricePerYear = null;
+            if (parseNode.GetChildNode("total_price_with_tax") is null) { _explicitNullValueTotalPriceWithTax = default!; _explicitNullProperties?.Remove("total_price_with_tax"); }
+            else if (parseNode.GetChildNode("total_price_with_tax") is { } nullNodeTotalPriceWithTax && nullNodeTotalPriceWithTax.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TotalPriceWithTax = null;
             if (parseNode.GetChildNode("unavailable_domains") is null) { _explicitNullValueUnavailableDomains = default!; _explicitNullProperties?.Remove("unavailable_domains"); }
             else if (parseNode.GetChildNode("unavailable_domains") is { } nullNodeUnavailableDomains && nullNodeUnavailableDomains.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UnavailableDomains = null;
             if (parseNode.GetChildNode("unavailable_email_providers") is null) { _explicitNullValueUnavailableEmailProviders = default!; _explicitNullProperties?.Remove("unavailable_email_providers"); }
@@ -93,8 +113,14 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             else if (parseNode.GetChildNode("unsupported_provider_domains") is { } nullNodeUnsupportedProviderDomains && nullNodeUnsupportedProviderDomains.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UnsupportedProviderDomains = null;
         }
 
+        /// <summary>The part of `tax_amount` on the accounts, which renews with them every month.</summary>
+        public double? AccountsTaxAmount { get => _explicitNullValueAccountsTaxAmount; set { _explicitNullValueAccountsTaxAmount = value; AdditionalData?.Remove("accounts_tax_amount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("accounts_tax_amount"); else _explicitNullProperties?.Remove("accounts_tax_amount"); } }
+        private double? _explicitNullValueAccountsTaxAmount = default!;
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>What the saved card is charged after any account credit.</summary>
+        public double? AmountDue { get => _explicitNullValueAmountDue; set { _explicitNullValueAmountDue = value; AdditionalData?.Remove("amount_due"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("amount_due"); else _explicitNullProperties?.Remove("amount_due"); } }
+        private double? _explicitNullValueAmountDue = default!;
         /// <summary>The list of blacklisted domains (if any)</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -138,6 +164,25 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         public string CheckoutUrl { get => _explicitNullValueCheckoutUrl; set { _explicitNullValueCheckoutUrl = value; AdditionalData?.Remove("checkout_url"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("checkout_url"); else _explicitNullProperties?.Remove("checkout_url"); } }
         private string _explicitNullValueCheckoutUrl = default!;
 #endif
+        /// <summary>The discount code that was requested for the order (echoed back as stored in the billing provider).</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? DiscountCode { get => _explicitNullValueDiscountCode; set { _explicitNullValueDiscountCode = value; AdditionalData?.Remove("discount_code"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("discount_code"); else _explicitNullProperties?.Remove("discount_code"); } }
+        private string? _explicitNullValueDiscountCode = default!;
+#nullable restore
+#else
+        public string DiscountCode { get => _explicitNullValueDiscountCode; set { _explicitNullValueDiscountCode = value; AdditionalData?.Remove("discount_code"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("discount_code"); else _explicitNullProperties?.Remove("discount_code"); } }
+        private string _explicitNullValueDiscountCode = default!;
+#endif
+        /// <summary>Whether the `discount_code` was redeemed on the order. Present only when a discount code was requested.</summary>
+        public bool? DiscountCodeApplied { get => _explicitNullValueDiscountCodeApplied; set { _explicitNullValueDiscountCodeApplied = value; AdditionalData?.Remove("discount_code_applied"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("discount_code_applied"); else _explicitNullProperties?.Remove("discount_code_applied"); } }
+        private bool? _explicitNullValueDiscountCodeApplied = default!;
+        /// <summary>The discount amount granted by the `discount_code`. Already included in `total_discount` and subtracted from `total_price`.</summary>
+        public double? DiscountCodeDiscount { get => _explicitNullValueDiscountCodeDiscount; set { _explicitNullValueDiscountCodeDiscount = value; AdditionalData?.Remove("discount_code_discount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("discount_code_discount"); else _explicitNullProperties?.Remove("discount_code_discount"); } }
+        private double? _explicitNullValueDiscountCodeDiscount = default!;
+        /// <summary>Why the `discount_code` could not be redeemed. Present only when `order_error` is `invalid_discount_code`.</summary>
+        public global::Soenneker.Instantly.OpenApiClient.Models.CreateDfyEmailAccountOrder200ResponseDiscountCodeError? DiscountCodeError { get => _explicitNullValueDiscountCodeError; set { _explicitNullValueDiscountCodeError = value; AdditionalData?.Remove("discount_code_error"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("discount_code_error"); else _explicitNullProperties?.Remove("discount_code_error"); } }
+        private global::Soenneker.Instantly.OpenApiClient.Models.CreateDfyEmailAccountOrder200ResponseDiscountCodeError? _explicitNullValueDiscountCodeError = default!;
         /// <summary>The list of domains without accounts (if any). The `accounts` field for items in the `items` array for these domains was empty.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -223,7 +268,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <summary>Whether the order was placed or not. If true, then the order was placed successfully. If false, then the order was not placed due to an error or simulation mode was enabled.</summary>
         public bool? OrderPlaced { get => _explicitNullValueOrderPlaced; set { _explicitNullValueOrderPlaced = value; AdditionalData?.Remove("order_placed"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("order_placed"); else _explicitNullProperties?.Remove("order_placed"); } }
         private bool? _explicitNullValueOrderPlaced = default!;
-        /// <summary>Confirmation for the quoted total and saved payment method on browser orders.</summary>
+        /// <summary>Confirmation for the quoted items, payer, total and saved payment method on browser orders.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? PaymentConfirmation { get => _explicitNullValuePaymentConfirmation; set { _explicitNullValuePaymentConfirmation = value; AdditionalData?.Remove("payment_confirmation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("payment_confirmation"); else _explicitNullProperties?.Remove("payment_confirmation"); } }
@@ -298,16 +343,25 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <summary>Whether to run the request in simulation mode or not. If set to true, the order will NOT be placed, your card will NOT be charged, and only a price quote will be returned. We will still check the validity of the order and the accounts, and return the results of the validation (if the order_is_valid field is true, then the order would be valid and could be placed).</summary>
         public bool? Simulation { get => _explicitNullValueSimulation; set { _explicitNullValueSimulation = value; AdditionalData?.Remove("simulation"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("simulation"); else _explicitNullProperties?.Remove("simulation"); } }
         private bool? _explicitNullValueSimulation = default!;
+        /// <summary>With `billing_address_required`: where the billing address can be corrected.</summary>
+        public global::Soenneker.Instantly.OpenApiClient.Models.CreateDfyEmailAccountOrder200ResponseTaxAction? TaxAction { get => _explicitNullValueTaxAction; set { _explicitNullValueTaxAction = value; AdditionalData?.Remove("tax_action"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tax_action"); else _explicitNullProperties?.Remove("tax_action"); } }
+        private global::Soenneker.Instantly.OpenApiClient.Models.CreateDfyEmailAccountOrder200ResponseTaxAction? _explicitNullValueTaxAction = default!;
+        /// <summary>The tax added to `total_price`.</summary>
+        public double? TaxAmount { get => _explicitNullValueTaxAmount; set { _explicitNullValueTaxAmount = value; AdditionalData?.Remove("tax_amount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tax_amount"); else _explicitNullProperties?.Remove("tax_amount"); } }
+        private double? _explicitNullValueTaxAmount = default!;
+        /// <summary>Present when tax applies to the order. `calculated`: the tax fields are the exact charge. `calculated_at_checkout`: tax is added in the hosted checkout. `billing_address_required`: the saved card cannot be charged until the billing address is verified.</summary>
+        public global::Soenneker.Instantly.OpenApiClient.Models.CreateDfyEmailAccountOrder200ResponseTaxStatus? TaxStatus { get => _explicitNullValueTaxStatus; set { _explicitNullValueTaxStatus = value; AdditionalData?.Remove("tax_status"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("tax_status"); else _explicitNullProperties?.Remove("tax_status"); } }
+        private global::Soenneker.Instantly.OpenApiClient.Models.CreateDfyEmailAccountOrder200ResponseTaxStatus? _explicitNullValueTaxStatus = default!;
         /// <summary>The total monthly price charged for accounts in the order. For Google / AirMail this is `per-account price × mailbox count`. For Microsoft/Outlook it is `$20 × domain count` (domain-level billing for 50-100 mailboxes per domain).</summary>
         public double? TotalAccountsPricePerMonth { get => _explicitNullValueTotalAccountsPricePerMonth; set { _explicitNullValueTotalAccountsPricePerMonth = value; AdditionalData?.Remove("total_accounts_price_per_month"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("total_accounts_price_per_month"); else _explicitNullProperties?.Remove("total_accounts_price_per_month"); } }
         private double? _explicitNullValueTotalAccountsPricePerMonth = default!;
-        /// <summary>The total discount you will get for the order at the moment. Discounts are applied automatically when we&apos;re running promotions.</summary>
+        /// <summary>The total discount you will get for the order at the moment. Discounts are applied automatically when we&apos;re running promotions, and include any redeemed `discount_code`.</summary>
         public double? TotalDiscount { get => _explicitNullValueTotalDiscount; set { _explicitNullValueTotalDiscount = value; AdditionalData?.Remove("total_discount"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("total_discount"); else _explicitNullProperties?.Remove("total_discount"); } }
         private double? _explicitNullValueTotalDiscount = default!;
         /// <summary>The total price per domain per year</summary>
         public double? TotalDomainsPricePerYear { get => _explicitNullValueTotalDomainsPricePerYear; set { _explicitNullValueTotalDomainsPricePerYear = value; AdditionalData?.Remove("total_domains_price_per_year"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("total_domains_price_per_year"); else _explicitNullProperties?.Remove("total_domains_price_per_year"); } }
         private double? _explicitNullValueTotalDomainsPricePerYear = default!;
-        /// <summary>The total price you will have to pay for the order at the moment. This is the sum of the `total_accounts_price_per_month` and the `total_domains_price_per_year` fields.</summary>
+        /// <summary>The amount due today for monthly service and annual domain registration after any applicable discounts.</summary>
         public double? TotalPrice { get => _explicitNullValueTotalPrice; set { _explicitNullValueTotalPrice = value; AdditionalData?.Remove("total_price"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("total_price"); else _explicitNullProperties?.Remove("total_price"); } }
         private double? _explicitNullValueTotalPrice = default!;
         /// <summary>The total price per month you will have to pay for the order</summary>
@@ -316,6 +370,9 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <summary>The total price per year you will have to pay for the order</summary>
         public double? TotalPricePerYear { get => _explicitNullValueTotalPricePerYear; set { _explicitNullValueTotalPricePerYear = value; AdditionalData?.Remove("total_price_per_year"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("total_price_per_year"); else _explicitNullProperties?.Remove("total_price_per_year"); } }
         private double? _explicitNullValueTotalPricePerYear = default!;
+        /// <summary>The total price including tax.</summary>
+        public double? TotalPriceWithTax { get => _explicitNullValueTotalPriceWithTax; set { _explicitNullValueTotalPriceWithTax = value; AdditionalData?.Remove("total_price_with_tax"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("total_price_with_tax"); else _explicitNullProperties?.Remove("total_price_with_tax"); } }
+        private double? _explicitNullValueTotalPriceWithTax = default!;
         /// <summary>The list of unavailable domains (if any)</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -369,13 +426,19 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(37)
+            return new Dictionary<string, Action<IParseNode>>(47)
             {
+                { "accounts_tax_amount", n => { AccountsTaxAmount = n.GetDoubleValue(); } },
+                { "amount_due", n => { AmountDue = n.GetDoubleValue(); } },
                 { "blacklist_domains", n => { BlacklistDomains = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "blacklist_keywords", n => { BlacklistKeywords = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "cart_order_id", n => { CartOrderId = n.GetStringValue(); } },
                 { "checkout_required", n => { CheckoutRequired = n.GetBoolValue(); } },
                 { "checkout_url", n => { CheckoutUrl = n.GetStringValue(); } },
+                { "discount_code", n => { DiscountCode = n.GetStringValue(); } },
+                { "discount_code_applied", n => { DiscountCodeApplied = n.GetBoolValue(); } },
+                { "discount_code_discount", n => { DiscountCodeDiscount = n.GetDoubleValue(); } },
+                { "discount_code_error", n => { var parsed = n.GetEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateDfyEmailAccountOrder200ResponseDiscountCodeError>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueDiscountCodeError = default; _explicitNullProperties?.Remove("discount_code_error"); AdditionalData["discount_code_error"] = unknown; } else { DiscountCodeError = parsed; AdditionalData.Remove("discount_code_error"); } } },
                 { "domains_without_accounts", n => { DomainsWithoutAccounts = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "free_domains", n => { FreeDomains = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "invalid_accounts", n => { InvalidAccounts = n.GetCollectionOfObjectValues<global::Soenneker.Instantly.OpenApiClient.Models.CreateDfyEmailAccountOrder200ResponseInvalidAccountsItem>(global::Soenneker.Instantly.OpenApiClient.Models.CreateDfyEmailAccountOrder200ResponseInvalidAccountsItem.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -399,12 +462,16 @@ namespace Soenneker.Instantly.OpenApiClient.Models
                 { "price_per_domain_per_year", n => { PricePerDomainPerYear = n.GetDoubleValue(); } },
                 { "provider_mismatch_domains", n => { ProviderMismatchDomains = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "simulation", n => { Simulation = n.GetBoolValue(); } },
+                { "tax_action", n => { var parsed = n.GetEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateDfyEmailAccountOrder200ResponseTaxAction>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueTaxAction = default; _explicitNullProperties?.Remove("tax_action"); AdditionalData["tax_action"] = unknown; } else { TaxAction = parsed; AdditionalData.Remove("tax_action"); } } },
+                { "tax_amount", n => { TaxAmount = n.GetDoubleValue(); } },
+                { "tax_status", n => { var parsed = n.GetEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateDfyEmailAccountOrder200ResponseTaxStatus>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueTaxStatus = default; _explicitNullProperties?.Remove("tax_status"); AdditionalData["tax_status"] = unknown; } else { TaxStatus = parsed; AdditionalData.Remove("tax_status"); } } },
                 { "total_accounts_price_per_month", n => { TotalAccountsPricePerMonth = n.GetDoubleValue(); } },
                 { "total_discount", n => { TotalDiscount = n.GetDoubleValue(); } },
                 { "total_domains_price_per_year", n => { TotalDomainsPricePerYear = n.GetDoubleValue(); } },
                 { "total_price", n => { TotalPrice = n.GetDoubleValue(); } },
                 { "total_price_per_month", n => { TotalPricePerMonth = n.GetDoubleValue(); } },
                 { "total_price_per_year", n => { TotalPricePerYear = n.GetDoubleValue(); } },
+                { "total_price_with_tax", n => { TotalPriceWithTax = n.GetDoubleValue(); } },
                 { "unavailable_domains", n => { UnavailableDomains = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "unavailable_email_providers", n => { UnavailableEmailProviders = n.GetCollectionOfPrimitiveValues<double?>()?.AsList(); } },
                 { "unsupported_provider_domains", n => { UnsupportedProviderDomains = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
@@ -417,11 +484,17 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteDoubleValue("accounts_tax_amount", AccountsTaxAmount);
+            writer.WriteDoubleValue("amount_due", AmountDue);
             writer.WriteCollectionOfPrimitiveValues<string>("blacklist_domains", BlacklistDomains);
             writer.WriteCollectionOfPrimitiveValues<string>("blacklist_keywords", BlacklistKeywords);
             writer.WriteStringValue("cart_order_id", CartOrderId);
             writer.WriteBoolValue("checkout_required", CheckoutRequired);
             writer.WriteStringValue("checkout_url", CheckoutUrl);
+            writer.WriteStringValue("discount_code", DiscountCode);
+            writer.WriteBoolValue("discount_code_applied", DiscountCodeApplied);
+            writer.WriteDoubleValue("discount_code_discount", DiscountCodeDiscount);
+            writer.WriteEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateDfyEmailAccountOrder200ResponseDiscountCodeError>("discount_code_error", DiscountCodeError);
             writer.WriteCollectionOfPrimitiveValues<string>("domains_without_accounts", DomainsWithoutAccounts);
             writer.WriteCollectionOfPrimitiveValues<string>("free_domains", FreeDomains);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Instantly.OpenApiClient.Models.CreateDfyEmailAccountOrder200ResponseInvalidAccountsItem>("invalid_accounts", InvalidAccounts);
@@ -445,12 +518,16 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             writer.WriteDoubleValue("price_per_domain_per_year", PricePerDomainPerYear);
             writer.WriteCollectionOfPrimitiveValues<string>("provider_mismatch_domains", ProviderMismatchDomains);
             writer.WriteBoolValue("simulation", Simulation);
+            writer.WriteEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateDfyEmailAccountOrder200ResponseTaxAction>("tax_action", TaxAction);
+            writer.WriteDoubleValue("tax_amount", TaxAmount);
+            writer.WriteEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateDfyEmailAccountOrder200ResponseTaxStatus>("tax_status", TaxStatus);
             writer.WriteDoubleValue("total_accounts_price_per_month", TotalAccountsPricePerMonth);
             writer.WriteDoubleValue("total_discount", TotalDiscount);
             writer.WriteDoubleValue("total_domains_price_per_year", TotalDomainsPricePerYear);
             writer.WriteDoubleValue("total_price", TotalPrice);
             writer.WriteDoubleValue("total_price_per_month", TotalPricePerMonth);
             writer.WriteDoubleValue("total_price_per_year", TotalPricePerYear);
+            writer.WriteDoubleValue("total_price_with_tax", TotalPriceWithTax);
             writer.WriteCollectionOfPrimitiveValues<string>("unavailable_domains", UnavailableDomains);
             writer.WriteCollectionOfPrimitiveValues<double?>("unavailable_email_providers", UnavailableEmailProviders);
             writer.WriteCollectionOfPrimitiveValues<string>("unsupported_provider_domains", UnsupportedProviderDomains);

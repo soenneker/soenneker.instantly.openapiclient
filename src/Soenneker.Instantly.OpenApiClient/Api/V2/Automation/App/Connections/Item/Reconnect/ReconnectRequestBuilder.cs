@@ -34,7 +34,7 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.Automation.App.Connections.It
         {
         }
         /// <summary>
-        /// Generates the provider authorization URL to re-authenticate an existing connection.Requires one of the following scopes: `automation_app_connections:update`, `automation_app_connections:all`, `all:update`, `all:all`
+        /// Generates the URL that re-authenticates an existing connection in place: the provider authorization URL for an app that signs in with OAuth2, or the Instantly page that reconnects it for any other app. The person who opens it must be signed in to Instantly as a member of this workspace.Requires one of the following scopes: `automation_app_connections:update`, `automation_app_connections:all`, `all:update`, `all:all`
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Instantly.OpenApiClient.Models.ReconnectOAuthFlow200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -65,7 +65,7 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.Automation.App.Connections.It
             return await RequestAdapter.SendAsync<global::Soenneker.Instantly.OpenApiClient.Models.ReconnectOAuthFlow200Response>(requestInfo, global::Soenneker.Instantly.OpenApiClient.Models.ReconnectOAuthFlow200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Generates the provider authorization URL to re-authenticate an existing connection.Requires one of the following scopes: `automation_app_connections:update`, `automation_app_connections:all`, `all:update`, `all:all`
+        /// Generates the URL that re-authenticates an existing connection in place: the provider authorization URL for an app that signs in with OAuth2, or the Instantly page that reconnects it for any other app. The person who opens it must be signed in to Instantly as a member of this workspace.Requires one of the following scopes: `automation_app_connections:update`, `automation_app_connections:all`, `all:update`, `all:all`
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

@@ -17,6 +17,10 @@ namespace Soenneker.Instantly.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("approved_amount_due") is null) { _explicitNullValueApprovedAmountDue = default!; _explicitNullProperties?.Remove("approved_amount_due"); }
+            else if (parseNode.GetChildNode("approved_amount_due") is { } nullNodeApprovedAmountDue && nullNodeApprovedAmountDue.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ApprovedAmountDue = null;
+            if (parseNode.GetChildNode("discount_code") is null) { _explicitNullValueDiscountCode = default!; _explicitNullProperties?.Remove("discount_code"); }
+            else if (parseNode.GetChildNode("discount_code") is { } nullNodeDiscountCode && nullNodeDiscountCode.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DiscountCode = null;
             if (parseNode.GetChildNode("items") is null) { _explicitNullValueItems = default!; _explicitNullProperties?.Remove("items"); }
             else if (parseNode.GetChildNode("items") is { } nullNodeItems && nullNodeItems.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Items = null;
             if (parseNode.GetChildNode("order_type") is null) { _explicitNullValueOrderType = default!; _explicitNullProperties?.Remove("order_type"); }
@@ -33,6 +37,19 @@ namespace Soenneker.Instantly.OpenApiClient.Models
 
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The `amount_due` shown to the buyer, tax included. Browser orders only. Without it a taxed order continues in the hosted checkout, which shows the tax before payment.</summary>
+        public double? ApprovedAmountDue { get => _explicitNullValueApprovedAmountDue; set { _explicitNullValueApprovedAmountDue = value; AdditionalData?.Remove("approved_amount_due"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("approved_amount_due"); else _explicitNullProperties?.Remove("approved_amount_due"); } }
+        private double? _explicitNullValueApprovedAmountDue = default!;
+        /// <summary>Optional discount code for this initial payment, including domain registration. It does not change renewal prices. Orders containing Microsoft/Outlook accounts are ineligible. The code is validated when the order is placed (also in simulation mode); if it cannot be redeemed the order is not placed and `order_error` is set to `invalid_discount_code` with the reason in `discount_code_error`. Discount codes cannot be combined with automatic inbox coupons. A valid code requires payment through the returned `checkout_url`, even if a saved card exists; the order is placed only after Stripe Checkout payment completes.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? DiscountCode { get => _explicitNullValueDiscountCode; set { _explicitNullValueDiscountCode = value; AdditionalData?.Remove("discount_code"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("discount_code"); else _explicitNullProperties?.Remove("discount_code"); } }
+        private string? _explicitNullValueDiscountCode = default!;
+#nullable restore
+#else
+        public string DiscountCode { get => _explicitNullValueDiscountCode; set { _explicitNullValueDiscountCode = value; AdditionalData?.Remove("discount_code"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("discount_code"); else _explicitNullProperties?.Remove("discount_code"); } }
+        private string _explicitNullValueDiscountCode = default!;
+#endif
         /// <summary>List of domains and accounts to order. At least one item is required. An empty list is rejected before an order is placed.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -96,8 +113,10 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(6)
+            return new Dictionary<string, Action<IParseNode>>(8)
             {
+                { "approved_amount_due", n => { ApprovedAmountDue = n.GetDoubleValue(); } },
+                { "discount_code", n => { DiscountCode = n.GetStringValue(); } },
                 { "items", n => { Items = n.GetCollectionOfObjectValues<global::Soenneker.Instantly.OpenApiClient.Models.CreateDfyEmailAccountOrderRequestItemsItem>(global::Soenneker.Instantly.OpenApiClient.Models.CreateDfyEmailAccountOrderRequestItemsItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "order_type", n => { var parsed = n.GetEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateDfyEmailAccountOrderRequestOrderType>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueOrderType = default; _explicitNullProperties?.Remove("order_type"); AdditionalData["order_type"] = unknown; } else { OrderType = parsed; AdditionalData.Remove("order_type"); } } },
                 { "payment_confirmation", n => { PaymentConfirmation = n.GetStringValue(); } },
@@ -113,6 +132,8 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteDoubleValue("approved_amount_due", ApprovedAmountDue);
+            writer.WriteStringValue("discount_code", DiscountCode);
             writer.WriteCollectionOfObjectValues<global::Soenneker.Instantly.OpenApiClient.Models.CreateDfyEmailAccountOrderRequestItemsItem>("items", Items);
             writer.WriteEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.CreateDfyEmailAccountOrderRequestOrderType>("order_type", OrderType);
             writer.WriteStringValue("payment_confirmation", PaymentConfirmation);

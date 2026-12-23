@@ -34,7 +34,7 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.Automation.Apps.Item.Oauth.In
         {
         }
         /// <summary>
-        /// Generates the provider authorization URL for an app that signs in with OAuth2. The person who opens it must be signed in to Instantly as a member of this workspace, then signs in to the provider; the connection is saved to this workspace. The URL works once and expires after 30 minutes.Requires one of the following scopes: `automation_app_connections:create`, `all:create`, `all:all`
+        /// Generates the URL that connects the app to this workspace. For an app that signs in with OAuth2 it is the provider authorization URL, which works once and expires after 30 minutes. For an app that connects through Instantly (an API key, a store or a CRM sign-in), it opens the Instantly page that connects it. The person who opens it must be signed in to Instantly as a member of this workspace; the connection is saved to this workspace.Requires one of the following scopes: `automation_app_connections:create`, `all:create`, `all:all`
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Instantly.OpenApiClient.Models.InitiateOAuthFlow200Response"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -65,7 +65,7 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.Automation.Apps.Item.Oauth.In
             return await RequestAdapter.SendAsync<global::Soenneker.Instantly.OpenApiClient.Models.InitiateOAuthFlow200Response>(requestInfo, global::Soenneker.Instantly.OpenApiClient.Models.InitiateOAuthFlow200Response.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Generates the provider authorization URL for an app that signs in with OAuth2. The person who opens it must be signed in to Instantly as a member of this workspace, then signs in to the provider; the connection is saved to this workspace. The URL works once and expires after 30 minutes.Requires one of the following scopes: `automation_app_connections:create`, `all:create`, `all:all`
+        /// Generates the URL that connects the app to this workspace. For an app that signs in with OAuth2 it is the provider authorization URL, which works once and expires after 30 minutes. For an app that connects through Instantly (an API key, a store or a CRM sign-in), it opens the Instantly page that connects it. The person who opens it must be signed in to Instantly as a member of this workspace; the connection is saved to this workspace.Requires one of the following scopes: `automation_app_connections:create`, `all:create`, `all:all`
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -93,7 +93,7 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.Automation.Apps.Item.Oauth.In
             return new global::Soenneker.Instantly.OpenApiClient.Api.V2.Automation.Apps.Item.Oauth.Initiate.InitiateRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Generates the provider authorization URL for an app that signs in with OAuth2. The person who opens it must be signed in to Instantly as a member of this workspace, then signs in to the provider; the connection is saved to this workspace. The URL works once and expires after 30 minutes.Requires one of the following scopes: `automation_app_connections:create`, `all:create`, `all:all`
+        /// Generates the URL that connects the app to this workspace. For an app that signs in with OAuth2 it is the provider authorization URL, which works once and expires after 30 minutes. For an app that connects through Instantly (an API key, a store or a CRM sign-in), it opens the Instantly page that connects it. The person who opens it must be signed in to Instantly as a member of this workspace; the connection is saved to this workspace.Requires one of the following scopes: `automation_app_connections:create`, `all:create`, `all:all`
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class InitiateRequestBuilderGetQueryParameters 

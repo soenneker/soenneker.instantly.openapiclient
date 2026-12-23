@@ -21380,7 +21380,7 @@
           "App"
         ],
         "summary": "Initiate OAuth2 flow",
-        "description": "Generates the provider authorization URL for an app that signs in with OAuth2. The person who opens it must be signed in to Instantly as a member of this workspace, then signs in to the provider; the connection is saved to this workspace. The URL works once and expires after 30 minutes.\n\n\nRequires one of the following scopes: \u0060automation_app_connections:create\u0060, \u0060all:create\u0060, \u0060all:all\u0060",
+        "description": "Generates the URL that connects the app to this workspace. For an app that signs in with OAuth2 it is the provider authorization URL, which works once and expires after 30 minutes. For an app that connects through Instantly (an API key, a store or a CRM sign-in), it opens the Instantly page that connects it. The person who opens it must be signed in to Instantly as a member of this workspace; the connection is saved to this workspace.\n\n\nRequires one of the following scopes: \u0060automation_app_connections:create\u0060, \u0060all:create\u0060, \u0060all:all\u0060",
         "operationId": "InitiateOAuthFlow",
         "parameters": [
           {
@@ -21609,7 +21609,7 @@
           "Workflow"
         ],
         "summary": "List workflow integrations",
-        "description": "Requires one of the following scopes: \u0060automation_workflows:read\u0060, \u0060automation_workflows:all\u0060, \u0060all:read\u0060, \u0060all:all\u0060",
+        "description": "Returns integration items and run_tokens available in every step input.\n\n\nRequires one of the following scopes: \u0060automation_workflows:read\u0060, \u0060automation_workflows:all\u0060, \u0060all:read\u0060, \u0060all:all\u0060",
         "operationId": "ListWorkflowIntegrations",
         "responses": {
           "200": {
@@ -21617,7 +21617,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ListWorkflowIntegrations200ResponseSchema"
+                  "$ref": "#/components/schemas/ListWorkflowIntegrations200Response"
                 }
               }
             }
@@ -23002,7 +23002,7 @@
           "AutomationAppConnection"
         ],
         "summary": "Initiate OAuth2 flow to reconnect an existing connection",
-        "description": "Generates the provider authorization URL to re-authenticate an existing connection.\n\n\nRequires one of the following scopes: \u0060automation_app_connections:update\u0060, \u0060automation_app_connections:all\u0060, \u0060all:update\u0060, \u0060all:all\u0060",
+        "description": "Generates the URL that re-authenticates an existing connection in place: the provider authorization URL for an app that signs in with OAuth2, or the Instantly page that reconnects it for any other app. The person who opens it must be signed in to Instantly as a member of this workspace.\n\n\nRequires one of the following scopes: \u0060automation_app_connections:update\u0060, \u0060automation_app_connections:all\u0060, \u0060all:update\u0060, \u0060all:all\u0060",
         "operationId": "ReconnectOAuthFlow",
         "parameters": [
           {
@@ -63705,6 +63705,12 @@
             "description": "The payment confirmation returned by a browser order simulation.",
             "example": "0000000000000000000000000000000000000000000000000000000000000000"
           },
+          "approved_amount_due": {
+            "minimum": 0,
+            "type": "number",
+            "description": "The \u0060amount_due\u0060 shown to the buyer, tax included. Browser orders only. Without it a taxed order continues in the hosted checkout, which shows the tax before payment.",
+            "example": 21.46
+          },
           "replace_intent_id": {
             "type": "string",
             "description": "Previous hosted checkout to replace after confirmation. Browser orders only.",
@@ -63720,6 +63726,12 @@
             "description": "Whether to run a simulation of the order ot not. If set to true, the order will NOT be placed, your card will NOT be charged, and only a price quote will be returned. We will still check the validity of the order and the accounts, and return the results of the validation (if the order_is_valid field is true, then the order would be valid and could be placed).",
             "default": false,
             "example": false
+          },
+          "discount_code": {
+            "maxLength": 100,
+            "type": "string",
+            "description": "Optional discount code for this initial payment, including domain registration. It does not change renewal prices. Orders containing Microsoft/Outlook accounts are ineligible. The code is validated when the order is placed (also in simulation mode); if it cannot be redeemed the order is not placed and \u0060order_error\u0060 is set to \u0060invalid_discount_code\u0060 with the reason in \u0060discount_code_error\u0060. Discount codes cannot be combined with automatic inbox coupons. A valid code requires payment through the returned \u0060checkout_url\u0060, even if a saved card exists; the order is placed only after Stripe Checkout payment completes.",
+            "example": "WELCOME20"
           }
         }
       },
@@ -63949,13 +63961,31 @@
           },
           "total_price": {
             "type": "number",
-            "description": "The total price you will have to pay for the order at the moment. This is the sum of the \u0060total_accounts_price_per_month\u0060 and the \u0060total_domains_price_per_year\u0060 fields.",
+            "description": "The amount due today for monthly service and annual domain registration after any applicable discounts.",
             "example": 100
           },
           "total_discount": {
             "type": "number",
-            "description": "The total discount you will get for the order at the moment. Discounts are applied automatically when we\u0027re running promotions.",
+            "description": "The total discount you will get for the order at the moment. Discounts are applied automatically when we\u0027re running promotions, and include any redeemed \u0060discount_code\u0060.",
             "example": 100
+          },
+          "discount_code": {
+            "type": "string",
+            "description": "The discount code that was requested for the order (echoed back as stored in the billing provider).",
+            "example": "WELCOME20"
+          },
+          "discount_code_applied": {
+            "type": "boolean",
+            "description": "Whether the \u0060discount_code\u0060 was redeemed on the order. Present only when a discount code was requested.",
+            "example": true
+          },
+          "discount_code_discount": {
+            "type": "number",
+            "description": "The discount amount granted by the \u0060discount_code\u0060. Already included in \u0060total_discount\u0060 and subtracted from \u0060total_price\u0060.",
+            "example": 20
+          },
+          "discount_code_error": {
+            "$ref": "#/components/schemas/CreateDfyEmailAccountOrder200ResponseDiscountCodeError"
           },
           "payment_method_last_4_digits": {
             "type": "string",
@@ -63972,9 +64002,35 @@
             "description": "The name on the card used for the order",
             "example": "John Doe"
           },
+          "tax_status": {
+            "$ref": "#/components/schemas/CreateDfyEmailAccountOrder200ResponseTaxStatus"
+          },
+          "tax_action": {
+            "$ref": "#/components/schemas/CreateDfyEmailAccountOrder200ResponseTaxAction"
+          },
+          "tax_amount": {
+            "type": "number",
+            "description": "The tax added to \u0060total_price\u0060.",
+            "example": 1.46
+          },
+          "accounts_tax_amount": {
+            "type": "number",
+            "description": "The part of \u0060tax_amount\u0060 on the accounts, which renews with them every month.",
+            "example": 0.49
+          },
+          "total_price_with_tax": {
+            "type": "number",
+            "description": "The total price including tax.",
+            "example": 21.46
+          },
+          "amount_due": {
+            "type": "number",
+            "description": "What the saved card is charged after any account credit.",
+            "example": 21.46
+          },
           "payment_confirmation": {
             "type": "string",
-            "description": "Confirmation for the quoted total and saved payment method on browser orders.",
+            "description": "Confirmation for the quoted items, payer, total and saved payment method on browser orders.",
             "example": "0000000000000000000000000000000000000000000000000000000000000000"
           },
           "checkout_required": {
@@ -75657,6 +75713,14 @@
       "GetWorkspacePlanDetails200Response": {
         "type": "object",
         "properties": {
+          "renewal_address_action": {
+            "$ref": "#/components/schemas/GetWorkspacePlanDetails200ResponseRenewalAddressAction"
+          },
+          "renewal_address_deadline": {
+            "type": "integer",
+            "description": "Next renewal needing a billing address, in Unix seconds.",
+            "example": 1800000000
+          },
           "organization_id": {
             "type": "string",
             "description": "The id of workspace",
@@ -86761,7 +86825,7 @@
         "properties": {
           "authorization_url": {
             "type": "string",
-            "description": "The URL to redirect the user to for authorization.",
+            "description": "The URL the user opens to connect the app.",
             "example": "https://slack.com/oauth/v2/authorize?client_id=123\u0026scope=all",
             "x-client-original-format": "uri"
           }
@@ -87087,6 +87151,24 @@
             ],
             "type": "string",
             "example": "Rate limit exceeded"
+          }
+        }
+      },
+      "ListWorkflowIntegrations200Response": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ListWorkflowIntegrations200ResponseItemsItem"
+            }
+          },
+          "run_tokens": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ListWorkflowIntegrations200ResponseRunTokensItem"
+            },
+            "description": "Read-only tokens available in every workflow step."
           }
         }
       },
@@ -88747,7 +88829,7 @@
         "properties": {
           "authorization_url": {
             "type": "string",
-            "description": "The URL to redirect the user to for re-authorization.",
+            "description": "The URL the user opens to reconnect the app.",
             "example": "https://slack.com/oauth/v2/authorize?client_id=123\u0026scope=all",
             "x-client-original-format": "uri"
           }
@@ -118259,9 +118341,6 @@
       "GetWorkflowResourceOptions200ResponseSchema": {
         "type": "object"
       },
-      "ListWorkflowIntegrations200ResponseSchema": {
-        "type": "object"
-      },
       "ListWorkflowActions200ResponseSchema": {
         "type": "object"
       },
@@ -134293,6 +134372,23 @@
       },
       "GetWorkflowResourceOptionsRequestInput": {
         "type": "object"
+      },
+      "ListWorkflowIntegrations200ResponseItemsItem": {
+        "type": "object"
+      },
+      "ListWorkflowIntegrations200ResponseRunTokensItem": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "example": "{{execution__id}}"
+          },
+          "description": {
+            "type": "string",
+            "description": "Value supplied by the current run",
+            "example": "value"
+          }
+        }
       },
       "ValidateWorkflowDefinitionRequestFlow": {
         "required": [
@@ -180586,7 +180682,8 @@
           "domains_without_accounts",
           "provider_mismatch",
           "unsupported_provider",
-          "provider_unavailable"
+          "provider_unavailable",
+          "invalid_discount_code"
         ],
         "type": "string",
         "description": "The error that occurred if the order was not placed. If the order was placed successfully, then this field will be omitted.",
@@ -180601,7 +180698,8 @@
           "domains_without_accounts": "Some domains are missing accounts - check the \u0060domains_without_accounts\u0060 field",
           "provider_mismatch": "Some domains received an \u0060email_provider\u0060 that does not match the existing accounts on that domain, or the domain is in a mixed provider state \u2014 check the \u0060provider_mismatch_domains\u0060 field. All accounts for a domain must use the same provider.",
           "unsupported_provider": "Some domains use an existing provider that does not support extra-account orders through this endpoint - check the \u0060unsupported_provider_domains\u0060 field.",
-          "provider_unavailable": "One or more requested email providers are not available for ordering right now - check the \u0060unavailable_email_providers\u0060 field."
+          "provider_unavailable": "One or more requested email providers are not available for ordering right now - check the \u0060unavailable_email_providers\u0060 field.",
+          "invalid_discount_code": "The \u0060discount_code\u0060 cannot be redeemed on this order - check the \u0060discount_code_error\u0060 field for the reason."
         },
         "example": "unavailable_domains",
         "x-ms-enum": {
@@ -180651,6 +180749,10 @@
             {
               "value": "provider_unavailable",
               "name": "ProviderUnavailable"
+            },
+            {
+              "value": "invalid_discount_code",
+              "name": "InvalidDiscountCode"
             }
           ]
         }
@@ -180701,6 +180803,102 @@
           "3": "Microsoft/Outlook"
         },
         "example": 2
+      },
+      "CreateDfyEmailAccountOrder200ResponseDiscountCodeError": {
+        "enum": [
+          "invalid",
+          "expired",
+          "not_applicable",
+          "minimum_amount_not_met",
+          "promotion_active"
+        ],
+        "type": "string",
+        "description": "Why the \u0060discount_code\u0060 could not be redeemed. Present only when \u0060order_error\u0060 is \u0060invalid_discount_code\u0060.",
+        "x-enumDescriptions": {
+          "invalid": "The code does not exist or is no longer active",
+          "expired": "The code has expired or reached its redemption limit",
+          "not_applicable": "The code cannot be applied to this order (for example it is restricted to another customer, to first purchases, or would leave an unpayable total)",
+          "minimum_amount_not_met": "The order total is below the minimum amount required by the code",
+          "promotion_active": "A promotion is already applied automatically and cannot be combined with a discount code"
+        },
+        "example": "invalid",
+        "x-ms-enum": {
+          "name": "CreateDfyEmailAccountOrder200ResponseDiscountCodeError",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "invalid",
+              "name": "Invalid"
+            },
+            {
+              "value": "expired",
+              "name": "Expired"
+            },
+            {
+              "value": "not_applicable",
+              "name": "NotApplicable"
+            },
+            {
+              "value": "minimum_amount_not_met",
+              "name": "MinimumAmountNotMet"
+            },
+            {
+              "value": "promotion_active",
+              "name": "PromotionActive"
+            }
+          ]
+        }
+      },
+      "CreateDfyEmailAccountOrder200ResponseTaxStatus": {
+        "enum": [
+          "calculated",
+          "calculated_at_checkout",
+          "billing_address_required"
+        ],
+        "type": "string",
+        "description": "Present when tax applies to the order. \u0060calculated\u0060: the tax fields are the exact charge. \u0060calculated_at_checkout\u0060: tax is added in the hosted checkout. \u0060billing_address_required\u0060: the saved card cannot be charged until the billing address is verified.",
+        "example": "calculated",
+        "x-ms-enum": {
+          "name": "CreateDfyEmailAccountOrder200ResponseTaxStatus",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "calculated",
+              "name": "Calculated"
+            },
+            {
+              "value": "calculated_at_checkout",
+              "name": "CalculatedAtCheckout"
+            },
+            {
+              "value": "billing_address_required",
+              "name": "BillingAddressRequired"
+            }
+          ]
+        }
+      },
+      "CreateDfyEmailAccountOrder200ResponseTaxAction": {
+        "enum": [
+          "portal",
+          "support"
+        ],
+        "type": "string",
+        "description": "With \u0060billing_address_required\u0060: where the billing address can be corrected.",
+        "example": "portal",
+        "x-ms-enum": {
+          "name": "CreateDfyEmailAccountOrder200ResponseTaxAction",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "portal",
+              "name": "Portal"
+            },
+            {
+              "value": "support",
+              "name": "Support"
+            }
+          ]
+        }
       },
       "CreateDfyEmailAccountOrder401ResponseStatusCode": {
         "examples": [
@@ -186270,6 +186468,29 @@
         ],
         "type": "number",
         "example": 429
+      },
+      "GetWorkspacePlanDetails200ResponseRenewalAddressAction": {
+        "enum": [
+          "portal",
+          "support"
+        ],
+        "type": "string",
+        "description": "How to correct the renewal billing address.",
+        "example": "support",
+        "x-ms-enum": {
+          "name": "GetWorkspacePlanDetails200ResponseRenewalAddressAction",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "portal",
+              "name": "Portal"
+            },
+            {
+              "value": "support",
+              "name": "Support"
+            }
+          ]
+        }
       },
       "GetWorkspacePlanDetails401ResponseStatusCode": {
         "examples": [
@@ -246337,9 +246558,6 @@
       "type": "object"
     },
     "GetWorkflowResourceOptions200Response": {
-      "type": "object"
-    },
-    "ListWorkflowIntegrations200Response": {
       "type": "object"
     },
     "ListWorkflowActions200Response": {

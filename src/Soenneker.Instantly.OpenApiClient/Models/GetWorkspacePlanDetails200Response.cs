@@ -23,6 +23,10 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             else if (parseNode.GetChildNode("organization_id") is { } nullNodeOrganizationId && nullNodeOrganizationId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OrganizationId = null;
             if (parseNode.GetChildNode("organization_name") is null) { _explicitNullValueOrganizationName = default!; _explicitNullProperties?.Remove("organization_name"); }
             else if (parseNode.GetChildNode("organization_name") is { } nullNodeOrganizationName && nullNodeOrganizationName.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) OrganizationName = null;
+            if (parseNode.GetChildNode("renewal_address_action") is null) { _explicitNullValueRenewalAddressAction = default!; _explicitNullProperties?.Remove("renewal_address_action"); }
+            else if (parseNode.GetChildNode("renewal_address_action") is { } nullNodeRenewalAddressAction && nullNodeRenewalAddressAction.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RenewalAddressAction = null;
+            if (parseNode.GetChildNode("renewal_address_deadline") is null) { _explicitNullValueRenewalAddressDeadline = default!; _explicitNullProperties?.Remove("renewal_address_deadline"); }
+            else if (parseNode.GetChildNode("renewal_address_deadline") is { } nullNodeRenewalAddressDeadline && nullNodeRenewalAddressDeadline.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) RenewalAddressDeadline = null;
             if (parseNode.GetChildNode("subscriptions") is null) { _explicitNullValueSubscriptions = default!; _explicitNullProperties?.Remove("subscriptions"); }
             else if (parseNode.GetChildNode("subscriptions") is { } nullNodeSubscriptions && nullNodeSubscriptions.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Subscriptions = null;
         }
@@ -59,6 +63,12 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         public string OrganizationName { get => _explicitNullValueOrganizationName; set { _explicitNullValueOrganizationName = value; AdditionalData?.Remove("organization_name"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("organization_name"); else _explicitNullProperties?.Remove("organization_name"); } }
         private string _explicitNullValueOrganizationName = default!;
 #endif
+        /// <summary>How to correct the renewal billing address.</summary>
+        public global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseRenewalAddressAction? RenewalAddressAction { get => _explicitNullValueRenewalAddressAction; set { _explicitNullValueRenewalAddressAction = value; AdditionalData?.Remove("renewal_address_action"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("renewal_address_action"); else _explicitNullProperties?.Remove("renewal_address_action"); } }
+        private global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseRenewalAddressAction? _explicitNullValueRenewalAddressAction = default!;
+        /// <summary>Next renewal needing a billing address, in Unix seconds.</summary>
+        public int? RenewalAddressDeadline { get => _explicitNullValueRenewalAddressDeadline; set { _explicitNullValueRenewalAddressDeadline = value; AdditionalData?.Remove("renewal_address_deadline"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("renewal_address_deadline"); else _explicitNullProperties?.Remove("renewal_address_deadline"); } }
+        private int? _explicitNullValueRenewalAddressDeadline = default!;
         /// <summary>The subscriptions property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -92,11 +102,13 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>(6)
             {
                 { "addons", n => { Addons = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseAddons>(global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseAddons.CreateFromDiscriminatorValue); } },
                 { "organization_id", n => { OrganizationId = n.GetStringValue(); } },
                 { "organization_name", n => { OrganizationName = n.GetStringValue(); } },
+                { "renewal_address_action", n => { var parsed = n.GetEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseRenewalAddressAction>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueRenewalAddressAction = default; _explicitNullProperties?.Remove("renewal_address_action"); AdditionalData["renewal_address_action"] = unknown; } else { RenewalAddressAction = parsed; AdditionalData.Remove("renewal_address_action"); } } },
+                { "renewal_address_deadline", n => { RenewalAddressDeadline = n.GetIntValue(); } },
                 { "subscriptions", n => { Subscriptions = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseSubscriptions>(global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseSubscriptions.CreateFromDiscriminatorValue); } },
             };
         }
@@ -110,6 +122,8 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseAddons>("addons", Addons);
             writer.WriteStringValue("organization_id", OrganizationId);
             writer.WriteStringValue("organization_name", OrganizationName);
+            writer.WriteEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseRenewalAddressAction>("renewal_address_action", RenewalAddressAction);
+            writer.WriteIntValue("renewal_address_deadline", RenewalAddressDeadline);
             writer.WriteObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseSubscriptions>("subscriptions", Subscriptions);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);
