@@ -35,6 +35,8 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             else if (parseNode.GetChildNode("product_id") is { } nullNodeProductId && nullNodeProductId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ProductId = null;
             if (parseNode.GetChildNode("purchase_blocked_reason") is null) { _explicitNullValuePurchaseBlockedReason = default!; _explicitNullProperties?.Remove("purchase_blocked_reason"); }
             else if (parseNode.GetChildNode("purchase_blocked_reason") is { } nullNodePurchaseBlockedReason && nullNodePurchaseBlockedReason.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) PurchaseBlockedReason = null;
+            if (parseNode.GetChildNode("renewal") is null) { _explicitNullValueRenewal = default!; _explicitNullProperties?.Remove("renewal"); }
+            else if (parseNode.GetChildNode("renewal") is { } nullNodeRenewal && nullNodeRenewal.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Renewal = null;
             if (parseNode.GetChildNode("unit_lead_limit") is null) { _explicitNullValueUnitLeadLimit = default!; _explicitNullProperties?.Remove("unit_lead_limit"); }
             else if (parseNode.GetChildNode("unit_lead_limit") is { } nullNodeUnitLeadLimit && nullNodeUnitLeadLimit.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) UnitLeadLimit = null;
         }
@@ -89,6 +91,16 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         public string PurchaseBlockedReason { get => _explicitNullValuePurchaseBlockedReason; set { _explicitNullValuePurchaseBlockedReason = value; AdditionalData?.Remove("purchase_blocked_reason"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("purchase_blocked_reason"); else _explicitNullProperties?.Remove("purchase_blocked_reason"); } }
         private string _explicitNullValuePurchaseBlockedReason = default!;
 #endif
+        /// <summary>The renewal property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseAddonsOutreachRenewal? Renewal { get => _explicitNullValueRenewal; set { _explicitNullValueRenewal = value; AdditionalData?.Remove("renewal"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("renewal"); else _explicitNullProperties?.Remove("renewal"); } }
+        private global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseAddonsOutreachRenewal? _explicitNullValueRenewal = default!;
+#nullable restore
+#else
+        public global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseAddonsOutreachRenewal Renewal { get => _explicitNullValueRenewal; set { _explicitNullValueRenewal = value; AdditionalData?.Remove("renewal"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("renewal"); else _explicitNullProperties?.Remove("renewal"); } }
+        private global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseAddonsOutreachRenewal _explicitNullValueRenewal = default!;
+#endif
         /// <summary>Number of additional contacts included in one add-on unit.</summary>
         public double? UnitLeadLimit { get => _explicitNullValueUnitLeadLimit; set { _explicitNullValueUnitLeadLimit = value; AdditionalData?.Remove("unit_lead_limit"); if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("unit_lead_limit"); else _explicitNullProperties?.Remove("unit_lead_limit"); } }
         private double? _explicitNullValueUnitLeadLimit = default!;
@@ -115,7 +127,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(10)
+            return new Dictionary<string, Action<IParseNode>>(11)
             {
                 { "annual_discount_percent", n => { AnnualDiscountPercent = n.GetDoubleValue(); } },
                 { "available_quantity", n => { AvailableQuantity = n.GetDoubleValue(); } },
@@ -126,6 +138,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
                 { "monthly_pricing_tiers", n => { MonthlyPricingTiers = n.GetCollectionOfObjectValues<global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseAddonsOutreachMonthlyPricingTiersItem>(global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseAddonsOutreachMonthlyPricingTiersItem.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "product_id", n => { var parsed = n.GetEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.PidAddon25KlV1ProductId>(); if (parsed == null && n.GetStringValue() is string unknown) { _explicitNullValueProductId = default; _explicitNullProperties?.Remove("product_id"); AdditionalData["product_id"] = unknown; } else { ProductId = parsed; AdditionalData.Remove("product_id"); } } },
                 { "purchase_blocked_reason", n => { PurchaseBlockedReason = n.GetStringValue(); } },
+                { "renewal", n => { Renewal = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseAddonsOutreachRenewal>(global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseAddonsOutreachRenewal.CreateFromDiscriminatorValue); } },
                 { "unit_lead_limit", n => { UnitLeadLimit = n.GetDoubleValue(); } },
             };
         }
@@ -145,6 +158,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             writer.WriteCollectionOfObjectValues<global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseAddonsOutreachMonthlyPricingTiersItem>("monthly_pricing_tiers", MonthlyPricingTiers);
             writer.WriteEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.PidAddon25KlV1ProductId>("product_id", ProductId);
             writer.WriteStringValue("purchase_blocked_reason", PurchaseBlockedReason);
+            writer.WriteObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.GetWorkspacePlanDetails200ResponseAddonsOutreachRenewal>("renewal", Renewal);
             writer.WriteDoubleValue("unit_lead_limit", UnitLeadLimit);
             if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             writer.WriteAdditionalData(AdditionalData);

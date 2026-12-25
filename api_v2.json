@@ -68896,6 +68896,22 @@
                               "description": "Number of additional contacts included in one add-on unit.",
                               "example": 25000
                             },
+                            "renewal": {
+                              "type": "object",
+                              "properties": {
+                                "period_end": {
+                                  "type": "integer",
+                                  "example": 1704067200
+                                },
+                                "pending_quantity": {
+                                  "type": "integer",
+                                  "example": 1
+                                }
+                              },
+                              "required": [
+                                "period_end"
+                              ]
+                            },
                             "existing_quantity": {
                               "type": "number",
                               "description": "Current quantity of Outreach add-on units.",
@@ -72552,7 +72568,7 @@
         "tags": [
           "Workspace"
         ],
-        "description": "Schedule the current workspace to be removed in 24 hours.\n\n\nRequires one of the following scopes: \u0060workspaces:delete\u0060, \u0060workspaces:all\u0060, \u0060all:delete\u0060, \u0060all:all\u0060",
+        "description": "Schedule the current workspace for removal in 24 hours. Returns HTTP 409 (WORKSPACE_HAS_ACTIVE_SUBSCRIPTIONS) while the workspace has active plans, add-ons, DFY inboxes or domains. Cancel them and wait for them to end before trying again. If billing starts before removal, the scheduled removal is cancelled.\n\n\nRequires one of the following scopes: \u0060workspaces:delete\u0060, \u0060workspaces:all\u0060, \u0060all:delete\u0060, \u0060all:all\u0060",
         "responses": {
           "200": {
             "description": "The requested Workspace",

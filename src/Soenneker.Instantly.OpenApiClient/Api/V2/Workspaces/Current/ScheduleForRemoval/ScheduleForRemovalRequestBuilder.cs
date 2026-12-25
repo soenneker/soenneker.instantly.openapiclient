@@ -65,7 +65,7 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.Workspaces.Current.ScheduleFo
             return await RequestAdapter.SendAsync<global::Soenneker.Instantly.OpenApiClient.Models.Workspace>(requestInfo, global::Soenneker.Instantly.OpenApiClient.Models.Workspace.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Schedule the current workspace to be removed in 24 hours.Requires one of the following scopes: `workspaces:delete`, `workspaces:all`, `all:delete`, `all:all`
+        /// Schedule the current workspace for removal in 24 hours. Returns HTTP 409 (WORKSPACE_HAS_ACTIVE_SUBSCRIPTIONS) while the workspace has active plans, add-ons, DFY inboxes or domains. Cancel them and wait for them to end before trying again. If billing starts before removal, the scheduled removal is cancelled.Requires one of the following scopes: `workspaces:delete`, `workspaces:all`, `all:delete`, `all:all`
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Instantly.OpenApiClient.Models.Workspace"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -115,7 +115,7 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.Workspaces.Current.ScheduleFo
             return requestInfo;
         }
         /// <summary>
-        /// Schedule the current workspace to be removed in 24 hours.Requires one of the following scopes: `workspaces:delete`, `workspaces:all`, `all:delete`, `all:all`
+        /// Schedule the current workspace for removal in 24 hours. Returns HTTP 409 (WORKSPACE_HAS_ACTIVE_SUBSCRIPTIONS) while the workspace has active plans, add-ons, DFY inboxes or domains. Cancel them and wait for them to end before trying again. If billing starts before removal, the scheduled removal is cancelled.Requires one of the following scopes: `workspaces:delete`, `workspaces:all`, `all:delete`, `all:all`
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
