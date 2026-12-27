@@ -149465,6 +149465,11 @@
             "description": "Number of additional contacts included in one add-on unit.",
             "example": 25000
           },
+          "reduction_requires_support": {
+            "type": "boolean",
+            "description": "Multiple contact add-on items must be reduced through support.",
+            "example": true
+          },
           "renewal": {
             "$ref": "#/components/schemas/GetWorkspacePlanDetails200ResponseAddonsOutreachRenewal"
           },
@@ -167744,7 +167749,9 @@
           135,
           136,
           137,
-          139
+          139,
+          140,
+          141
         ],
         "type": "number",
         "description": "Type of activity performed",
@@ -167858,7 +167865,9 @@
           "135": "CRM task deleted",
           "136": "CRM task completed",
           "137": "CRM task reopened",
-          "139": "Legacy API key viewed"
+          "139": "Legacy API key viewed",
+          "140": "Email login codes turned off",
+          "141": "Login email changed"
         },
         "example": 1
       },
