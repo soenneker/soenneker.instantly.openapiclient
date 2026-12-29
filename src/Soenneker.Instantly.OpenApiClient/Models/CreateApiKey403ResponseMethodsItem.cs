@@ -20,6 +20,10 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         #pragma warning disable CS1591
         Apple,
         #pragma warning restore CS1591
+        [EnumMember(Value = "passkey")]
+        #pragma warning disable CS1591
+        Passkey,
+        #pragma warning restore CS1591
         [EnumMember(Value = "totp")]
         #pragma warning disable CS1591
         Totp,

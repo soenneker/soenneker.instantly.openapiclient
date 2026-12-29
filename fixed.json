@@ -14385,6 +14385,16 @@
               }
             }
           },
+          "403": {
+            "description": "This request is forbidden (the API key scope, member role or workspace plan does not allow this action, or a signed-in browser session must re-authenticate before adding an admin)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateWorkspaceMember403Response"
+                }
+              }
+            }
+          },
           "404": {
             "description": "The requested resource was not found",
             "content": {
@@ -14642,6 +14652,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PatchWorkspaceMember402Response"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "This request is forbidden (the API key scope, member role or workspace plan does not allow this action, or a signed-in browser session must re-authenticate before adding an admin)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatchWorkspaceMember403Response"
                 }
               }
             }
@@ -15180,78 +15200,6 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/DeleteWorkspaceDomain429Response"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/v2/workspaces/current/change-owner": {
-      "post": {
-        "tags": [
-          "Workspace"
-        ],
-        "summary": "Change workspace owner",
-        "description": "Requires one of the following scopes: \u0060workspaces:update\u0060, \u0060workspaces:all\u0060, \u0060all:update\u0060, \u0060all:all\u0060",
-        "operationId": "ChangeWorkspaceOwner",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ChangeWorkspaceOwnerRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "The requested Workspace",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Workspace"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "This request is unauthorized (either the Authorization header is missing or invalid, or the API key has been revoked)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ChangeWorkspaceOwner401Response"
-                }
-              }
-            }
-          },
-          "402": {
-            "description": "This request cannot be fulfilled because the workspace does not have an active paid plan",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ChangeWorkspaceOwner402Response"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "The requested resource was not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ChangeWorkspaceOwner404Response"
-                }
-              }
-            }
-          },
-          "429": {
-            "description": "You have exceeded the rate limit. Please check the rate limit docs for more information.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ChangeWorkspaceOwner429Response"
                 }
               }
             }
@@ -76624,6 +76572,56 @@
           }
         }
       },
+      "CreateWorkspaceMember403Response": {
+        "required": [
+          "statusCode",
+          "error",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "$ref": "#/components/schemas/CreateWorkspaceMember403ResponseStatusCode"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ForbiddenError"
+          },
+          "message": {
+            "examples": [
+              "Forbidden"
+            ],
+            "type": "string",
+            "example": "Forbidden"
+          },
+          "error_code": {
+            "examples": [
+              "REAUTH_REQUIRED"
+            ],
+            "type": "string",
+            "description": "Present when a signed-in browser session must re-authenticate before retrying.",
+            "example": "REAUTH_REQUIRED"
+          },
+          "required_level": {
+            "$ref": "#/components/schemas/CreateWorkspaceMember403ResponseRequiredLevel"
+          },
+          "methods": {
+            "examples": [
+              [
+                "totp",
+                "recovery_code"
+              ]
+            ],
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreateWorkspaceMember403ResponseMethodsItem"
+            },
+            "example": [
+              "totp",
+              "recovery_code"
+            ]
+          }
+        }
+      },
       "CreateWorkspaceMember404Response": {
         "required": [
           "statusCode",
@@ -76916,6 +76914,56 @@
             ],
             "type": "string",
             "example": "Workspace does not have an active paid plan"
+          }
+        }
+      },
+      "PatchWorkspaceMember403Response": {
+        "required": [
+          "statusCode",
+          "error",
+          "message"
+        ],
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "$ref": "#/components/schemas/PatchWorkspaceMember403ResponseStatusCode"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ForbiddenError"
+          },
+          "message": {
+            "examples": [
+              "Forbidden"
+            ],
+            "type": "string",
+            "example": "Forbidden"
+          },
+          "error_code": {
+            "examples": [
+              "REAUTH_REQUIRED"
+            ],
+            "type": "string",
+            "description": "Present when a signed-in browser session must re-authenticate before retrying.",
+            "example": "REAUTH_REQUIRED"
+          },
+          "required_level": {
+            "$ref": "#/components/schemas/PatchWorkspaceMember403ResponseRequiredLevel"
+          },
+          "methods": {
+            "examples": [
+              [
+                "totp",
+                "recovery_code"
+              ]
+            ],
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PatchWorkspaceMember403ResponseMethodsItem"
+            },
+            "example": [
+              "totp",
+              "recovery_code"
+            ]
           }
         }
       },
@@ -77742,116 +77790,6 @@
         "properties": {
           "statusCode": {
             "$ref": "#/components/schemas/DeleteWorkspaceDomain429ResponseStatusCode"
-          },
-          "error": {
-            "$ref": "#/components/schemas/TooManyRequestsError"
-          },
-          "message": {
-            "examples": [
-              "Rate limit exceeded"
-            ],
-            "type": "string",
-            "example": "Rate limit exceeded"
-          }
-        }
-      },
-      "ChangeWorkspaceOwnerRequest": {
-        "required": [
-          "email",
-          "sec"
-        ],
-        "type": "object",
-        "properties": {
-          "email": {
-            "type": "string",
-            "example": "user@example.com",
-            "x-client-original-format": "email"
-          },
-          "sec": {
-            "type": "string",
-            "example": "SECRET_TOKEN"
-          }
-        }
-      },
-      "ChangeWorkspaceOwner401Response": {
-        "required": [
-          "statusCode",
-          "error",
-          "message"
-        ],
-        "type": "object",
-        "properties": {
-          "statusCode": {
-            "$ref": "#/components/schemas/ChangeWorkspaceOwner401ResponseStatusCode"
-          },
-          "error": {
-            "$ref": "#/components/schemas/UnauthorizedError"
-          },
-          "message": {
-            "examples": [
-              "Missing Authorization header"
-            ],
-            "type": "string",
-            "example": "Missing Authorization header"
-          }
-        }
-      },
-      "ChangeWorkspaceOwner402Response": {
-        "required": [
-          "statusCode",
-          "error",
-          "message"
-        ],
-        "type": "object",
-        "properties": {
-          "statusCode": {
-            "$ref": "#/components/schemas/ChangeWorkspaceOwner402ResponseStatusCode"
-          },
-          "error": {
-            "$ref": "#/components/schemas/PaymentRequiredError"
-          },
-          "message": {
-            "examples": [
-              "Workspace does not have an active paid plan"
-            ],
-            "type": "string",
-            "example": "Workspace does not have an active paid plan"
-          }
-        }
-      },
-      "ChangeWorkspaceOwner404Response": {
-        "required": [
-          "statusCode",
-          "error",
-          "message"
-        ],
-        "type": "object",
-        "properties": {
-          "statusCode": {
-            "$ref": "#/components/schemas/ChangeWorkspaceOwner404ResponseStatusCode"
-          },
-          "error": {
-            "$ref": "#/components/schemas/NotFoundError"
-          },
-          "message": {
-            "examples": [
-              "Resource not found"
-            ],
-            "type": "string",
-            "example": "Resource not found"
-          }
-        }
-      },
-      "ChangeWorkspaceOwner429Response": {
-        "required": [
-          "statusCode",
-          "error",
-          "message"
-        ],
-        "type": "object",
-        "properties": {
-          "statusCode": {
-            "$ref": "#/components/schemas/ChangeWorkspaceOwner429ResponseStatusCode"
           },
           "error": {
             "$ref": "#/components/schemas/TooManyRequestsError"
@@ -178696,6 +178634,7 @@
           "password",
           "google",
           "apple",
+          "passkey",
           "totp",
           "recovery_code"
         ],
@@ -178716,6 +178655,10 @@
             {
               "value": "apple",
               "name": "Apple"
+            },
+            {
+              "value": "passkey",
+              "name": "Passkey"
             },
             {
               "value": "totp",
@@ -187098,6 +187041,86 @@
         "type": "number",
         "example": 402
       },
+      "CreateWorkspaceMember403ResponseStatusCode": {
+        "examples": [
+          403
+        ],
+        "enum": [
+          403
+        ],
+        "type": "number",
+        "example": 403
+      },
+      "CreateWorkspaceMember403ResponseRequiredLevel": {
+        "examples": [
+          "mfa"
+        ],
+        "enum": [
+          "pwd",
+          "mfa"
+        ],
+        "type": "string",
+        "example": "mfa",
+        "x-ms-enum": {
+          "name": "CreateWorkspaceMember403ResponseRequiredLevel",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "pwd",
+              "name": "Pwd"
+            },
+            {
+              "value": "mfa",
+              "name": "Mfa"
+            }
+          ]
+        }
+      },
+      "CreateWorkspaceMember403ResponseMethodsItem": {
+        "examples": [
+          "totp"
+        ],
+        "enum": [
+          "password",
+          "google",
+          "apple",
+          "passkey",
+          "totp",
+          "recovery_code"
+        ],
+        "type": "string",
+        "example": "totp",
+        "x-ms-enum": {
+          "name": "CreateWorkspaceMember403ResponseMethodsItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "password",
+              "name": "Password"
+            },
+            {
+              "value": "google",
+              "name": "Google"
+            },
+            {
+              "value": "apple",
+              "name": "Apple"
+            },
+            {
+              "value": "passkey",
+              "name": "Passkey"
+            },
+            {
+              "value": "totp",
+              "name": "Totp"
+            },
+            {
+              "value": "recovery_code",
+              "name": "RecoveryCode"
+            }
+          ]
+        }
+      },
       "CreateWorkspaceMember404ResponseStatusCode": {
         "examples": [
           404
@@ -187262,6 +187285,86 @@
         ],
         "type": "number",
         "example": 402
+      },
+      "PatchWorkspaceMember403ResponseStatusCode": {
+        "examples": [
+          403
+        ],
+        "enum": [
+          403
+        ],
+        "type": "number",
+        "example": 403
+      },
+      "PatchWorkspaceMember403ResponseRequiredLevel": {
+        "examples": [
+          "mfa"
+        ],
+        "enum": [
+          "pwd",
+          "mfa"
+        ],
+        "type": "string",
+        "example": "mfa",
+        "x-ms-enum": {
+          "name": "PatchWorkspaceMember403ResponseRequiredLevel",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "pwd",
+              "name": "Pwd"
+            },
+            {
+              "value": "mfa",
+              "name": "Mfa"
+            }
+          ]
+        }
+      },
+      "PatchWorkspaceMember403ResponseMethodsItem": {
+        "examples": [
+          "totp"
+        ],
+        "enum": [
+          "password",
+          "google",
+          "apple",
+          "passkey",
+          "totp",
+          "recovery_code"
+        ],
+        "type": "string",
+        "example": "totp",
+        "x-ms-enum": {
+          "name": "PatchWorkspaceMember403ResponseMethodsItem",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "password",
+              "name": "Password"
+            },
+            {
+              "value": "google",
+              "name": "Google"
+            },
+            {
+              "value": "apple",
+              "name": "Apple"
+            },
+            {
+              "value": "passkey",
+              "name": "Passkey"
+            },
+            {
+              "value": "totp",
+              "name": "Totp"
+            },
+            {
+              "value": "recovery_code",
+              "name": "RecoveryCode"
+            }
+          ]
+        }
       },
       "PatchWorkspaceMember404ResponseStatusCode": {
         "examples": [
@@ -187594,46 +187697,6 @@
         "example": 404
       },
       "DeleteWorkspaceDomain429ResponseStatusCode": {
-        "examples": [
-          429
-        ],
-        "enum": [
-          429
-        ],
-        "type": "number",
-        "example": 429
-      },
-      "ChangeWorkspaceOwner401ResponseStatusCode": {
-        "examples": [
-          401
-        ],
-        "enum": [
-          401
-        ],
-        "type": "number",
-        "example": 401
-      },
-      "ChangeWorkspaceOwner402ResponseStatusCode": {
-        "examples": [
-          402
-        ],
-        "enum": [
-          402
-        ],
-        "type": "number",
-        "example": 402
-      },
-      "ChangeWorkspaceOwner404ResponseStatusCode": {
-        "examples": [
-          404
-        ],
-        "enum": [
-          404
-        ],
-        "type": "number",
-        "example": 404
-      },
-      "ChangeWorkspaceOwner429ResponseStatusCode": {
         "examples": [
           429
         ],

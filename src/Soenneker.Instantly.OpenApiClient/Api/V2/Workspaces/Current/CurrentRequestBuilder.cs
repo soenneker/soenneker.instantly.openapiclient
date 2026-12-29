@@ -3,7 +3,6 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
-using Soenneker.Instantly.OpenApiClient.Api.V2.Workspaces.Current.ChangeOwner;
 using Soenneker.Instantly.OpenApiClient.Api.V2.Workspaces.Current.ScheduleForRemoval;
 using Soenneker.Instantly.OpenApiClient.Api.V2.Workspaces.Current.WhitelabelDomain;
 using Soenneker.Instantly.OpenApiClient.Models;
@@ -20,11 +19,6 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.Workspaces.Current
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class CurrentRequestBuilder : BaseRequestBuilder
     {
-        /// <summary>The changeOwner property</summary>
-        public global::Soenneker.Instantly.OpenApiClient.Api.V2.Workspaces.Current.ChangeOwner.ChangeOwnerRequestBuilder ChangeOwner
-        {
-            get => new global::Soenneker.Instantly.OpenApiClient.Api.V2.Workspaces.Current.ChangeOwner.ChangeOwnerRequestBuilder(PathParameters, RequestAdapter);
-        }
         /// <summary>The scheduleForRemoval property</summary>
         public global::Soenneker.Instantly.OpenApiClient.Api.V2.Workspaces.Current.ScheduleForRemoval.ScheduleForRemovalRequestBuilder ScheduleForRemoval
         {
