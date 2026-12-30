@@ -34,7 +34,7 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.Lifecycle.InAppMessages.Item.
         {
         }
         /// <summary>
-        /// Publishes a draft or stopped message once it is complete. It shows from its start time, or at once when it has none. A popup&apos;s image or video must be an upload of this workspace that passed the content check: one still being checked, rejected or deleted returns a validation error. Without `resolved_style`, it is drawn with its own colors, or the workspace brand colors when its style follows the brand.Requires one of the following scopes: `lifecycle_in_app_messages:publish`, `lifecycle_in_app_messages:all`, `all:all`
+        /// Publishes a draft or stopped message once it is complete. It shows from its start time, or at once when it has none. A popup&apos;s image or video must be an upload of this workspace that passed the content check: one still being checked, rejected or deleted returns a validation error. Without `resolved_style`, it is drawn with its own colors, or the workspace brand colors when its style follows the brand.OAuth (AI agent) calls must send `expected_timestamp_updated` (otherwise 400 `VALIDATION_ERROR`) and are refused with 403 while the workspace is suspended.Requires one of the following scopes: `lifecycle_in_app_messages:publish`, `lifecycle_in_app_messages:all`, `all:all`
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Instantly.OpenApiClient.Models.InAppMessage"/></returns>
         /// <param name="body">The request body</param>
@@ -77,7 +77,7 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.Lifecycle.InAppMessages.Item.
             return await RequestAdapter.SendAsync<global::Soenneker.Instantly.OpenApiClient.Models.InAppMessage>(requestInfo, global::Soenneker.Instantly.OpenApiClient.Models.InAppMessage.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Publishes a draft or stopped message once it is complete. It shows from its start time, or at once when it has none. A popup&apos;s image or video must be an upload of this workspace that passed the content check: one still being checked, rejected or deleted returns a validation error. Without `resolved_style`, it is drawn with its own colors, or the workspace brand colors when its style follows the brand.Requires one of the following scopes: `lifecycle_in_app_messages:publish`, `lifecycle_in_app_messages:all`, `all:all`
+        /// Publishes a draft or stopped message once it is complete. It shows from its start time, or at once when it has none. A popup&apos;s image or video must be an upload of this workspace that passed the content check: one still being checked, rejected or deleted returns a validation error. Without `resolved_style`, it is drawn with its own colors, or the workspace brand colors when its style follows the brand.OAuth (AI agent) calls must send `expected_timestamp_updated` (otherwise 400 `VALIDATION_ERROR`) and are refused with 403 while the workspace is suspended.Requires one of the following scopes: `lifecycle_in_app_messages:publish`, `lifecycle_in_app_messages:all`, `all:all`
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="body">The request body</param>

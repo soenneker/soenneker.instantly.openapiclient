@@ -9,7 +9,7 @@ using System;
 namespace Soenneker.Instantly.OpenApiClient.Models
 {
     /// <summary>
-    /// The request conflicts with the current state of the resource.
+    /// `BROADCAST_CHANGED` or `TEMPLATE_CHANGED`: the broadcast or its template changed since the OAuth caller read it.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class SendBroadcast409Response : ApiException, IAdditionalDataHolder, IParsable

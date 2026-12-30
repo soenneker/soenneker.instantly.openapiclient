@@ -6459,7 +6459,7 @@
           {
             "name": "with_passwords",
             "in": "query",
-            "description": "Whether to include passwords in the response",
+            "description": "Whether to include passwords in the response. Passwords are only returned to API keys: other callers get a 403.",
             "schema": {
               "type": "boolean",
               "example": true
@@ -21328,7 +21328,7 @@
           "App"
         ],
         "summary": "Initiate OAuth2 flow",
-        "description": "Generates the URL that connects the app to this workspace. For an app that signs in with OAuth2 it is the provider authorization URL, which works once and expires after 30 minutes. For an app that connects through Instantly (an API key, a store or a CRM sign-in), it opens the Instantly page that connects it. The person who opens it must be signed in to Instantly as a member of this workspace; the connection is saved to this workspace.\n\n\nRequires one of the following scopes: \u0060automation_app_connections:create\u0060, \u0060all:create\u0060, \u0060all:all\u0060",
+        "description": "Generates a link to connect the app to this workspace. For OAuth2, a signed-in workspace member can complete the provider authorization once within 30 minutes. For other apps, the link opens the Instantly connect page. To finish on the hosted Instantly page, sign in to Instantly as an owner, admin or editor of this workspace.\n\n\nRequires one of the following scopes: \u0060automation_app_connections:create\u0060, \u0060all:create\u0060, \u0060all:all\u0060",
         "operationId": "InitiateOAuthFlow",
         "parameters": [
           {
@@ -22950,7 +22950,7 @@
           "AutomationAppConnection"
         ],
         "summary": "Initiate OAuth2 flow to reconnect an existing connection",
-        "description": "Generates the URL that re-authenticates an existing connection in place: the provider authorization URL for an app that signs in with OAuth2, or the Instantly page that reconnects it for any other app. The person who opens it must be signed in to Instantly as a member of this workspace.\n\n\nRequires one of the following scopes: \u0060automation_app_connections:update\u0060, \u0060automation_app_connections:all\u0060, \u0060all:update\u0060, \u0060all:all\u0060",
+        "description": "Generates a link to reconnect an app in place. For OAuth2, a signed-in workspace member can complete the provider authorization. For other apps, the link opens the Instantly connect page. To finish on the hosted Instantly page, sign in to Instantly as an owner, admin or editor of this workspace.\n\n\nRequires one of the following scopes: \u0060automation_app_connections:update\u0060, \u0060automation_app_connections:all\u0060, \u0060all:update\u0060, \u0060all:all\u0060",
         "operationId": "ReconnectOAuthFlow",
         "parameters": [
           {
@@ -24200,7 +24200,7 @@
           "Broadcast"
         ],
         "summary": "Update a broadcast",
-        "description": "Changes a broadcast. What can change depends on its status:\n- \u0060draft\u0060 and \u0060scheduled\u0060: every field.\n- \u0060paused\u0060: every field except the audience (\u0060subscribers_id\u0060, \u0060segment_id\u0060), \u0060domain_id\u0060, \u0060template_id\u0060 and \u0060timestamp_scheduled\u0060.\n- \u0060queued\u0060, \u0060sending\u0060, \u0060sent\u0060, \u0060failed\u0060 and \u0060suspended\u0060: only \u0060name\u0060; a UTM change is refused too.\nThe goal can change only in \u0060draft\u0060 and \u0060scheduled\u0060. A field sent with its current value is accepted in every status. A refused change is a 400 with code \u0060BROADCAST_NOT_EDITABLE\u0060. Setting \u0060timestamp_scheduled\u0060 schedules the broadcast; without a template it is a 400 with code \u0060BROADCAST_INCOMPLETE\u0060, and the audience, \u0060from\u0060 and template are checked as on send: \u0060NO_ACTIVE_SUBSCRIBERS\u0060, \u0060FROM_DOMAIN_MISMATCH\u0060, \u0060MISSING_UNSUBSCRIBE_URL\u0060 when the template has no \u0060{{unsubscribe_url}}\u0060 link, and \u0060ASSETS_PENDING_MODERATION\u0060 or \u0060ASSETS_REJECTED\u0060 when an image in it is still being checked or was refused. A 404 names what was deleted or never existed: \u0060SUBSCRIBERS_NOT_FOUND\u0060, \u0060SEGMENT_NOT_FOUND\u0060, \u0060DOMAIN_NOT_FOUND\u0060 or \u0060TEMPLATE_NOT_FOUND\u0060. A 400 with code \u0060UNFILLED_PLACEHOLDER\u0060 means the subject, preview text or template still holds an \u0060[insert ...]\u0060 placeholder; the message names the parts to fix. A 500 can mean the broadcast changed at the same time; read it back and retry.\n\n\nRequires one of the following scopes: \u0060lifecycle_broadcasts:update\u0060, \u0060lifecycle_broadcasts:all\u0060, \u0060all:update\u0060, \u0060all:all\u0060",
+        "description": "Changes a broadcast. What can change depends on its status:\n- \u0060draft\u0060 and \u0060scheduled\u0060: every field.\n- \u0060paused\u0060: every field except the audience (\u0060subscribers_id\u0060, \u0060segment_id\u0060), \u0060domain_id\u0060, \u0060template_id\u0060 and \u0060timestamp_scheduled\u0060.\n- \u0060queued\u0060, \u0060sending\u0060, \u0060sent\u0060, \u0060failed\u0060 and \u0060suspended\u0060: only \u0060name\u0060; a UTM change is refused too.\nThe goal can change only in \u0060draft\u0060 and \u0060scheduled\u0060. A field sent with its current value is accepted in every status. A refused change is a 400 with code \u0060BROADCAST_NOT_EDITABLE\u0060. Setting \u0060timestamp_scheduled\u0060 schedules the broadcast; without a template it is a 400 with code \u0060BROADCAST_INCOMPLETE\u0060, and the audience, \u0060from\u0060 and template are checked as on send: \u0060NO_ACTIVE_SUBSCRIBERS\u0060, \u0060FROM_DOMAIN_MISMATCH\u0060, \u0060MISSING_UNSUBSCRIBE_URL\u0060 when the template has no \u0060{{unsubscribe_url}}\u0060 link, and \u0060ASSETS_PENDING_MODERATION\u0060 or \u0060ASSETS_REJECTED\u0060 when an image in it is still being checked or was refused. A 404 names what was deleted or never existed: \u0060SUBSCRIBERS_NOT_FOUND\u0060, \u0060SEGMENT_NOT_FOUND\u0060, \u0060DOMAIN_NOT_FOUND\u0060 or \u0060TEMPLATE_NOT_FOUND\u0060. A 400 with code \u0060UNFILLED_PLACEHOLDER\u0060 means the subject, preview text or template still holds an \u0060[insert ...]\u0060 placeholder; the message names the parts to fix. A 500 can mean the broadcast changed at the same time; read it back and retry.\n\nSetting \u0060timestamp_scheduled\u0060, or changing a broadcast that is already \u0060scheduled\u0060, is a launch. Cancelling the schedule, renaming the broadcast or clearing a value is not. An OAuth (AI agent) call must send \u0060expected_timestamp_updated\u0060 and \u0060expected_template_content_hash\u0060 from its last read (otherwise 400 \u0060VALIDATION_ERROR\u0060); a 409 with code \u0060BROADCAST_CHANGED\u0060 or \u0060TEMPLATE_CHANGED\u0060 means the broadcast or its template changed since, so read them again. On any other edit both fields are ignored.\n\n\nRequires one of the following scopes: \u0060lifecycle_broadcasts:update\u0060, \u0060lifecycle_broadcasts:all\u0060, \u0060all:update\u0060, \u0060all:all\u0060",
         "operationId": "PatchBroadcast",
         "parameters": [
           {
@@ -24296,7 +24296,7 @@
             }
           },
           "409": {
-            "description": "The request conflicts with the current state of the resource.",
+            "description": "\u0060BROADCAST_CHANGED\u0060 or \u0060TEMPLATE_CHANGED\u0060: the broadcast or its template changed since the OAuth caller read it. An OAuth edit of a broadcast it read as \u0060draft\u0060 also gets \u0060BROADCAST_CHANGED\u0060 when the broadcast was scheduled or sent in between.",
             "content": {
               "application/json": {
                 "schema": {
@@ -24768,7 +24768,7 @@
           "Broadcast"
         ],
         "summary": "Send a broadcast",
-        "description": "Sends a draft broadcast immediately. The broadcast must be in draft status with one audience (subscribers_id or segment_id), plus domain_id, from, subject, and template_id. Returns 402 when the workspace credit balance does not cover the estimated cost (1 credit per 25 recipients), 400 with code \u0060BROADCAST_NOT_DRAFT\u0060 when the broadcast is not a draft, 400 with code \u0060BROADCAST_INCOMPLETE\u0060 when one of those fields is missing, and 403 when the workspace is suspended. Before sending, the broadcast is checked; a refusal is a 400 with code \u0060SUBJECT_TOO_LONG\u0060, \u0060NO_ACTIVE_SUBSCRIBERS\u0060 when the audience has no subscribed contact, \u0060FROM_DOMAIN_MISMATCH\u0060 when \u0060from\u0060 is not an address on the domain, \u0060MISSING_UNSUBSCRIBE_URL\u0060 when the template has no \u0060{{unsubscribe_url}}\u0060 link, and \u0060ASSETS_PENDING_MODERATION\u0060 or \u0060ASSETS_REJECTED\u0060 when an image in it is still being checked or was refused. A 404 names what was deleted or never existed: \u0060SUBSCRIBERS_NOT_FOUND\u0060, \u0060SEGMENT_NOT_FOUND\u0060, \u0060DOMAIN_NOT_FOUND\u0060 or \u0060TEMPLATE_NOT_FOUND\u0060. A 400 with code \u0060UNFILLED_PLACEHOLDER\u0060 means the subject, preview text or template still holds an \u0060[insert ...]\u0060 placeholder; the message names the parts to fix. A 500 can mean the broadcast changed at the same time; read it back and retry.\n\n\nRequires one of the following scopes: \u0060lifecycle_broadcasts:update\u0060, \u0060lifecycle_broadcasts:all\u0060, \u0060all:update\u0060, \u0060all:all\u0060",
+        "description": "Sends a draft broadcast immediately. The broadcast must be in draft status with one audience (subscribers_id or segment_id), plus domain_id, from, subject, and template_id. Returns 402 when the workspace credit balance does not cover the estimated cost (1 credit per 25 recipients), 400 with code \u0060BROADCAST_NOT_DRAFT\u0060 when the broadcast is not a draft, 400 with code \u0060BROADCAST_INCOMPLETE\u0060 when one of those fields is missing, and 403 when the workspace is suspended. Before sending, the broadcast is checked; a refusal is a 400 with code \u0060SUBJECT_TOO_LONG\u0060, \u0060NO_ACTIVE_SUBSCRIBERS\u0060 when the audience has no subscribed contact, \u0060FROM_DOMAIN_MISMATCH\u0060 when \u0060from\u0060 is not an address on the domain, \u0060MISSING_UNSUBSCRIBE_URL\u0060 when the template has no \u0060{{unsubscribe_url}}\u0060 link, and \u0060ASSETS_PENDING_MODERATION\u0060 or \u0060ASSETS_REJECTED\u0060 when an image in it is still being checked or was refused. A 404 names what was deleted or never existed: \u0060SUBSCRIBERS_NOT_FOUND\u0060, \u0060SEGMENT_NOT_FOUND\u0060, \u0060DOMAIN_NOT_FOUND\u0060 or \u0060TEMPLATE_NOT_FOUND\u0060. A 400 with code \u0060UNFILLED_PLACEHOLDER\u0060 means the subject, preview text or template still holds an \u0060[insert ...]\u0060 placeholder; the message names the parts to fix. A 500 can mean the broadcast changed at the same time; read it back and retry.\n\nAn OAuth (AI agent) call must send \u0060expected_timestamp_updated\u0060 and \u0060expected_template_content_hash\u0060 from its last read (otherwise 400 \u0060VALIDATION_ERROR\u0060); a 409 with code \u0060BROADCAST_CHANGED\u0060 or \u0060TEMPLATE_CHANGED\u0060 means the broadcast or its template changed since, so read them again.\n\n\nRequires one of the following scopes: \u0060lifecycle_broadcasts:update\u0060, \u0060lifecycle_broadcasts:all\u0060, \u0060all:update\u0060, \u0060all:all\u0060",
         "operationId": "SendBroadcast",
         "parameters": [
           {
@@ -24783,6 +24783,15 @@
             "example": "f9cc070d-8dba-4341-b847-f083c358e460"
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendBroadcastRequest"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "The requested Broadcast",
@@ -24855,7 +24864,7 @@
             }
           },
           "409": {
-            "description": "The request conflicts with the current state of the resource.",
+            "description": "\u0060BROADCAST_CHANGED\u0060 or \u0060TEMPLATE_CHANGED\u0060: the broadcast or its template changed since the OAuth caller read it.",
             "content": {
               "application/json": {
                 "schema": {
@@ -25030,7 +25039,7 @@
           "Broadcast"
         ],
         "summary": "Resume a broadcast",
-        "description": "Resumes a paused broadcast. Returns 402 when the broadcast was paused for insufficient credits and the workspace credit balance still does not cover the estimated cost, 400 with code \u0060BROADCAST_NOT_PAUSED\u0060 when it is not paused, and 403 when the workspace is suspended. Before sending, the broadcast is checked; a refusal is a 400 with code \u0060SUBJECT_TOO_LONG\u0060, \u0060NO_ACTIVE_SUBSCRIBERS\u0060 when the audience has no subscribed contact, \u0060FROM_DOMAIN_MISMATCH\u0060 when \u0060from\u0060 is not an address on the domain, \u0060MISSING_UNSUBSCRIBE_URL\u0060 when the template has no \u0060{{unsubscribe_url}}\u0060 link, and \u0060ASSETS_PENDING_MODERATION\u0060 or \u0060ASSETS_REJECTED\u0060 when an image in it is still being checked or was refused. A 404 names what was deleted or never existed: \u0060SUBSCRIBERS_NOT_FOUND\u0060, \u0060SEGMENT_NOT_FOUND\u0060, \u0060DOMAIN_NOT_FOUND\u0060 or \u0060TEMPLATE_NOT_FOUND\u0060. A 400 with code \u0060UNFILLED_PLACEHOLDER\u0060 means the subject, preview text or template still holds an \u0060[insert ...]\u0060 placeholder; the message names the parts to fix.\n\n\nRequires one of the following scopes: \u0060lifecycle_broadcasts:update\u0060, \u0060lifecycle_broadcasts:all\u0060, \u0060all:update\u0060, \u0060all:all\u0060",
+        "description": "Resumes a paused broadcast. Returns 402 when the broadcast was paused for insufficient credits and the workspace credit balance still does not cover the estimated cost, 400 with code \u0060BROADCAST_NOT_PAUSED\u0060 when it is not paused, and 403 when the workspace is suspended. Before sending, the broadcast is checked; a refusal is a 400 with code \u0060SUBJECT_TOO_LONG\u0060, \u0060NO_ACTIVE_SUBSCRIBERS\u0060 when the audience has no subscribed contact, \u0060FROM_DOMAIN_MISMATCH\u0060 when \u0060from\u0060 is not an address on the domain, \u0060MISSING_UNSUBSCRIBE_URL\u0060 when the template has no \u0060{{unsubscribe_url}}\u0060 link, and \u0060ASSETS_PENDING_MODERATION\u0060 or \u0060ASSETS_REJECTED\u0060 when an image in it is still being checked or was refused. A 404 names what was deleted or never existed: \u0060SUBSCRIBERS_NOT_FOUND\u0060, \u0060SEGMENT_NOT_FOUND\u0060, \u0060DOMAIN_NOT_FOUND\u0060 or \u0060TEMPLATE_NOT_FOUND\u0060. A 400 with code \u0060UNFILLED_PLACEHOLDER\u0060 means the subject, preview text or template still holds an \u0060[insert ...]\u0060 placeholder; the message names the parts to fix.\n\nAn OAuth (AI agent) call must send \u0060expected_timestamp_updated\u0060 and \u0060expected_template_content_hash\u0060 from its last read (otherwise 400 \u0060VALIDATION_ERROR\u0060); a 409 with code \u0060BROADCAST_CHANGED\u0060 or \u0060TEMPLATE_CHANGED\u0060 means the broadcast or its template changed since, so read them again.\n\n\nRequires one of the following scopes: \u0060lifecycle_broadcasts:update\u0060, \u0060lifecycle_broadcasts:all\u0060, \u0060all:update\u0060, \u0060all:all\u0060",
         "operationId": "ResumeBroadcast",
         "parameters": [
           {
@@ -25045,6 +25054,15 @@
             "example": "f9cc070d-8dba-4341-b847-f083c358e460"
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResumeBroadcastRequest"
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "The requested Broadcast",
@@ -25117,7 +25135,7 @@
             }
           },
           "409": {
-            "description": "\u0060BROADCAST_CONTENT_FLAGGED\u0060: the email looks unsafe or unwanted, so edit it before resuming. \u0060BROADCAST_CONTENT_CHECK_UNAVAILABLE\u0060: the email could not be checked, so retry later.",
+            "description": "\u0060BROADCAST_CONTENT_FLAGGED\u0060: the email looks unsafe or unwanted, so edit it before resuming. \u0060BROADCAST_CONTENT_CHECK_UNAVAILABLE\u0060: the email could not be checked, so retry later. \u0060BROADCAST_CHANGED\u0060 or \u0060TEMPLATE_CHANGED\u0060: the broadcast or its template changed since the OAuth caller read it.",
             "content": {
               "application/json": {
                 "schema": {
@@ -28067,7 +28085,7 @@
           "InAppMessage"
         ],
         "summary": "Publish an in-app message",
-        "description": "Publishes a draft or stopped message once it is complete. It shows from its start time, or at once when it has none. A popup\u0027s image or video must be an upload of this workspace that passed the content check: one still being checked, rejected or deleted returns a validation error. Without \u0060resolved_style\u0060, it is drawn with its own colors, or the workspace brand colors when its style follows the brand.\n\n\nRequires one of the following scopes: \u0060lifecycle_in_app_messages:publish\u0060, \u0060lifecycle_in_app_messages:all\u0060, \u0060all:all\u0060",
+        "description": "Publishes a draft or stopped message once it is complete. It shows from its start time, or at once when it has none. A popup\u0027s image or video must be an upload of this workspace that passed the content check: one still being checked, rejected or deleted returns a validation error. Without \u0060resolved_style\u0060, it is drawn with its own colors, or the workspace brand colors when its style follows the brand.\n\nOAuth (AI agent) calls must send \u0060expected_timestamp_updated\u0060 (otherwise 400 \u0060VALIDATION_ERROR\u0060) and are refused with 403 while the workspace is suspended.\n\n\nRequires one of the following scopes: \u0060lifecycle_in_app_messages:publish\u0060, \u0060lifecycle_in_app_messages:all\u0060, \u0060all:all\u0060",
         "operationId": "PublishInAppMessage",
         "parameters": [
           {
@@ -28165,7 +28183,7 @@
             }
           },
           "409": {
-            "description": "The message is already published.",
+            "description": "The message is already published, or, for an OAuth call, \u0060IN_APP_MESSAGE_CHANGED\u0060: it changed since it was read.",
             "content": {
               "application/json": {
                 "schema": {
@@ -30637,7 +30655,7 @@
           "Journey"
         ],
         "summary": "Activate a customer journey",
-        "description": "Validates and snapshots the current draft, then starts enrolling: on each matching event for an event trigger, or the members of the segment for a segment trigger. The design needs at least one email step, a segment trigger needs \u0060re_entry.mode\u0060 \u0060once\u0060, and an event trigger\u0027s \u0060event_name\u0060 is 2 to 60 letters, digits, \u0060.\u0060, \u0060_\u0060 or \u0060-\u0060; otherwise the code is \u0060VALIDATION_ERROR\u0060. A refused draft is a 400 with the code of the first problem found. Codes from the design and readiness checks: \u0060VALIDATION_ERROR\u0060, \u0060UNFILLED_PLACEHOLDER\u0060, \u0060TEMPLATE_NOT_FOUND\u0060, \u0060SEGMENT_NOT_FOUND\u0060, \u0060DOMAIN_NOT_FOUND\u0060, \u0060FROM_DOMAIN_MISMATCH\u0060, \u0060MISSING_UNSUBSCRIBE_URL\u0060, \u0060ASSETS_PENDING_MODERATION\u0060, \u0060ASSETS_REJECTED\u0060, \u0060UTM_TAGGING_FAILED\u0060. Codes from the trigger connection checks, all returned at once: \u0060CONNECTION_REQUIRED\u0060 (send \u0060connection_id\u0060 or \u0060typeform_connection_id\u0060), \u0060CONNECTION_SOURCE_MISMATCH\u0060, \u0060FORM_REQUIRED\u0060, \u0060BINDING_REQUIRED\u0060 (the trigger needs its tag, list, pipeline or similar), \u0060CONSENT_REQUIRED\u0060, \u0060CONSENT_REVOKED\u0060, \u0060TRIGGER_SOURCE_MISMATCH\u0060 and \u0060SLACK_CONNECTION_INVALID\u0060. \u0060TEMPLATE_NOT_FOUND\u0060, \u0060SEGMENT_NOT_FOUND\u0060 and \u0060DOMAIN_NOT_FOUND\u0060 are a 404, and an active journey is a 409 with code \u0060CONFLICT\u0060. Activating a paused journey replaces its goal and exit rules with the draft\u0027s.\n\n\nRequires one of the following scopes: \u0060lifecycle_journeys:activate\u0060, \u0060lifecycle_journeys:all\u0060, \u0060all:all\u0060",
+        "description": "Validates and snapshots the current draft, then starts enrolling: on each matching event for an event trigger, or the members of the segment for a segment trigger. The design needs at least one email step, a segment trigger needs \u0060re_entry.mode\u0060 \u0060once\u0060, and an event trigger\u0027s \u0060event_name\u0060 is 2 to 60 letters, digits, \u0060.\u0060, \u0060_\u0060 or \u0060-\u0060; otherwise the code is \u0060VALIDATION_ERROR\u0060. A refused draft is a 400 with the code of the first problem found. Codes from the design and readiness checks: \u0060VALIDATION_ERROR\u0060, \u0060UNFILLED_PLACEHOLDER\u0060, \u0060TEMPLATE_NOT_FOUND\u0060, \u0060SEGMENT_NOT_FOUND\u0060, \u0060DOMAIN_NOT_FOUND\u0060, \u0060FROM_DOMAIN_MISMATCH\u0060, \u0060MISSING_UNSUBSCRIBE_URL\u0060, \u0060ASSETS_PENDING_MODERATION\u0060, \u0060ASSETS_REJECTED\u0060, \u0060UTM_TAGGING_FAILED\u0060. Codes from the trigger connection checks, all returned at once: \u0060CONNECTION_REQUIRED\u0060 (send \u0060connection_id\u0060 or \u0060typeform_connection_id\u0060), \u0060CONNECTION_SOURCE_MISMATCH\u0060, \u0060FORM_REQUIRED\u0060, \u0060BINDING_REQUIRED\u0060 (the trigger needs its tag, list, pipeline or similar), \u0060CONSENT_REQUIRED\u0060, \u0060CONSENT_REVOKED\u0060, \u0060TRIGGER_SOURCE_MISMATCH\u0060 and \u0060SLACK_CONNECTION_INVALID\u0060. \u0060TEMPLATE_NOT_FOUND\u0060, \u0060SEGMENT_NOT_FOUND\u0060 and \u0060DOMAIN_NOT_FOUND\u0060 are a 404, and an active journey is a 409 with code \u0060CONFLICT\u0060. Activating a paused journey replaces its goal and exit rules with the draft\u0027s.\n\nOAuth (AI agent) calls must send \u0060template_content_hashes\u0060 (otherwise 400 \u0060VALIDATION_ERROR\u0060) and are refused with 403 while the workspace is suspended.\n\n\nRequires one of the following scopes: \u0060lifecycle_journeys:activate\u0060, \u0060lifecycle_journeys:all\u0060, \u0060all:all\u0060",
         "operationId": "ActivateJourney",
         "parameters": [
           {
@@ -30734,7 +30752,7 @@
             }
           },
           "409": {
-            "description": "\u0060revision\u0060 is stale: another change was saved since you read the journey. Get it again and retry. Or the journey is already active. Two causes pass on retry: form webhooks for this workspace are being updated (Typeform and Jotform triggers), or the Calendly connection is being set up.",
+            "description": "\u0060revision\u0060 is stale: another change was saved since you read the journey. Get it again and retry. Or the journey is already active. Two causes pass on retry: form webhooks for this workspace are being updated (Typeform and Jotform triggers), or the Calendly connection is being set up. For an OAuth call, \u0060TEMPLATE_CHANGED\u0060 means a template changed since it was read.",
             "content": {
               "application/json": {
                 "schema": {
@@ -44195,6 +44213,15 @@
             "format": "date-time",
             "readOnly": true,
             "example": "1970-01-01T00:00:00.000Z"
+          },
+          "content_hash": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Hash of the template content, returned by Get a template. An AI agent sends it back when it launches a broadcast or journey that uses the template, so a template changed since it was read is refused.",
+            "readOnly": true,
+            "example": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
           },
           "created_by": {
             "type": "string",
@@ -91411,6 +91438,19 @@
           "goal": {
             "$ref": "#/components/schemas/PatchBroadcastRequestGoal"
           },
+          "expected_timestamp_updated": {
+            "type": "string",
+            "description": "The \u0060timestamp_updated\u0060 from your last read of the item. AI connectors (OAuth) must send it to launch the item and are refused with 409 when it changed since. Other callers\u0027 values are ignored.",
+            "format": "date-time",
+            "example": "1970-01-01T00:00:00.000Z"
+          },
+          "expected_template_content_hash": {
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string",
+            "description": "The \u0060content_hash\u0060 from your last read of the broadcast\u0027s template (\u0060GET /templates/{id}\u0060). AI connectors (OAuth) must send it to launch and are refused with 409 \u0060TEMPLATE_CHANGED\u0060 when it changed since. Other callers\u0027 values are ignored.",
+            "example": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+          },
           "timestamp_scheduled": {
             "type": [
               "null",
@@ -91569,15 +91609,15 @@
           },
           "message": {
             "type": "string",
-            "example": "The resource has changed. Reload it and try again."
+            "example": "The broadcast changed since it was read. Read it again."
           },
           "code": {
             "type": "string",
             "description": "Machine-readable error code. Branch on this, not on the message.",
-            "example": "CONFLICT"
+            "example": "BROADCAST_CHANGED"
           }
         },
-        "description": "The request conflicts with the current state of the resource."
+        "description": "\u0060BROADCAST_CHANGED\u0060 or \u0060TEMPLATE_CHANGED\u0060: the broadcast or its template changed since the OAuth caller read it. An OAuth edit of a broadcast it read as \u0060draft\u0060 also gets \u0060BROADCAST_CHANGED\u0060 when the broadcast was scheduled or sent in between."
       },
       "PatchBroadcast429Response": {
         "required": [
@@ -92255,6 +92295,33 @@
         },
         "description": "An internal error occurred. The outcome is unknown: a write may or may not have been applied. Read the resource back before retrying."
       },
+      "SendBroadcastRequest": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "expected_timestamp_updated": {
+            "examples": [
+              "1970-01-01T00:00:00.000Z"
+            ],
+            "type": "string",
+            "description": "The \u0060timestamp_updated\u0060 from your last read of the item. AI connectors (OAuth) must send it to launch the item and are refused with 409 when it changed since. Other callers\u0027 values are ignored.",
+            "format": "date-time",
+            "example": "1970-01-01T00:00:00.000Z"
+          },
+          "expected_template_content_hash": {
+            "examples": [
+              "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+            ],
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string",
+            "description": "The \u0060content_hash\u0060 from your last read of the broadcast\u0027s template (\u0060GET /templates/{id}\u0060). AI connectors (OAuth) must send it to launch and are refused with 409 \u0060TEMPLATE_CHANGED\u0060 when it changed since. Other callers\u0027 values are ignored.",
+            "example": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+          }
+        }
+      },
       "SendBroadcast400Response": {
         "type": "object",
         "properties": {
@@ -92409,15 +92476,15 @@
           },
           "message": {
             "type": "string",
-            "example": "The resource has changed. Reload it and try again."
+            "example": "The broadcast changed since it was read. Read it again."
           },
           "code": {
             "type": "string",
             "description": "Machine-readable error code. Branch on this, not on the message.",
-            "example": "CONFLICT"
+            "example": "BROADCAST_CHANGED"
           }
         },
-        "description": "The request conflicts with the current state of the resource."
+        "description": "\u0060BROADCAST_CHANGED\u0060 or \u0060TEMPLATE_CHANGED\u0060: the broadcast or its template changed since the OAuth caller read it."
       },
       "SendBroadcast429Response": {
         "required": [
@@ -92680,6 +92747,33 @@
         },
         "description": "An internal error occurred. The outcome is unknown: a write may or may not have been applied. Read the resource back before retrying."
       },
+      "ResumeBroadcastRequest": {
+        "type": [
+          "null",
+          "object"
+        ],
+        "properties": {
+          "expected_timestamp_updated": {
+            "examples": [
+              "1970-01-01T00:00:00.000Z"
+            ],
+            "type": "string",
+            "description": "The \u0060timestamp_updated\u0060 from your last read of the item. AI connectors (OAuth) must send it to launch the item and are refused with 409 when it changed since. Other callers\u0027 values are ignored.",
+            "format": "date-time",
+            "example": "1970-01-01T00:00:00.000Z"
+          },
+          "expected_template_content_hash": {
+            "examples": [
+              "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+            ],
+            "maxLength": 128,
+            "minLength": 1,
+            "type": "string",
+            "description": "The \u0060content_hash\u0060 from your last read of the broadcast\u0027s template (\u0060GET /templates/{id}\u0060). AI connectors (OAuth) must send it to launch and are refused with 409 \u0060TEMPLATE_CHANGED\u0060 when it changed since. Other callers\u0027 values are ignored.",
+            "example": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+          }
+        }
+      },
       "ResumeBroadcast400Response": {
         "type": "object",
         "properties": {
@@ -92842,7 +92936,7 @@
             "example": "BROADCAST_CONTENT_FLAGGED"
           }
         },
-        "description": "\u0060BROADCAST_CONTENT_FLAGGED\u0060: the email looks unsafe or unwanted, so edit it before resuming. \u0060BROADCAST_CONTENT_CHECK_UNAVAILABLE\u0060: the email could not be checked, so retry later."
+        "description": "\u0060BROADCAST_CONTENT_FLAGGED\u0060: the email looks unsafe or unwanted, so edit it before resuming. \u0060BROADCAST_CONTENT_CHECK_UNAVAILABLE\u0060: the email could not be checked, so retry later. \u0060BROADCAST_CHANGED\u0060 or \u0060TEMPLATE_CHANGED\u0060: the broadcast or its template changed since the OAuth caller read it."
       },
       "ResumeBroadcast429Response": {
         "required": [
@@ -97643,6 +97737,15 @@
         "properties": {
           "resolved_style": {
             "$ref": "#/components/schemas/PublishInAppMessageRequestResolvedStyle"
+          },
+          "expected_timestamp_updated": {
+            "examples": [
+              "1970-01-01T00:00:00.000Z"
+            ],
+            "type": "string",
+            "description": "The \u0060timestamp_updated\u0060 from your last read of the item. AI connectors (OAuth) must send it to launch the item and are refused with 409 when it changed since. Other callers\u0027 values are ignored.",
+            "format": "date-time",
+            "example": "1970-01-01T00:00:00.000Z"
           }
         },
         "additionalProperties": false
@@ -97801,7 +97904,7 @@
             "example": "CONFLICT"
           }
         },
-        "description": "The message is already published."
+        "description": "The message is already published, or, for an OAuth call, \u0060IN_APP_MESSAGE_CHANGED\u0060: it changed since it was read."
       },
       "PublishInAppMessage429Response": {
         "required": [
@@ -102063,6 +102166,9 @@
             "type": "string",
             "description": "The Typeform connection to use. Required for a Typeform trigger: without it activation returns 400 with code \u0060CONNECTION_REQUIRED\u0060.",
             "example": "f9cc070d-8dba-4341-b847-f083c358e460"
+          },
+          "template_content_hashes": {
+            "$ref": "#/components/schemas/ActivateJourneyRequestTemplateContentHashes"
           }
         },
         "additionalProperties": false
@@ -102221,7 +102327,7 @@
             "example": "CONFLICT"
           }
         },
-        "description": "\u0060revision\u0060 is stale: another change was saved since you read the journey. Get it again and retry. Or the journey is already active. Two causes pass on retry: form webhooks for this workspace are being updated (Typeform and Jotform triggers), or the Calendly connection is being set up."
+        "description": "\u0060revision\u0060 is stale: another change was saved since you read the journey. Get it again and retry. Or the journey is already active. Two causes pass on retry: form webhooks for this workspace are being updated (Typeform and Jotform triggers), or the Calendly connection is being set up. For an OAuth call, \u0060TEMPLATE_CHANGED\u0060 means a template changed since it was read."
       },
       "ActivateJourney429Response": {
         "required": [
@@ -138385,6 +138491,23 @@
         },
         "additionalProperties": false
       },
+      "ActivateJourneyRequestTemplateContentHashes": {
+        "maxProperties": 200,
+        "type": "object",
+        "additionalProperties": {
+          "examples": [
+            "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+          ],
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string",
+          "example": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+        },
+        "description": "For every template the journey sends, the template ID mapped to the \u0060content_hash\u0060 from your last read of it (\u0060GET /templates/{id}\u0060). AI connectors (OAuth) must send it and are refused with 409 \u0060TEMPLATE_CHANGED\u0060 when a template changed since or is missing from the map. Other callers\u0027 values are ignored.",
+        "example": {
+          "01234567-89ab-cdef-0123-456789abcdef": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08"
+        }
+      },
       "GetEmailMarketingMetricsDimensions200ResponseClients": {
         "type": "object",
         "additionalProperties": {
@@ -167689,7 +167812,13 @@
           137,
           139,
           140,
-          141
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          148
         ],
         "type": "number",
         "description": "Type of activity performed",
@@ -167805,7 +167934,13 @@
           "137": "CRM task reopened",
           "139": "Legacy API key viewed",
           "140": "Email login codes turned off",
-          "141": "Login email changed"
+          "141": "Login email changed",
+          "142": "Broadcast sent",
+          "143": "Broadcast scheduled",
+          "144": "Broadcast resumed",
+          "145": "Journey activated",
+          "146": "Contacts subscribed",
+          "148": "Contact import started"
         },
         "example": 1
       },

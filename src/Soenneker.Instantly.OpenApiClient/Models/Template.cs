@@ -46,6 +46,14 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         public global::Soenneker.Instantly.OpenApiClient.Models.TemplateCategory Category { get => _explicitNullValueCategory; set { _explicitNullValueCategory = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("category"); else _explicitNullProperties?.Remove("category"); } }
         private global::Soenneker.Instantly.OpenApiClient.Models.TemplateCategory _explicitNullValueCategory = default!;
 #endif
+        /// <summary>Hash of the template content, returned by Get a template. An AI agent sends it back when it launches a broadcast or journey that uses the template, so a template changed since it was read is refused.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ContentHash { get; private set; }
+#nullable restore
+#else
+        public string ContentHash { get; private set; }
+#endif
         /// <summary>ID of the user who created the template, or the literal `api_key` when it was created with an API key</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -151,10 +159,11 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(14)
+            return new Dictionary<string, Action<IParseNode>>(15)
             {
                 { "actor_type", n => { ActorType = n.GetEnumValue<global::Soenneker.Instantly.OpenApiClient.Models.TemplateActorType>(); } },
                 { "category", n => { Category = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.TemplateCategory>(global::Soenneker.Instantly.OpenApiClient.Models.TemplateCategory.CreateFromDiscriminatorValue); } },
+                { "content_hash", n => { ContentHash = n.GetStringValue(); } },
                 { "created_by", n => { CreatedBy = n.GetStringValue(); } },
                 { "default_values", n => { DefaultValues = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.TemplateDefaultValues>(global::Soenneker.Instantly.OpenApiClient.Models.TemplateDefaultValues.CreateFromDiscriminatorValue); } },
                 { "description", n => { Description = n.GetStringValue(); } },

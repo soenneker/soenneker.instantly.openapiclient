@@ -9,7 +9,7 @@ using System;
 namespace Soenneker.Instantly.OpenApiClient.Models
 {
     /// <summary>
-    /// `revision` is stale: another change was saved since you read the journey. Get it again and retry. Or the journey is already active. Two causes pass on retry: form webhooks for this workspace are being updated (Typeform and Jotform triggers), or the Calendly connection is being set up.
+    /// `revision` is stale: another change was saved since you read the journey. Get it again and retry. Or the journey is already active. Two causes pass on retry: form webhooks for this workspace are being updated (Typeform and Jotform triggers), or the Calendly connection is being set up. For an OAuth call, `TEMPLATE_CHANGED` means a template changed since it was read.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ActivateJourney409Response : ApiException, IAdditionalDataHolder, IParsable

@@ -21,6 +21,10 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             else if (parseNode.GetChildNode("domain_id") is { } nullNodeDomainId && nullNodeDomainId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DomainId = null;
             if (parseNode.GetChildNode("engagement_events_enabled") is null) { _explicitNullValueEngagementEventsEnabled = default!; _explicitNullProperties?.Remove("engagement_events_enabled"); }
             else if (parseNode.GetChildNode("engagement_events_enabled") is { } nullNodeEngagementEventsEnabled && nullNodeEngagementEventsEnabled.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) EngagementEventsEnabled = null;
+            if (parseNode.GetChildNode("expected_template_content_hash") is null) { _explicitNullValueExpectedTemplateContentHash = default!; _explicitNullProperties?.Remove("expected_template_content_hash"); }
+            else if (parseNode.GetChildNode("expected_template_content_hash") is { } nullNodeExpectedTemplateContentHash && nullNodeExpectedTemplateContentHash.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExpectedTemplateContentHash = null;
+            if (parseNode.GetChildNode("expected_timestamp_updated") is null) { _explicitNullValueExpectedTimestampUpdated = default!; _explicitNullProperties?.Remove("expected_timestamp_updated"); }
+            else if (parseNode.GetChildNode("expected_timestamp_updated") is { } nullNodeExpectedTimestampUpdated && nullNodeExpectedTimestampUpdated.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExpectedTimestampUpdated = null;
             if (parseNode.GetChildNode("from") is null) { _explicitNullValueFrom = default!; _explicitNullProperties?.Remove("from"); }
             else if (parseNode.GetChildNode("from") is { } nullNodeFrom && nullNodeFrom.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) From = null;
             if (parseNode.GetChildNode("goal") is null) { _explicitNullValueGoal = default!; _explicitNullProperties?.Remove("goal"); }
@@ -62,6 +66,19 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <summary>Whether opens and link clicks from this broadcast are sent to connected apps. Defaults to true on create. Null is rejected.</summary>
         public bool? EngagementEventsEnabled { get => _explicitNullValueEngagementEventsEnabled; set { _explicitNullValueEngagementEventsEnabled = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("engagement_events_enabled"); else _explicitNullProperties?.Remove("engagement_events_enabled"); } }
         private bool? _explicitNullValueEngagementEventsEnabled = default!;
+        /// <summary>The `content_hash` from your last read of the broadcast&apos;s template (`GET /templates/{id}`). AI connectors (OAuth) must send it to launch and are refused with 409 `TEMPLATE_CHANGED` when it changed since. Other callers&apos; values are ignored.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ExpectedTemplateContentHash { get => _explicitNullValueExpectedTemplateContentHash; set { _explicitNullValueExpectedTemplateContentHash = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("expected_template_content_hash"); else _explicitNullProperties?.Remove("expected_template_content_hash"); } }
+        private string? _explicitNullValueExpectedTemplateContentHash = default!;
+#nullable restore
+#else
+        public string ExpectedTemplateContentHash { get => _explicitNullValueExpectedTemplateContentHash; set { _explicitNullValueExpectedTemplateContentHash = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("expected_template_content_hash"); else _explicitNullProperties?.Remove("expected_template_content_hash"); } }
+        private string _explicitNullValueExpectedTemplateContentHash = default!;
+#endif
+        /// <summary>The `timestamp_updated` from your last read of the item. AI connectors (OAuth) must send it to launch the item and are refused with 409 when it changed since. Other callers&apos; values are ignored.</summary>
+        public DateTimeOffset? ExpectedTimestampUpdated { get => _explicitNullValueExpectedTimestampUpdated; set { _explicitNullValueExpectedTimestampUpdated = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("expected_timestamp_updated"); else _explicitNullProperties?.Remove("expected_timestamp_updated"); } }
+        private DateTimeOffset? _explicitNullValueExpectedTimestampUpdated = default!;
         /// <summary>Sender email address. Required when scheduling or sending the broadcast. Null is rejected.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -187,10 +204,12 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(15)
+            return new Dictionary<string, Action<IParseNode>>(17)
             {
                 { "domain_id", n => { DomainId = n.GetStringValue(); } },
                 { "engagement_events_enabled", n => { EngagementEventsEnabled = n.GetBoolValue(); } },
+                { "expected_template_content_hash", n => { ExpectedTemplateContentHash = n.GetStringValue(); } },
+                { "expected_timestamp_updated", n => { ExpectedTimestampUpdated = n.GetDateTimeOffsetValue(); } },
                 { "from", n => { From = n.GetStringValue(); } },
                 { "goal", n => { Goal = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.PatchBroadcastRequestGoal>(global::Soenneker.Instantly.OpenApiClient.Models.PatchBroadcastRequestGoal.CreateFromDiscriminatorValue); } },
                 { "name", n => { Name = n.GetStringValue(); } },
@@ -215,6 +234,8 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("domain_id", DomainId);
             writer.WriteBoolValue("engagement_events_enabled", EngagementEventsEnabled);
+            writer.WriteStringValue("expected_template_content_hash", ExpectedTemplateContentHash);
+            writer.WriteDateTimeOffsetValue("expected_timestamp_updated", ExpectedTimestampUpdated);
             writer.WriteStringValue("from", From);
             writer.WriteObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.PatchBroadcastRequestGoal>("goal", Goal);
             writer.WriteStringValue("name", Name);

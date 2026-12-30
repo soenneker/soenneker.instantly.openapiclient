@@ -17,10 +17,15 @@ namespace Soenneker.Instantly.OpenApiClient.Models
 
         public virtual void CaptureExplicitNulls(global::Microsoft.Kiota.Abstractions.Serialization.IParseNode parseNode)
         {
+            if (parseNode.GetChildNode("expected_timestamp_updated") is null) { _explicitNullValueExpectedTimestampUpdated = default!; _explicitNullProperties?.Remove("expected_timestamp_updated"); }
+            else if (parseNode.GetChildNode("expected_timestamp_updated") is { } nullNodeExpectedTimestampUpdated && nullNodeExpectedTimestampUpdated.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ExpectedTimestampUpdated = null;
             if (parseNode.GetChildNode("resolved_style") is null) { _explicitNullValueResolvedStyle = default!; _explicitNullProperties?.Remove("resolved_style"); }
             else if (parseNode.GetChildNode("resolved_style") is { } nullNodeResolvedStyle && nullNodeResolvedStyle.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ResolvedStyle = null;
         }
 
+        /// <summary>The `timestamp_updated` from your last read of the item. AI connectors (OAuth) must send it to launch the item and are refused with 409 when it changed since. Other callers&apos; values are ignored.</summary>
+        public DateTimeOffset? ExpectedTimestampUpdated { get => _explicitNullValueExpectedTimestampUpdated; set { _explicitNullValueExpectedTimestampUpdated = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("expected_timestamp_updated"); else _explicitNullProperties?.Remove("expected_timestamp_updated"); } }
+        private DateTimeOffset? _explicitNullValueExpectedTimestampUpdated = default!;
         /// <summary>The final colors and corner radius the message is drawn with. Leave it out to use the message&apos;s style, or the workspace brand colors when the style follows them.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -51,6 +56,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "expected_timestamp_updated", n => { ExpectedTimestampUpdated = n.GetDateTimeOffsetValue(); } },
                 { "resolved_style", n => { ResolvedStyle = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.PublishInAppMessageRequestResolvedStyle>(global::Soenneker.Instantly.OpenApiClient.Models.PublishInAppMessageRequestResolvedStyle.CreateFromDiscriminatorValue); } },
             };
         }
@@ -61,6 +67,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteDateTimeOffsetValue("expected_timestamp_updated", ExpectedTimestampUpdated);
             writer.WriteObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.PublishInAppMessageRequestResolvedStyle>("resolved_style", ResolvedStyle);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }

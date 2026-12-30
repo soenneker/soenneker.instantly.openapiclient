@@ -117,7 +117,7 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.DfyEmailAccountOrders.Account
             [QueryParameter("starting_after")]
             public string StartingAfter { get; set; }
 #endif
-            /// <summary>Whether to include passwords in the response</summary>
+            /// <summary>Whether to include passwords in the response. Passwords are only returned to API keys: other callers get a 403.</summary>
             [QueryParameter("with_passwords")]
             public bool? WithPasswords { get; set; }
         }

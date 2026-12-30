@@ -9,7 +9,7 @@ using System;
 namespace Soenneker.Instantly.OpenApiClient.Models
 {
     /// <summary>
-    /// `BROADCAST_CONTENT_FLAGGED`: the email looks unsafe or unwanted, so edit it before resuming. `BROADCAST_CONTENT_CHECK_UNAVAILABLE`: the email could not be checked, so retry later.
+    /// `BROADCAST_CONTENT_FLAGGED`: the email looks unsafe or unwanted, so edit it before resuming. `BROADCAST_CONTENT_CHECK_UNAVAILABLE`: the email could not be checked, so retry later. `BROADCAST_CHANGED` or `TEMPLATE_CHANGED`: the broadcast or its template changed since the OAuth caller read it.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class ResumeBroadcast409Response : ApiException, IAdditionalDataHolder, IParsable

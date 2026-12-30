@@ -34,9 +34,10 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.Lifecycle.Broadcasts.Item.Sen
         {
         }
         /// <summary>
-        /// Sends a draft broadcast immediately. The broadcast must be in draft status with one audience (subscribers_id or segment_id), plus domain_id, from, subject, and template_id. Returns 402 when the workspace credit balance does not cover the estimated cost (1 credit per 25 recipients), 400 with code `BROADCAST_NOT_DRAFT` when the broadcast is not a draft, 400 with code `BROADCAST_INCOMPLETE` when one of those fields is missing, and 403 when the workspace is suspended. Before sending, the broadcast is checked; a refusal is a 400 with code `SUBJECT_TOO_LONG`, `NO_ACTIVE_SUBSCRIBERS` when the audience has no subscribed contact, `FROM_DOMAIN_MISMATCH` when `from` is not an address on the domain, `MISSING_UNSUBSCRIBE_URL` when the template has no `{{unsubscribe_url}}` link, and `ASSETS_PENDING_MODERATION` or `ASSETS_REJECTED` when an image in it is still being checked or was refused. A 404 names what was deleted or never existed: `SUBSCRIBERS_NOT_FOUND`, `SEGMENT_NOT_FOUND`, `DOMAIN_NOT_FOUND` or `TEMPLATE_NOT_FOUND`. A 400 with code `UNFILLED_PLACEHOLDER` means the subject, preview text or template still holds an `[insert ...]` placeholder; the message names the parts to fix. A 500 can mean the broadcast changed at the same time; read it back and retry.Requires one of the following scopes: `lifecycle_broadcasts:update`, `lifecycle_broadcasts:all`, `all:update`, `all:all`
+        /// Sends a draft broadcast immediately. The broadcast must be in draft status with one audience (subscribers_id or segment_id), plus domain_id, from, subject, and template_id. Returns 402 when the workspace credit balance does not cover the estimated cost (1 credit per 25 recipients), 400 with code `BROADCAST_NOT_DRAFT` when the broadcast is not a draft, 400 with code `BROADCAST_INCOMPLETE` when one of those fields is missing, and 403 when the workspace is suspended. Before sending, the broadcast is checked; a refusal is a 400 with code `SUBJECT_TOO_LONG`, `NO_ACTIVE_SUBSCRIBERS` when the audience has no subscribed contact, `FROM_DOMAIN_MISMATCH` when `from` is not an address on the domain, `MISSING_UNSUBSCRIBE_URL` when the template has no `{{unsubscribe_url}}` link, and `ASSETS_PENDING_MODERATION` or `ASSETS_REJECTED` when an image in it is still being checked or was refused. A 404 names what was deleted or never existed: `SUBSCRIBERS_NOT_FOUND`, `SEGMENT_NOT_FOUND`, `DOMAIN_NOT_FOUND` or `TEMPLATE_NOT_FOUND`. A 400 with code `UNFILLED_PLACEHOLDER` means the subject, preview text or template still holds an `[insert ...]` placeholder; the message names the parts to fix. A 500 can mean the broadcast changed at the same time; read it back and retry.An OAuth (AI agent) call must send `expected_timestamp_updated` and `expected_template_content_hash` from its last read (otherwise 400 `VALIDATION_ERROR`); a 409 with code `BROADCAST_CHANGED` or `TEMPLATE_CHANGED` means the broadcast or its template changed since, so read them again.Requires one of the following scopes: `lifecycle_broadcasts:update`, `lifecycle_broadcasts:all`, `all:update`, `all:all`
         /// </summary>
         /// <returns>A <see cref="global::Soenneker.Instantly.OpenApiClient.Models.Broadcast"/></returns>
+        /// <param name="body">The request body</param>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.Instantly.OpenApiClient.Models.SendBroadcast400Response">When receiving a 400 status code</exception>
@@ -51,14 +52,15 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.Lifecycle.Broadcasts.Item.Sen
         /// <exception cref="global::Soenneker.Instantly.OpenApiClient.Models.SendBroadcast503Response">When receiving a 503 status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.Instantly.OpenApiClient.Models.Broadcast?> PostAsync(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Instantly.OpenApiClient.Models.Broadcast?> PostAsync(global::Soenneker.Instantly.OpenApiClient.Models.SendBroadcastRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.Instantly.OpenApiClient.Models.Broadcast> PostAsync(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Instantly.OpenApiClient.Models.Broadcast> PostAsync(global::Soenneker.Instantly.OpenApiClient.Models.SendBroadcastRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
-            var requestInfo = ToPostRequestInformation(requestConfiguration);
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
+            var requestInfo = ToPostRequestInformation(body, requestConfiguration);
             var errorMapping = new Dictionary<string, ParsableFactory<IParsable>>
             {
                 { "400", global::Soenneker.Instantly.OpenApiClient.Models.SendBroadcast400Response.CreateFromDiscriminatorValue },
@@ -77,22 +79,25 @@ namespace Soenneker.Instantly.OpenApiClient.Api.V2.Lifecycle.Broadcasts.Item.Sen
             return await RequestAdapter.SendAsync<global::Soenneker.Instantly.OpenApiClient.Models.Broadcast>(requestInfo, global::Soenneker.Instantly.OpenApiClient.Models.Broadcast.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Sends a draft broadcast immediately. The broadcast must be in draft status with one audience (subscribers_id or segment_id), plus domain_id, from, subject, and template_id. Returns 402 when the workspace credit balance does not cover the estimated cost (1 credit per 25 recipients), 400 with code `BROADCAST_NOT_DRAFT` when the broadcast is not a draft, 400 with code `BROADCAST_INCOMPLETE` when one of those fields is missing, and 403 when the workspace is suspended. Before sending, the broadcast is checked; a refusal is a 400 with code `SUBJECT_TOO_LONG`, `NO_ACTIVE_SUBSCRIBERS` when the audience has no subscribed contact, `FROM_DOMAIN_MISMATCH` when `from` is not an address on the domain, `MISSING_UNSUBSCRIBE_URL` when the template has no `{{unsubscribe_url}}` link, and `ASSETS_PENDING_MODERATION` or `ASSETS_REJECTED` when an image in it is still being checked or was refused. A 404 names what was deleted or never existed: `SUBSCRIBERS_NOT_FOUND`, `SEGMENT_NOT_FOUND`, `DOMAIN_NOT_FOUND` or `TEMPLATE_NOT_FOUND`. A 400 with code `UNFILLED_PLACEHOLDER` means the subject, preview text or template still holds an `[insert ...]` placeholder; the message names the parts to fix. A 500 can mean the broadcast changed at the same time; read it back and retry.Requires one of the following scopes: `lifecycle_broadcasts:update`, `lifecycle_broadcasts:all`, `all:update`, `all:all`
+        /// Sends a draft broadcast immediately. The broadcast must be in draft status with one audience (subscribers_id or segment_id), plus domain_id, from, subject, and template_id. Returns 402 when the workspace credit balance does not cover the estimated cost (1 credit per 25 recipients), 400 with code `BROADCAST_NOT_DRAFT` when the broadcast is not a draft, 400 with code `BROADCAST_INCOMPLETE` when one of those fields is missing, and 403 when the workspace is suspended. Before sending, the broadcast is checked; a refusal is a 400 with code `SUBJECT_TOO_LONG`, `NO_ACTIVE_SUBSCRIBERS` when the audience has no subscribed contact, `FROM_DOMAIN_MISMATCH` when `from` is not an address on the domain, `MISSING_UNSUBSCRIBE_URL` when the template has no `{{unsubscribe_url}}` link, and `ASSETS_PENDING_MODERATION` or `ASSETS_REJECTED` when an image in it is still being checked or was refused. A 404 names what was deleted or never existed: `SUBSCRIBERS_NOT_FOUND`, `SEGMENT_NOT_FOUND`, `DOMAIN_NOT_FOUND` or `TEMPLATE_NOT_FOUND`. A 400 with code `UNFILLED_PLACEHOLDER` means the subject, preview text or template still holds an `[insert ...]` placeholder; the message names the parts to fix. A 500 can mean the broadcast changed at the same time; read it back and retry.An OAuth (AI agent) call must send `expected_timestamp_updated` and `expected_template_content_hash` from its last read (otherwise 400 `VALIDATION_ERROR`); a 409 with code `BROADCAST_CHANGED` or `TEMPLATE_CHANGED` means the broadcast or its template changed since, so read them again.Requires one of the following scopes: `lifecycle_broadcasts:update`, `lifecycle_broadcasts:all`, `all:update`, `all:all`
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
+        /// <param name="body">The request body</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public RequestInformation ToPostRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Soenneker.Instantly.OpenApiClient.Models.SendBroadcastRequest body, Action<RequestConfiguration<DefaultQueryParameters>>? requestConfiguration = default)
         {
 #nullable restore
 #else
-        public RequestInformation ToPostRequestInformation(Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
+        public RequestInformation ToPostRequestInformation(global::Soenneker.Instantly.OpenApiClient.Models.SendBroadcastRequest body, Action<RequestConfiguration<DefaultQueryParameters>> requestConfiguration = default)
         {
 #endif
+            if(ReferenceEquals(body, null)) throw new ArgumentNullException(nameof(body));
             var requestInfo = new RequestInformation(Method.POST, UrlTemplate, PathParameters);
             requestInfo.Configure(requestConfiguration);
             requestInfo.Headers.TryAdd("Accept", "application/json");
+            requestInfo.SetContentFromParsable(RequestAdapter, "application/json", body);
             return requestInfo;
         }
         /// <summary>

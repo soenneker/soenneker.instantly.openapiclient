@@ -9,7 +9,7 @@ using System;
 namespace Soenneker.Instantly.OpenApiClient.Models
 {
     /// <summary>
-    /// The message is already published.
+    /// The message is already published, or, for an OAuth call, `IN_APP_MESSAGE_CHANGED`: it changed since it was read.
     /// </summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class PublishInAppMessage409Response : ApiException, IAdditionalDataHolder, IParsable

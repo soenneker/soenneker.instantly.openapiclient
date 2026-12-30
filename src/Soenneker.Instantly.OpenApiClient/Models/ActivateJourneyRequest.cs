@@ -23,6 +23,8 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             else if (parseNode.GetChildNode("connection_id") is { } nullNodeConnectionId && nullNodeConnectionId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) ConnectionId = null;
             if (parseNode.GetChildNode("revision") is null) { _explicitNullValueRevision = default!; _explicitNullProperties?.Remove("revision"); }
             else if (parseNode.GetChildNode("revision") is { } nullNodeRevision && nullNodeRevision.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Revision = null;
+            if (parseNode.GetChildNode("template_content_hashes") is null) { _explicitNullValueTemplateContentHashes = default!; _explicitNullProperties?.Remove("template_content_hashes"); }
+            else if (parseNode.GetChildNode("template_content_hashes") is { } nullNodeTemplateContentHashes && nullNodeTemplateContentHashes.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TemplateContentHashes = null;
             if (parseNode.GetChildNode("typeform_connection_id") is null) { _explicitNullValueTypeformConnectionId = default!; _explicitNullProperties?.Remove("typeform_connection_id"); }
             else if (parseNode.GetChildNode("typeform_connection_id") is { } nullNodeTypeformConnectionId && nullNodeTypeformConnectionId.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) TypeformConnectionId = null;
         }
@@ -50,6 +52,16 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <summary>The last revision observed by the caller</summary>
         public int? Revision { get => _explicitNullValueRevision; set { _explicitNullValueRevision = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("revision"); else _explicitNullProperties?.Remove("revision"); } }
         private int? _explicitNullValueRevision = default!;
+        /// <summary>For every template the journey sends, the template ID mapped to the `content_hash` from your last read of it (`GET /templates/{id}`). AI connectors (OAuth) must send it and are refused with 409 `TEMPLATE_CHANGED` when a template changed since or is missing from the map. Other callers&apos; values are ignored.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Soenneker.Instantly.OpenApiClient.Models.ActivateJourneyRequestTemplateContentHashes? TemplateContentHashes { get => _explicitNullValueTemplateContentHashes; set { _explicitNullValueTemplateContentHashes = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("template_content_hashes"); else _explicitNullProperties?.Remove("template_content_hashes"); } }
+        private global::Soenneker.Instantly.OpenApiClient.Models.ActivateJourneyRequestTemplateContentHashes? _explicitNullValueTemplateContentHashes = default!;
+#nullable restore
+#else
+        public global::Soenneker.Instantly.OpenApiClient.Models.ActivateJourneyRequestTemplateContentHashes TemplateContentHashes { get => _explicitNullValueTemplateContentHashes; set { _explicitNullValueTemplateContentHashes = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("template_content_hashes"); else _explicitNullProperties?.Remove("template_content_hashes"); } }
+        private global::Soenneker.Instantly.OpenApiClient.Models.ActivateJourneyRequestTemplateContentHashes _explicitNullValueTemplateContentHashes = default!;
+#endif
         /// <summary>The Typeform connection to use. Required for a Typeform trigger: without it activation returns 400 with code `CONNECTION_REQUIRED`.</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -76,11 +88,12 @@ namespace Soenneker.Instantly.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(4)
+            return new Dictionary<string, Action<IParseNode>>(5)
             {
                 { "calendly_connection_id", n => { CalendlyConnectionId = n.GetStringValue(); } },
                 { "connection_id", n => { ConnectionId = n.GetStringValue(); } },
                 { "revision", n => { Revision = n.GetIntValue(); } },
+                { "template_content_hashes", n => { TemplateContentHashes = n.GetObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.ActivateJourneyRequestTemplateContentHashes>(global::Soenneker.Instantly.OpenApiClient.Models.ActivateJourneyRequestTemplateContentHashes.CreateFromDiscriminatorValue); } },
                 { "typeform_connection_id", n => { TypeformConnectionId = n.GetStringValue(); } },
             };
         }
@@ -94,6 +107,7 @@ namespace Soenneker.Instantly.OpenApiClient.Models
             writer.WriteStringValue("calendly_connection_id", CalendlyConnectionId);
             writer.WriteStringValue("connection_id", ConnectionId);
             writer.WriteIntValue("revision", Revision);
+            writer.WriteObjectValue<global::Soenneker.Instantly.OpenApiClient.Models.ActivateJourneyRequestTemplateContentHashes>("template_content_hashes", TemplateContentHashes);
             writer.WriteStringValue("typeform_connection_id", TypeformConnectionId);if (_explicitNullProperties != null) foreach (string name in _explicitNullProperties) writer.WriteNullValue(name);
             
         }
