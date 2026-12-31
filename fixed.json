@@ -121072,8 +121072,7 @@
             "type": "string",
             "example": "jon@doe.com"
           }
-        },
-        "additionalProperties": false
+        }
       },
       "CreateInboxManagerAgentRequestGuidancesItemAnyOf1": {
         "required": [

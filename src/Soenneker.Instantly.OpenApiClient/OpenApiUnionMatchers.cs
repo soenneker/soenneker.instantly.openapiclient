@@ -17762,10 +17762,6 @@ if (node is global::Microsoft.Kiota.Abstractions.Serialization.UntypedObject obj
 { result &= (!fields.ContainsKey("tag_ids_all") ? (bool?)true : MatchSchema34936(fields["tag_ids_all"], depth + 1, ref remaining)); if (result == false) return false; }
 { result &= (!fields.ContainsKey("filter") ? (bool?)true : MatchSchema34938(fields["filter"], depth + 1, ref remaining)); if (result == false) return false; }
 { result &= (!fields.ContainsKey("search") ? (bool?)true : MatchSchema34932(fields["search"], depth + 1, ref remaining)); if (result == false) return false; }
-foreach (var field in fields) {
-if (field.Key == "tag_id" || field.Key == "tag_ids" || field.Key == "tag_ids_all" || field.Key == "filter" || field.Key == "search") continue;
-{ result &= ((bool?)false); if (result == false) return false; }
-}
 }
 return result;
 }
