@@ -29126,8 +29126,8 @@
                     "properties": {
                       "start_date": {
                         "type": [
-                          "string",
-                          "null"
+                          "null",
+                          "string"
                         ],
                         "format": "date",
                         "description": "Start date in YYYY-MM-DD format. Uses the campaign\u0027s timezone.",
@@ -29135,8 +29135,8 @@
                       },
                       "end_date": {
                         "type": [
-                          "string",
-                          "null"
+                          "null",
+                          "string"
                         ],
                         "format": "date",
                         "description": "End date in YYYY-MM-DD format. Uses the campaign\u0027s timezone.",
@@ -29514,8 +29514,8 @@
                   },
                   "daily_max_leads": {
                     "type": [
-                      "integer",
-                      "null"
+                      "null",
+                      "integer"
                     ],
                     "description": "The daily maximum new leads to contact",
                     "minimum": 0,
@@ -29531,8 +29531,8 @@
                   },
                   "auto_variant_select": {
                     "type": [
-                      "object",
-                      "null"
+                      "null",
+                      "object"
                     ],
                     "description": "Auto variant select settings",
                     "properties": {
@@ -29603,8 +29603,8 @@
                   },
                   "limit_emails_per_company_override": {
                     "type": [
-                      "object",
-                      "null"
+                      "null",
+                      "object"
                     ],
                     "description": "Overrides the workspace-wide limit emails per company setting for this campaign.",
                     "properties": {
@@ -31141,8 +31141,8 @@
                     "properties": {
                       "start_date": {
                         "type": [
-                          "string",
-                          "null"
+                          "null",
+                          "string"
                         ],
                         "format": "date",
                         "description": "Start date in YYYY-MM-DD format. Uses the campaign\u0027s timezone.",
@@ -31150,8 +31150,8 @@
                       },
                       "end_date": {
                         "type": [
-                          "string",
-                          "null"
+                          "null",
+                          "string"
                         ],
                         "format": "date",
                         "description": "End date in YYYY-MM-DD format. Uses the campaign\u0027s timezone.",
@@ -31529,8 +31529,8 @@
                   },
                   "daily_max_leads": {
                     "type": [
-                      "integer",
-                      "null"
+                      "null",
+                      "integer"
                     ],
                     "description": "The daily maximum new leads to contact",
                     "minimum": 0,
@@ -31546,8 +31546,8 @@
                   },
                   "auto_variant_select": {
                     "type": [
-                      "object",
-                      "null"
+                      "null",
+                      "object"
                     ],
                     "description": "Auto variant select settings",
                     "properties": {
@@ -31618,8 +31618,8 @@
                   },
                   "limit_emails_per_company_override": {
                     "type": [
-                      "object",
-                      "null"
+                      "null",
+                      "object"
                     ],
                     "description": "Overrides the workspace-wide limit emails per company setting for this campaign.",
                     "properties": {
@@ -58864,8 +58864,8 @@
                     "properties": {
                       "start_date": {
                         "type": [
-                          "string",
-                          "null"
+                          "null",
+                          "string"
                         ],
                         "format": "date",
                         "description": "Start date in YYYY-MM-DD format. Uses the campaign\u0027s timezone.",
@@ -58873,8 +58873,8 @@
                       },
                       "end_date": {
                         "type": [
-                          "string",
-                          "null"
+                          "null",
+                          "string"
                         ],
                         "format": "date",
                         "description": "End date in YYYY-MM-DD format. Uses the campaign\u0027s timezone.",
@@ -59184,8 +59184,8 @@
                   },
                   "auto_variant_select": {
                     "type": [
-                      "object",
-                      "null"
+                      "null",
+                      "object"
                     ],
                     "description": "Automatically select the winning variant for each step using open, click, or reply rate. Set to \u0060null\u0060 to disable automatic selection.",
                     "properties": {
@@ -60944,8 +60944,8 @@
                     "properties": {
                       "start_date": {
                         "type": [
-                          "string",
-                          "null"
+                          "null",
+                          "string"
                         ],
                         "format": "date",
                         "description": "Start date in YYYY-MM-DD format. Uses the campaign\u0027s timezone.",
@@ -60953,8 +60953,8 @@
                       },
                       "end_date": {
                         "type": [
-                          "string",
-                          "null"
+                          "null",
+                          "string"
                         ],
                         "format": "date",
                         "description": "End date in YYYY-MM-DD format. Uses the campaign\u0027s timezone.",
@@ -61264,8 +61264,8 @@
                   },
                   "auto_variant_select": {
                     "type": [
-                      "object",
-                      "null"
+                      "null",
+                      "object"
                     ],
                     "description": "Automatically select the winning variant for each step using open, click, or reply rate. Set to \u0060null\u0060 to disable automatic selection.",
                     "properties": {
@@ -74100,8 +74100,8 @@
                             "properties": {
                               "start_date": {
                                 "type": [
-                                  "string",
-                                  "null"
+                                  "null",
+                                  "string"
                                 ],
                                 "format": "date",
                                 "description": "Start date in YYYY-MM-DD format. Uses the campaign\u0027s timezone.",
@@ -74109,8 +74109,8 @@
                               },
                               "end_date": {
                                 "type": [
-                                  "string",
-                                  "null"
+                                  "null",
+                                  "string"
                                 ],
                                 "format": "date",
                                 "description": "End date in YYYY-MM-DD format. Uses the campaign\u0027s timezone.",
@@ -75552,8 +75552,8 @@
                             "properties": {
                               "start_date": {
                                 "type": [
-                                  "string",
-                                  "null"
+                                  "null",
+                                  "string"
                                 ],
                                 "format": "date",
                                 "description": "Start date in YYYY-MM-DD format. Uses the campaign\u0027s timezone.",
@@ -75561,8 +75561,8 @@
                               },
                               "end_date": {
                                 "type": [
-                                  "string",
-                                  "null"
+                                  "null",
+                                  "string"
                                 ],
                                 "format": "date",
                                 "description": "End date in YYYY-MM-DD format. Uses the campaign\u0027s timezone.",
